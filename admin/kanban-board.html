@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Project Kanban Board</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body { min-height: max(884px, 100dvh); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white min-h-screen">
+<div class="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex flex-col justify-end">
+<div class="flex-1"></div>
+<div class="bg-white dark:bg-slate-900 rounded-t-[32px] w-full max-h-[92%] overflow-y-auto no-scrollbar shadow-2xl">
+<div class="w-12 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto mt-3 mb-6"></div>
+<div class="px-6 pb-10">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-extrabold tracking-tight">Add New Task</h2>
+<button class="size-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+<div class="space-y-6">
+<div class="relative">
+<label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Task Name</label>
+<div class="relative">
+<input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl py-4 pl-4 pr-12 text-base focus:ring-2 focus:ring-primary placeholder:text-slate-400" placeholder="e.g. Setup Payment Gateway" type="text" value="Setup Payment Gateway"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2">
+<span class="material-symbols-outlined text-primary animate-pulse">auto_awesome</span>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">history_edu</span>
+                            Similar Past Tasks
+                        </h3>
+<span class="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-full font-bold">2 FOUND</span>
+</div>
+<div class="bg-primary/5 dark:bg-primary/10 border border-primary/20 rounded-2xl p-4 space-y-3">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs font-bold text-primary uppercase">From: Skyline App Project</p>
+<h4 class="font-bold text-slate-900 dark:text-white">Stripe Integration &amp; SCA</h4>
+</div>
+<button class="bg-primary text-white text-[10px] font-bold px-3 py-1.5 rounded-lg">USE DETAILS</button>
+</div>
+<div class="grid grid-cols-1 gap-3 pt-2 border-t border-primary/10">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5 text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined text-sm">warning</span>
+<span class="text-[11px] font-bold uppercase">Risks logged</span>
+</div>
+<p class="text-xs text-slate-600 dark:text-slate-400 italic">3D Secure 2.0 authentication failures causing drop-offs during checkout.</p>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined text-sm">verified</span>
+<span class="text-[11px] font-bold uppercase">Mitigations</span>
+</div>
+<p class="text-xs text-slate-600 dark:text-slate-400">Implemented pre-checkout validation and clear error messaging for bank-specific declines.</p>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-3 opacity-70">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs font-bold text-slate-400 uppercase tracking-tight">From: Aura Branding Store</p>
+<h4 class="font-bold text-slate-900 dark:text-white">PayPal API Checkout</h4>
+</div>
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Project</label>
+<select class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl py-3 text-sm focus:ring-2 focus:ring-primary">
+<option>Nexus Web</option>
+<option>Aura Branding</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Priority</label>
+<select class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl py-3 text-sm focus:ring-2 focus:ring-primary text-red-500 font-bold">
+<option>High</option>
+<option>Medium</option>
+<option>Low</option>
+</select>
+</div>
+</div>
+<div class="pt-4">
+<button class="w-full bg-primary text-white font-bold py-4 rounded-2xl shadow-lg shadow-primary/20 active:scale-95 transition-transform">
+                        Create Task
+                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<header class="sticky top-0 z-50 bg-background-light dark:bg-background-dark border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="flex size-10 shrink-0 items-center overflow-hidden rounded-full ring-2 ring-primary/20">
+<img alt="Profile picture of Krishna Jain" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjZ9tw2x34hwov0yB84dqZfn8rbMm8arU5KBa2Okd2EhOJ2UvV0YauLUHMxiApIYjzK6560WkXRV3zX0knWaAq6-ykc4sEKlQ30KrqC1-MEUIFeBwYO2wkTFy4o-Q9NZEypbbCpQ_54C2xhfBrePaVptaM950g6hFV9WhEL1_f4CwRjEUGFIlrxK6Fgj0FTwl1lVzAyCkW9gcKqbw42cf0p3GkXw9f2Q3_I6fZoCtdoWnJhDG0pWY5Uh94KCCNtzwRz9AY3YrjCZVH"/>
+</div>
+<div class="flex-1 ml-3">
+<h1 class="text-lg font-bold leading-tight tracking-tight">Project Kanban</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400">Master Admin: Krishna Jain</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-600 dark:text-slate-400 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-background-light dark:border-background-dark"></span>
+</button>
+</div>
+</div>
+<div class="px-4 py-3">
+<label class="flex flex-col min-w-40 h-11 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full shadow-sm">
+<div class="text-slate-400 flex border-none bg-white dark:bg-slate-800 items-center justify-center pl-4 rounded-l-xl">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-white dark:bg-slate-800 focus:outline-0 focus:ring-0 text-slate-900 dark:text-white h-full placeholder:text-slate-400 px-4 rounded-r-xl pl-2 text-sm font-normal" placeholder="Search tasks, projects, or clients" value=""/>
+</div>
+</label>
+</div>
+<div class="flex gap-2 p-3 pt-0 overflow-x-auto no-scrollbar">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary text-white px-4">
+<span class="text-xs font-semibold">All Projects</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-4 border border-slate-200 dark:border-slate-700">
+<span class="text-xs font-medium">Nexus Web</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-4 border border-slate-200 dark:border-slate-700">
+<span class="text-xs font-medium">Aura Branding</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-4 border border-slate-200 dark:border-slate-700">
+<span class="text-xs font-medium">Skyline App</span>
+</button>
+</div>
+</header>
+<main class="flex flex-col h-full">
+<div class="sticky top-[152px] z-40 bg-background-light dark:bg-background-dark">
+<div class="flex border-b border-slate-200 dark:border-slate-800 px-4 gap-6 overflow-x-auto no-scrollbar">
+<a class="flex flex-col items-center justify-center border-b-2 border-primary text-primary pb-2 pt-3 shrink-0" href="#">
+<p class="text-xs font-bold uppercase tracking-wider">To Do (5)</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-400 pb-2 pt-3 shrink-0" href="#">
+<p class="text-xs font-bold uppercase tracking-wider">In Progress (3)</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-400 pb-2 pt-3 shrink-0" href="#">
+<p class="text-xs font-bold uppercase tracking-wider">Testing (2)</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-400 pb-2 pt-3 shrink-0" href="#">
+<p class="text-xs font-bold uppercase tracking-wider">Done (12)</p>
+</a>
+</div>
+</div>
+<div class="flex-1 p-4">
+<div class="flex flex-col gap-6">
+<div class="flex flex-col gap-4">
+<div class="bg-white dark:bg-slate-900 rounded-xl p-4 shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex justify-between items-start mb-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400">High Priority</span>
+<button class="text-slate-400"><span class="material-symbols-outlined text-lg">more_horiz</span></button>
+</div>
+<h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Homepage UI Redesign</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1 mb-4">
+<span class="material-symbols-outlined text-sm">folder</span>
+                            Nexus Web Project
+                        </p>
+<div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+<div class="flex -space-x-2">
+<img alt="Team member" class="size-7 rounded-full border-2 border-white dark:border-slate-900 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApaaOVMO86AdghNKE2n8WBKSx69__pJrrxWyZ3h2QNMOYh0_UJMwCryu8ZSGQcJ4AhjkgmIOxK5mKVl12S1Std0etgagLWY44qrry9bJpxUdFQLKH5e5zjKn2p5GBNAuPVpqs3OJ6cYDmkUKpx1-xPYHmIvuAIyqetpsBPE4fuCE09oOcVTFQtTjVU20H_ejAWiO4Q4E_MVCHJYdl1Glfda0gq5hpZXz8r25D7tGymbwDVOG9EQEM7JVTTUYPp_T6QISJyp1XuKTw0"/>
+<div class="size-7 rounded-full border-2 border-white dark:border-slate-900 bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-[10px] font-bold">+2</div>
+</div>
+<div class="flex items-center gap-3 text-slate-400">
+<div class="flex items-center gap-1 text-xs">
+<span class="material-symbols-outlined text-sm">chat_bubble</span> 8
+                                </div>
+<div class="flex items-center gap-1 text-xs">
+<span class="material-symbols-outlined text-sm">attach_file</span> 3
+                                </div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="h-32 w-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCndRNNhCAj7cb1TUxI6aX6yLwCqrf0uJDt2gRredFNxgTDkNDfNGPFZ8ui8XifeQ4KM3Src8-od6U-Qh0-yLKDWNUa_lu4MJjW7VqJoJ5VjhWYiN-h2waYHAI6kVASaCVZdKHGG4svCgOIMG111i9SPOOoSxK4EBzQFTbVXnTGSZ8D2_d8F796pnKIj-RQMX8M3b83k-zCMPcd0zxDPuBIeeif2W0CnqxdN-kdk06RSZP5LXpLhcCYKU23TXi2cSmqYflanqqARTQn')"></div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400">Medium</span>
+<button class="text-slate-400"><span class="material-symbols-outlined text-lg">more_horiz</span></button>
+</div>
+<h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Onboarding Flow Iteration</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1 mb-4">
+<span class="material-symbols-outlined text-sm">folder</span>
+                                Skyline App
+                            </p>
+<div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+<img alt="Assignee avatar" class="size-7 rounded-full border-2 border-white dark:border-slate-900 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBATl_MTGs7S8lg5QNsQGwVwPIV_Glwd0y5-n1hA-dSw2i8sbfV3sfeBQF-yxdRpTc5DvbcxfLTlc1-Zq9GD3dAVYH3h9WhAl1C2UoSqWBwuj1nPfGvhgJqTBsfpOmBLJ-wXuP4OSLdwVT-yH6xf22cph4ki5SVcYIzO6yXfUJLjDGmy4fdXHYYkvPNw5mrjUv0y-8LY48EAGXfUhNBxFV_TYsf7_gCdEscUpvDolTeLTfk8xfI4EYmru2Q5VjNNBTyZf3pbn7iew4r"/>
+<div class="text-xs text-slate-400 font-medium">Due in 2 days</div>
+</div>
+</div>
+</div>
+<button class="w-full py-4 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-center gap-2 text-slate-400 hover:text-primary hover:border-primary transition-colors">
+<span class="material-symbols-outlined">add</span>
+<span class="text-sm font-semibold">Add New Task</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<button class="fixed right-6 bottom-24 size-14 bg-primary text-white rounded-full shadow-lg shadow-primary/30 flex items-center justify-center active:scale-95 transition-transform z-[60]">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<nav class="fixed bottom-0 left-0 right-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 pb-6 pt-2 px-6 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-2xl">view_kanban</span>
+<span class="text-[10px] font-bold">Board</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-2xl">format_list_bulleted</span>
+<span class="text-[10px] font-bold">Tasks</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-2xl">group</span>
+<span class="text-[10px] font-bold">Clients</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-2xl">analytics</span>
+<span class="text-[10px] font-bold">Stats</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-2xl">settings</span>
+<span class="text-[10px] font-bold">Settings</span>
+</button>
+</nav>
+<div class="fixed bottom-1 left-1/2 -translate-x-1/2 w-32 h-1 bg-slate-300 dark:bg-slate-700 rounded-full z-[60]"></div>
+
+<script src="../js/main.js"></script><script src="../js/main.js"></script></body></html>

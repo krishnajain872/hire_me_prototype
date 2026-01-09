@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portfolio Home - Krishna Jain</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0a0c12",
+                        "card-dark": "#161b26",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        @keyframes rotate-3d {
+            0% { transform: perspective(1000px) rotateY(0deg) rotateX(0deg); }
+            50% { transform: perspective(1000px) rotateY(180deg) rotateX(10deg); }
+            100% { transform: perspective(1000px) rotateY(360deg) rotateX(0deg); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .animate-float-slow { animation: float 6s ease-in-out infinite; }
+        .animate-float-fast { animation: float 4s ease-in-out infinite; }
+        .animate-rotate-3d { animation: rotate-3d 12s linear infinite; }
+        .shimmer-btn {
+            background: linear-gradient(90deg, #135bec 0%, #4f86f7 25%, #135bec 50%, #4f86f7 75%, #135bec 100%);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+        .glass-hero {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .parallax-card {
+            transform: perspective(1000px) rotateX(2deg);
+            transition: transform 0.3s ease;
+        }
+        .parallax-card:active {
+            transform: perspective(1000px) rotateX(0deg) scale(0.98);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }.tech-cloud-container {
+            perspective: 800px;
+        }
+        .floating-icon {
+            position: absolute;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-white overflow-x-hidden">
+<div class="relative flex min-h-screen w-full flex-col pb-32">
+<div class="fixed inset-0 pointer-events-none overflow-hidden tech-cloud-container">
+<div class="floating-icon top-[15%] left-[10%] animate-float-slow animate-rotate-3d">
+<svg class="text-primary" fill="none" height="80" stroke="currentColor" stroke-width="0.5" viewBox="0 0 24 24" width="80">
+<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+</svg>
+</div>
+<div class="floating-icon top-[40%] right-[5%] animate-float-fast animate-rotate-3d" style="animation-delay: -2s">
+<svg class="text-blue-400" fill="none" height="60" stroke="currentColor" stroke-width="0.5" viewBox="0 0 24 24" width="60">
+<circle cx="12" cy="12" r="10"></circle>
+<path d="M12 2a10 10 0 0 1 10 10"></path>
+</svg>
+</div>
+<div class="floating-icon bottom-[20%] left-[20%] animate-rotate-3d" style="animation-duration: 20s">
+<svg class="text-primary/40" fill="none" height="100" stroke="currentColor" stroke-width="0.3" viewBox="0 0 24 24" width="100">
+<ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(0 12 12)"></ellipse>
+<ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"></ellipse>
+<ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"></ellipse>
+<circle cx="12" cy="12" r="2"></circle>
+</svg>
+</div>
+</div>
+<div class="relative z-10 flex items-center justify-between p-6 pt-8">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="Krishna Jain" class="w-14 h-14 rounded-full border-2 border-primary/20 p-0.5 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzONLO1eEcveGTIjXPcwWlM5mhI0XhfMeekuX4ESpk8EqhQi447K08oZaBPFpK2PVPoVFluHkCrkuM4ByKHt_vZoraN1hG69Rj7nZpxi73PZkzVs2-Sw75Q1aCVtf4GCJa-d4lPj_Jy2xp4th3D9xillP1t14He1Yv3DxTYGclbfdbE66PaX3GHcqOeCpFPPyNelRWq87CpXx7HWIUOow4GhGcMR_VuHaZhtGigq3YLKMoekdyCk0xZRAiVCv5VDrJabxBXLjkdyuw"/>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-background-dark rounded-full"></div>
+</div>
+<div>
+<h2 class="text-white font-bold text-lg">Krishna Jain</h2>
+<p class="text-slate-400 text-xs">Available for projects</p>
+</div>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-white/5 text-white">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+<div class="relative z-10 px-4 py-4">
+<div class="glass-hero rounded-3xl p-6 relative overflow-hidden">
+<div class="absolute -top-24 -left-24 w-48 h-48 bg-primary/20 rounded-full blur-3xl"></div>
+<h1 class="relative z-10 text-white text-[32px] font-extrabold leading-tight tracking-tight mb-3">
+                Full-Stack Developer &amp; <span class="text-primary">FinTech Expert</span>
+</h1>
+<p class="relative z-10 text-slate-400 text-base leading-relaxed mb-8">
+                Specializing in building robust financial applications and high-performance digital experiences.
+            </p>
+<div class="relative z-10 flex gap-3">
+<button class="shimmer-btn text-white font-bold py-3.5 px-8 rounded-xl flex-1 transition-all active:scale-95 shadow-lg shadow-primary/20">
+                    Hire Me
+                </button>
+<button class="bg-white/5 border border-white/10 text-white font-bold py-3 px-6 rounded-xl transition-all active:scale-95 backdrop-blur-sm">
+<span class="material-symbols-outlined align-middle">mail</span>
+</button>
+</div>
+</div>
+</div>
+<div class="relative z-10 px-6 py-8">
+<h3 class="text-white font-bold text-lg mb-4">Explore</h3>
+<div class="grid grid-cols-2 gap-4">
+<a class="parallax-card bg-card-dark p-5 rounded-2xl border border-white/5 flex flex-col gap-3 group active:bg-white/10 transition-all duration-300" href="#">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">design_services</span>
+</div>
+<div>
+<span class="text-white font-bold block">Services</span>
+<span class="text-slate-400 text-xs">What I offer</span>
+</div>
+</a>
+<a class="parallax-card bg-card-dark p-5 rounded-2xl border border-white/5 flex flex-col gap-3 group active:bg-white/10 transition-all duration-300" href="#">
+<div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 group-hover:bg-purple-500 group-hover:text-white transition-all">
+<span class="material-symbols-outlined">grid_view</span>
+</div>
+<div>
+<span class="text-white font-bold block">Portfolio</span>
+<span class="text-slate-400 text-xs">Recent works</span>
+</div>
+</a>
+<a class="parallax-card bg-card-dark p-5 rounded-2xl border border-white/5 flex flex-col gap-3 group active:bg-white/10 transition-all duration-300" href="#">
+<div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-all">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<span class="text-white font-bold block">About Me</span>
+<span class="text-slate-400 text-xs">My journey</span>
+</div>
+</a>
+<a class="parallax-card bg-card-dark p-5 rounded-2xl border border-white/5 flex flex-col gap-3 group active:bg-white/10 transition-all duration-300" href="#">
+<div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-400 group-hover:bg-orange-500 group-hover:text-white transition-all">
+<span class="material-symbols-outlined">work</span>
+</div>
+<div>
+<span class="text-white font-bold block">Resume</span>
+<span class="text-slate-400 text-xs">Experience</span>
+</div>
+</a>
+</div>
+</div>
+<div class="relative z-10 px-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-white font-bold text-lg">Latest Project</h3>
+<a class="text-primary text-sm font-semibold" href="#">View All</a>
+</div>
+<div class="parallax-card relative rounded-2xl overflow-hidden aspect-[16/10] bg-card-dark border border-white/5 group shadow-2xl">
+<img alt="Featured Project" class="w-full h-full object-cover opacity-60 group-hover:scale-110 group-hover:opacity-80 transition-all duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuW0MSPaYqXRPaTKIk9Vh0-E3NanlzNMYDXTCgXheOrxUK8pH2SdRNCbWOwePqZvOJ29ZR0lHgRuo0CDVSJQV0e2Wa_4NViX6eKhblGwDZNAoviwbuB8WqgkIwVgwDWIh_UWfKOE_8AnM7txh7Ig7tH2ZWZk5u1ZMhGyjBPDRzrPr_ZN42-xMH4D2Yljy0WdC1ZaW69dcOyhC6t6T5HoaWtxNbkFOkqK8XrwgAfsY0akTCJhvegNsthYiKAvutN3WZcboeHjyUV_TQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-6">
+<span class="text-primary text-xs font-bold tracking-widest uppercase mb-1 drop-shadow-md">FinTech App</span>
+<h4 class="text-white font-bold text-xl drop-shadow-lg">Global Wallet Interface</h4>
+</div>
+</div>
+</div>
+<div class="fixed bottom-0 left-0 w-full bg-[#0a0c12]/80 backdrop-blur-xl border-t border-white/5 z-30 pb-safe">
+<div class="flex justify-around items-center h-[80px] px-2 pb-2">
+<a class="flex flex-col items-center justify-center w-full h-full gap-1 text-primary" href="#">
+<span class="material-symbols-outlined filled">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full gap-1 text-[#9da6b9] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-[10px] font-medium">Portfolio</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full gap-1 text-[#9da6b9] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">design_services</span>
+<span class="text-[10px] font-medium">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full gap-1 text-[#9da6b9] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span class="text-[10px] font-medium">Contact</span>
+</a>
+</div>
+</div>
+</div>
+
+<script src="../js/main.js"></script></body></html>

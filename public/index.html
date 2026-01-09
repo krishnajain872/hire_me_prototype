@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Splash Screen - Krishna Jain</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                    animation: {
+                        'fade-in-up': 'fadeInUp 1s ease-out both',
+                        'fade-in-up-delay': 'fadeInUp 1s ease-out 0.2s both',
+                        'fade-in-up-delay-2': 'fadeInUp 1s ease-out 0.4s both',
+                        'breathe': 'breathe 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        breathe: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.03)' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display flex flex-col items-center justify-between min-h-screen relative overflow-hidden selection:bg-primary selection:text-white">
+<div class="absolute inset-0 z-0 opacity-10 pointer-events-none">
+<div class="absolute top-[-20%] left-[-20%] w-[60%] h-[60%] rounded-full bg-primary blur-[120px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-primary/50 blur-[100px]"></div>
+<div class="absolute inset-0 flex items-center justify-center opacity-5 dark:opacity-10 text-xs font-mono leading-loose select-none overflow-hidden" style="white-space: pre;">
+            const developer = {
+                name: "Krishna Jain",
+                role: "Full-Stack",
+                skills: ["React", "Node", "Swift"],
+                status: "Ready to build"
+            };
+            function init() {
+                return true;
+            }
+        </div>
+</div>
+<main class="flex-1 w-full max-w-md mx-auto flex flex-col items-center justify-center px-6 z-10 pt-20 pb-10">
+<div class="relative w-full max-w-[280px] aspect-[4/5] mb-8 group animate-fade-in-up">
+<div class="absolute -inset-1 bg-gradient-to-br from-primary to-transparent rounded-2xl opacity-40 blur-lg transition duration-500 group-hover:opacity-60 animate-pulse-slow"></div>
+<div class="relative w-full h-full bg-center bg-no-repeat bg-cover rounded-2xl shadow-2xl border border-white/10 overflow-hidden animate-breathe" data-alt="Professional portrait of Krishna Jain looking confident" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAK4pOcDlB_wPfZ9GX19kOkM8oE7_BYfocPE1eMhQd_NXz1WOgVr2kFu6aU_IXYbwNcNhoa4evoIAPmAFYjVE4vHCkH83gvDIP6wGiuSIjEAR819v5W1suoHQwMVgLyEYi2kOgt6Wg_z66ScrXQ-OuyeY6DbCxtr0k1Z0wLnnib_RKbCiWEJYjGm88mPUW4RQYAFS2UmDLF5_2zhwKKX_B1EZErJmCi1qnNtiUWIxb3c2LzlWLLGH3qgy5PMFjFu669sIaxUXIHLEu0");'>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 via-transparent to-transparent opacity-60"></div>
+</div>
+<div class="absolute -bottom-4 -right-2 bg-background-dark border border-white/10 shadow-lg px-4 py-2 rounded-xl flex items-center gap-2 animate-bounce" style="animation-duration: 3s;">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+</span>
+<span class="text-xs font-semibold text-white/90">Available for hire</span>
+</div>
+</div>
+<div class="text-center w-full space-y-3 mt-4 animate-fade-in-up-delay">
+<h1 class="text-gray-900 dark:text-white tracking-tight text-4xl font-extrabold leading-tight">
+                Krishna Jain
+            </h1>
+<div class="h-1 w-16 bg-primary rounded-full mx-auto my-4"></div>
+<h2 class="text-gray-600 dark:text-gray-300 text-lg font-medium leading-relaxed tracking-wide px-2">
+                Full-Stack Developer <br/>
+<span class="text-primary font-bold">App &amp; Web Specialist</span>
+</h2>
+</div>
+</main>
+<footer class="w-full max-w-md mx-auto px-8 pb-12 z-10 flex flex-col gap-4 animate-fade-in-up-delay-2">
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<p class="text-gray-500 dark:text-gray-400 text-xs font-semibold uppercase tracking-widest">Initializing...</p>
+<span class="text-primary text-xs font-bold">85%</span>
+</div>
+<div class="w-full h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full animate-pulse shadow-[0_0_10px_rgba(19,91,236,0.5)]" style="width: 85%;"></div>
+</div>
+</div>
+<div class="flex justify-center mt-2 opacity-50">
+<span class="material-symbols-outlined text-gray-400 text-2xl animate-spin">
+                sync
+            </span>
+</div>
+</footer>
+<script src="../js/main.js"></script><script src="../js/main.js"></script></body></html>

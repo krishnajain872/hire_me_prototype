@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Multi-Environment Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "staging": "#8b5cf6",
+                        "production": "#10b981",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }.deployment-overlay {
+            display: none;
+        }
+        #deploy-trigger-staging:checked ~ .deployment-overlay-staging,
+        #deploy-trigger-prod:checked ~ .deployment-overlay-prod {
+            display: flex;
+        }
+        @keyframes progress-ring {
+            0% { stroke-dashoffset: 283; }
+            100% { stroke-dashoffset: 0; }
+        }
+        .progress-ring-circle {
+            stroke-dasharray: 283;
+            stroke-dashoffset: 283;
+            animation: progress-ring 4s ease-out forwards;
+        }
+        @keyframes fade-in-check {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .step-1 { animation: fade-in-check 0.5s ease-out 0.5s forwards; opacity: 0; }
+        .step-2 { animation: fade-in-check 0.5s ease-out 1.5s forwards; opacity: 0; }
+        .step-3 { animation: fade-in-check 0.5s ease-out 2.5s forwards; opacity: 0; }
+        .success-check { animation: fade-in-check 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 4.2s forwards; opacity: 0; }
+        @keyframes confetti {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100px) rotate(360deg); opacity: 0; }
+        }
+        .confetti-piece {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            top: -10px;
+            animation: confetti 2s ease-out 4.2s forwards;
+            opacity: 0;
+        }
+    </style>
+<style type="text/tailwindcss">
+        body {
+            min-height: max(884px, 100dvh);
+        }
+        .ios-tab-active {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white min-h-screen relative overflow-x-hidden">
+<input class="hidden" id="deploy-trigger-staging" type="checkbox"/>
+<input class="hidden" id="deploy-trigger-prod" type="checkbox"/>
+<header class="sticky top-0 z-40 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+<div class="flex items-center p-4 justify-between max-w-md mx-auto">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDkBHDI_sY171Lu1MF-Rh-wFlKqubDZIQrbxqi9E3oUkKQSOj6NjUb3pv-f-8-iVK61S0nHZdvDUCoKv9ZQtYi3-72tiR_f5IaMhvcQb91AskbpkLFTCW2jIIfETKyHk2kTwVwfZDYOaIVRQeLx6vNjBWmrbnLf1R4EqwR7D51ilYQwyIHN5mqAxl6WPXh2huCZkEfcgwFjedbzM5KlFjdxeM4AenFRMwccMlizqDwv7WzbiU0ARrVu4TWX7ubei3s90E2aCBk5udk0");'></div>
+<div>
+<h2 class="text-white text-base font-bold leading-tight tracking-tight">Krishna Jain</h2>
+<p class="text-[#9da6b9] text-xs">Environment Admin</p>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="flex items-center justify-center rounded-full size-10 bg-transparent text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-full size-10 bg-transparent text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-2xl">settings</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-md mx-auto pb-32">
+<div class="px-4 pt-6 pb-2">
+<div class="flex items-center justify-between">
+<h2 class="text-white text-xl font-bold leading-tight tracking-tight">Project Environments</h2>
+<span class="bg-primary/20 text-primary text-xs font-bold px-2.5 py-1 rounded-full">3 Active</span>
+</div>
+</div>
+<div class="p-4">
+<div class="flex flex-col items-stretch justify-start rounded-2xl shadow-2xl bg-[#1c2433] border border-gray-800 overflow-hidden">
+<div class="p-4 border-b border-gray-800 bg-gray-800/20">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[#9da6b9] text-[10px] font-bold uppercase tracking-widest mb-1">Project ID: 1024</p>
+<p class="text-white text-lg font-bold">E-commerce Redesign</p>
+</div>
+<button class="p-1 text-[#9da6b9] hover:text-white">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<div class="p-4 space-y-6">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-staging"></span>
+<h3 class="text-staging text-xs font-black uppercase tracking-widest">Staging</h3>
+</div>
+<span class="text-[10px] text-[#9da6b9] font-medium italic">Last sync: 2h ago</span>
+</div>
+<div class="space-y-2">
+<div class="relative flex items-center">
+<input class="form-input flex w-full rounded-lg text-white border border-[#3b4354] bg-[#101622] focus:ring-1 focus:ring-staging h-10 text-xs font-normal pr-10" value="https://staging.kjain.dev/ecom-v2"/>
+<button class="absolute right-2 text-staging opacity-60 hover:opacity-100">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+</button>
+</div>
+<input class="form-input flex w-full rounded-lg text-white/70 border border-[#3b4354] bg-transparent focus:ring-1 focus:ring-staging h-10 text-[11px] font-normal" placeholder="Version notes (e.g. Added checkout v2)"/>
+<div class="grid grid-cols-3 gap-1 p-1 bg-[#101622] rounded-lg border border-[#3b4354]">
+<label class="cursor-pointer h-7 flex items-center justify-center rounded-md text-[10px] font-bold transition-all has-[:checked]:bg-staging has-[:checked]:text-white text-[#9da6b9]">
+<span>ONLINE</span>
+<input checked="" class="hidden" name="status-staging-1" type="radio" value="Online"/>
+</label>
+<label class="cursor-pointer h-7 flex items-center justify-center rounded-md text-[10px] font-bold transition-all has-[:checked]:bg-staging has-[:checked]:text-white text-[#9da6b9]">
+<span>OFFLINE</span>
+<input class="hidden" name="status-staging-1" type="radio" value="Offline"/>
+</label>
+<label class="cursor-pointer h-7 flex items-center justify-center rounded-md text-[10px] font-bold transition-all has-[:checked]:bg-staging has-[:checked]:text-white text-[#9da6b9]">
+<span>MAINT</span>
+<input class="hidden" name="status-staging-1" type="radio" value="Maintenance"/>
+</label>
+</div>
+<label class="cursor-pointer flex items-center justify-center gap-2 w-full bg-staging text-white py-3 rounded-xl text-xs font-black uppercase tracking-wider shadow-[0_4px_12px_rgba(139,92,246,0.3)] active:scale-[0.96] transition-all" for="deploy-trigger-staging">
+<span class="material-symbols-outlined text-sm">rocket_launch</span>
+                            Deploy to Staging
+                        </label>
+</div>
+</div>
+<div class="border-t border-gray-800/50"></div>
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-production animate-pulse"></span>
+<h3 class="text-production text-xs font-black uppercase tracking-widest">Production</h3>
+</div>
+<span class="text-[10px] text-[#9da6b9] font-medium italic">Stable: v2.4.1</span>
+</div>
+<div class="space-y-2">
+<div class="relative flex items-center">
+<input class="form-input flex w-full rounded-lg text-white border border-[#3b4354] bg-[#101622] focus:ring-1 focus:ring-production h-10 text-xs font-normal pr-10" value="https://demo.kjain.dev/ecom-v2"/>
+<button class="absolute right-2 text-production opacity-60 hover:opacity-100">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+</button>
+</div>
+<input class="form-input flex w-full rounded-lg text-white/70 border border-[#3b4354] bg-transparent focus:ring-1 focus:ring-production h-10 text-[11px] font-normal" value="Public deployment stable build."/>
+<div class="grid grid-cols-3 gap-1 p-1 bg-[#101622] rounded-lg border border-[#3b4354]">
+<label class="cursor-pointer h-7 flex items-center justify-center rounded-md text-[10px] font-bold transition-all has-[:checked]:bg-production has-[:checked]:text-white text-[#9da6b9]">
+<span>ONLINE</span>
+<input checked="" class="hidden" name="status-prod-1" type="radio" value="Online"/>
+</label>
+<label class="cursor-pointer h-7 flex items-center justify-center rounded-md text-[10px] font-bold transition-all has-[:checked]:bg-production has-[:checked]:text-white text-[#9da6b9]">
+<span>OFFLINE</span>
+<input class="hidden" name="status-prod-1" type="radio" value="Offline"/>
+</label>
+<label class="cursor-pointer h-7 flex items-center justify-center rounded-md text-[10px] font-bold transition-all has-[:checked]:bg-production has-[:checked]:text-white text-[#9da6b9]">
+<span>MAINT</span>
+<input class="hidden" name="status-prod-1" type="radio" value="Maintenance"/>
+</label>
+</div>
+<label class="cursor-pointer flex items-center justify-center gap-2 w-full bg-production text-white py-3 rounded-xl text-xs font-black uppercase tracking-wider shadow-[0_4px_12px_rgba(16,185,129,0.3)] active:scale-[0.96] transition-all" for="deploy-trigger-prod">
+<span class="material-symbols-outlined text-sm">cloud_upload</span>
+                            Deploy to Production
+                        </label>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="px-4 pt-6 pb-2">
+<div class="flex items-center justify-between">
+<h2 class="text-white text-xl font-bold leading-tight tracking-tight">Incoming Requests</h2>
+<button class="text-primary text-xs font-bold">Clear All</button>
+</div>
+</div>
+<div class="px-4 mb-3">
+<div class="bg-[#1c2433] border border-gray-800 rounded-xl p-4 flex gap-4">
+<div class="flex-shrink-0 size-12 rounded-xl bg-staging/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-staging">science</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<p class="text-white text-sm font-bold">Staging Review</p>
+<span class="text-[#9da6b9] text-[10px]">2h ago</span>
+</div>
+<p class="text-[#9da6b9] text-xs leading-relaxed">"Can we push the latest UI kit changes to staging? Need internal review."</p>
+<div class="mt-3 flex gap-2">
+<label class="cursor-pointer bg-staging/20 text-staging text-[10px] font-bold px-3 py-1.5 rounded-lg border border-staging/30" for="deploy-trigger-staging">Deploy Staging</label>
+<button class="bg-transparent text-[#9da6b9] text-[10px] font-bold px-3 py-1.5 rounded-lg border border-[#3b4354]">Dismiss</button>
+</div>
+</div>
+</div>
+</div>
+<div class="px-4 mt-4">
+<button class="w-full flex items-center justify-center gap-2 border-2 border-dashed border-[#3b4354] py-4 rounded-xl text-[#9da6b9] hover:text-white hover:border-white transition-all">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-bold text-sm tracking-wide">Add New Project</span>
+</button>
+</div>
+</main>
+<div class="deployment-overlay deployment-overlay-staging fixed inset-0 z-[100] bg-background-dark/95 items-center justify-center p-6 text-center">
+<div class="max-w-xs w-full bg-[#1c2433] rounded-3xl p-8 border border-staging/30 shadow-2xl relative overflow-hidden">
+<div class="confetti-piece bg-staging left-10" style="animation-delay: 4.2s"></div>
+<div class="confetti-piece bg-white left-20" style="animation-delay: 4.3s"></div>
+<div class="confetti-piece bg-primary left-40" style="animation-delay: 4.4s"></div>
+<div class="confetti-piece bg-staging left-60" style="animation-delay: 4.25s"></div>
+<div class="confetti-piece bg-white left-72" style="animation-delay: 4.35s"></div>
+<div class="relative size-32 mx-auto mb-8">
+<svg class="size-full transform -rotate-90">
+<circle cx="64" cy="64" fill="none" r="45" stroke="rgba(139, 92, 246, 0.1)" stroke-width="8"></circle>
+<circle class="progress-ring-circle" cx="64" cy="64" fill="none" r="45" stroke="#8b5cf6" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-staging">rocket_launch</span>
+<div class="absolute inset-0 flex items-center justify-center success-check">
+<div class="size-full bg-[#1c2433] flex items-center justify-center">
+<span class="material-symbols-outlined text-5xl text-production font-black">check_circle</span>
+</div>
+</div>
+</div>
+</div>
+<h3 class="text-white text-xl font-bold mb-4">Staging Deploy</h3>
+<div class="space-y-3 text-left max-w-[200px] mx-auto mb-8">
+<div class="step-1 flex items-center gap-3 text-sm text-[#9da6b9]">
+<span class="material-symbols-outlined text-staging text-lg">check_circle</span>
+<span>Building Assets...</span>
+</div>
+<div class="step-2 flex items-center gap-3 text-sm text-[#9da6b9]">
+<span class="material-symbols-outlined text-staging text-lg">check_circle</span>
+<span>Running Tests...</span>
+</div>
+<div class="step-3 flex items-center gap-3 text-sm text-[#9da6b9]">
+<span class="material-symbols-outlined text-staging text-lg">check_circle</span>
+<span>Pushing to Server...</span>
+</div>
+</div>
+<label class="success-check mt-2 inline-block bg-staging text-white px-8 py-3 rounded-xl font-bold text-sm cursor-pointer shadow-lg" for="deploy-trigger-staging">Done</label>
+</div>
+</div>
+<div class="deployment-overlay deployment-overlay-prod fixed inset-0 z-[100] bg-background-dark/95 items-center justify-center p-6 text-center">
+<div class="max-w-xs w-full bg-[#1c2433] rounded-3xl p-8 border border-production/30 shadow-2xl relative overflow-hidden">
+<div class="confetti-piece bg-production left-10" style="animation-delay: 4.2s"></div>
+<div class="confetti-piece bg-white left-20" style="animation-delay: 4.3s"></div>
+<div class="confetti-piece bg-primary left-40" style="animation-delay: 4.4s"></div>
+<div class="confetti-piece bg-production left-60" style="animation-delay: 4.25s"></div>
+<div class="relative size-32 mx-auto mb-8">
+<svg class="size-full transform -rotate-90">
+<circle cx="64" cy="64" fill="none" r="45" stroke="rgba(16, 185, 129, 0.1)" stroke-width="8"></circle>
+<circle class="progress-ring-circle" cx="64" cy="64" fill="none" r="45" stroke="#10b981" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-production">cloud_upload</span>
+<div class="absolute inset-0 flex items-center justify-center success-check">
+<div class="size-full bg-[#1c2433] flex items-center justify-center">
+<span class="material-symbols-outlined text-5xl text-production font-black">verified</span>
+</div>
+</div>
+</div>
+</div>
+<h3 class="text-white text-xl font-bold mb-4">Production Deploy</h3>
+<div class="space-y-3 text-left max-w-[200px] mx-auto mb-8">
+<div class="step-1 flex items-center gap-3 text-sm text-[#9da6b9]">
+<span class="material-symbols-outlined text-production text-lg">check_circle</span>
+<span>Optimizing Build...</span>
+</div>
+<div class="step-2 flex items-center gap-3 text-sm text-[#9da6b9]">
+<span class="material-symbols-outlined text-production text-lg">check_circle</span>
+<span>Security Audit...</span>
+</div>
+<div class="step-3 flex items-center gap-3 text-sm text-[#9da6b9]">
+<span class="material-symbols-outlined text-production text-lg">check_circle</span>
+<span>Deploying to Edge...</span>
+</div>
+</div>
+<label class="success-check mt-2 inline-block bg-production text-white px-8 py-3 rounded-xl font-bold text-sm cursor-pointer shadow-lg" for="deploy-trigger-prod">Back to Admin</label>
+</div>
+</div>
+<nav class="fixed bottom-0 w-full max-w-md left-1/2 -translate-x-1/2 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-xl border-t border-gray-200 dark:border-gray-800 px-6 pb-6 pt-2 z-30">
+<div class="flex justify-between items-center">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined ios-tab-active">layers</span>
+<span class="text-[10px] font-bold">Envs</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#9da6b9]">
+<span class="material-symbols-outlined">history</span>
+<span class="text-[10px] font-bold">Releases</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#9da6b9]">
+<span class="material-symbols-outlined">terminal</span>
+<span class="text-[10px] font-bold">CLI</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#9da6b9]">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="text-[10px] font-bold">Metrics</span>
+</button>
+</div>
+</nav>
+
+<script src="../js/main.js"></script><script src="../js/main.js"></script></body></html>

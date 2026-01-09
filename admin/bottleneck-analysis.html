@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Project Bottleneck Analysis - Krishna Jain</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 100dvh;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white flex flex-col">
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center p-4 justify-between max-w-md mx-auto w-full">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center rounded-full size-8 bg-slate-100 dark:bg-slate-800">
+<span class="material-symbols-outlined text-lg font-bold">arrow_back_ios_new</span>
+</button>
+<div>
+<h1 class="text-xs font-medium text-slate-500 dark:text-slate-400">Krishna Jain</h1>
+<h2 class="text-base font-bold leading-tight">Project Bottleneck Analysis</h2>
+</div>
+</div>
+<button class="bg-primary/10 text-primary px-3 py-1.5 rounded-full font-bold text-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">description</span>
+                Report
+            </button>
+</div>
+</header>
+<main class="flex-1 max-w-md mx-auto w-full pb-32">
+<div class="p-4 space-y-6">
+<div class="bg-primary rounded-2xl p-5 shadow-lg shadow-primary/20 relative overflow-hidden">
+<div class="relative z-10 flex flex-col gap-3">
+<div class="flex items-center gap-2 text-white/80">
+<span class="material-symbols-outlined text-xl">insights</span>
+<span class="text-xs font-bold uppercase tracking-widest">Performance Insight</span>
+</div>
+<h3 class="text-white text-xl font-extrabold leading-tight">Identify and Resolve Project Inefficiencies</h3>
+<p class="text-white/70 text-sm">Review real-time data from your delay logs to optimize future project timelines.</p>
+<button class="mt-2 bg-white text-primary font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-transform w-full">
+<span class="material-symbols-outlined">analytics</span>
+                        View Improvement Report
+                    </button>
+</div>
+<div class="absolute -right-8 -top-8 size-32 bg-white/10 rounded-full blur-2xl"></div>
+</div>
+<div class="space-y-3">
+<h4 class="text-sm font-bold text-slate-700 dark:text-slate-300 ml-1">Top Resolved Risk</h4>
+<div class="bg-emerald-50 dark:bg-emerald-900/10 border border-emerald-100 dark:border-emerald-900/30 rounded-2xl p-4">
+<div class="flex items-start gap-4">
+<div class="size-12 rounded-xl bg-emerald-500 flex-shrink-0 flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-2xl">verified</span>
+</div>
+<div class="space-y-3">
+<div>
+<h5 class="text-emerald-700 dark:text-emerald-400 font-bold text-base leading-tight">Client-Side Scope Creep</h5>
+<p class="text-[11px] text-emerald-600/70 dark:text-emerald-500/70 font-bold uppercase tracking-wide">Resolved Last Month</p>
+</div>
+<div class="bg-white/60 dark:bg-slate-900/60 rounded-xl p-3 border border-emerald-200/50 dark:border-emerald-800/30">
+<p class="text-[10px] uppercase font-bold text-slate-400 mb-1">Most Effective Mitigation</p>
+<p class="text-sm font-medium text-slate-800 dark:text-slate-200">
+                                    "Implementation of a mandatory 48-hour internal technical vetting for all client change requests."
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-3">
+<h4 class="text-sm font-bold text-slate-700 dark:text-slate-300 ml-1">Current Bottleneck Distribution</h4>
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+<div class="space-y-4">
+<div>
+<div class="flex justify-between items-end mb-1.5">
+<span class="text-xs font-bold">Tech Debt (Legacy Code)</span>
+<span class="text-xs font-bold text-primary">42%</span>
+</div>
+<div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full w-[42%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-1.5">
+<span class="text-xs font-bold">Resource Allocation</span>
+<span class="text-xs font-bold text-slate-500">28%</span>
+</div>
+<div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-slate-400 rounded-full w-[28%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-1.5">
+<span class="text-xs font-bold">Third-party APIs</span>
+<span class="text-xs font-bold text-slate-500">18%</span>
+</div>
+<div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-slate-300 rounded-full w-[18%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-slate-100 dark:bg-slate-800/50 rounded-xl p-4 border border-dashed border-slate-300 dark:border-slate-700">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary text-xl">auto_awesome</span>
+<div>
+<h4 class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Strategy Recommendation</h4>
+<p class="text-xs text-slate-600 dark:text-slate-400 italic">
+                            "Data suggests 'Tech Debt' is peaking in Alpha App Redesign. Consider allocating 20% of next sprint specifically to refactoring to prevent future schedule shifts."
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-background-dark/90 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 px-6 pt-3 pb-8 max-w-md mx-auto z-50">
+<div class="flex justify-between items-center">
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold">Projects</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="text-[10px] font-bold">Logger</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">bar_chart</span>
+<span class="text-[10px] font-bold">Analysis</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">Settings</span>
+</button>
+</div>
+</div>
+
+<script src="../js/main.js"></script><script src="../js/main.js"></script></body></html>
