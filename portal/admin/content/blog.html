@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Blog Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1c232f", // Slightly lighter than background-dark
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white min-h-screen flex flex-col overflow-x-hidden">
+<!-- Sticky Header -->
+<div class="sticky top-0 z-50 bg-background-light dark:bg-background-dark/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+<div class="flex items-center p-4 justify-between h-16">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center rounded-full size-10 hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors" onclick="window.history.back()">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h2 class="text-xl font-extrabold leading-tight tracking-[-0.015em]">Blog Management</h2>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center rounded-full size-10 bg-transparent text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span class="hidden sm:inline">New Post</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col w-full max-w-md mx-auto sm:max-w-xl md:max-w-2xl lg:max-w-4xl px-4 py-2">
+<!-- Search Bar -->
+<div class="py-3">
+<label class="flex flex-col w-full h-12">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full shadow-sm">
+<div class="text-gray-400 flex border-none bg-surface-light dark:bg-surface-dark items-center justify-center pl-4 rounded-l-xl">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-gray-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-surface-light dark:bg-surface-dark focus:border-none h-full placeholder:text-gray-400 px-4 rounded-l-none pl-2 text-base font-normal leading-normal" placeholder="Search posts by title..." value=""/>
+</div>
+</label>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-3 pb-4 overflow-x-auto no-scrollbar mask-gradient-right">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary pl-5 pr-5 shadow-md shadow-primary/20 transition-transform active:scale-95">
+<p class="text-white text-sm font-bold leading-normal">All</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-700 pl-5 pr-5 transition-transform active:scale-95 hover:bg-gray-100 dark:hover:bg-gray-800">
+<p class="text-gray-600 dark:text-gray-300 text-sm font-medium leading-normal">Published</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-700 pl-5 pr-5 transition-transform active:scale-95 hover:bg-gray-100 dark:hover:bg-gray-800">
+<p class="text-gray-600 dark:text-gray-300 text-sm font-medium leading-normal">Drafts</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-700 pl-5 pr-5 transition-transform active:scale-95 hover:bg-gray-100 dark:hover:bg-gray-800">
+<p class="text-gray-600 dark:text-gray-300 text-sm font-medium leading-normal">Archived</p>
+</button>
+</div>
+<!-- List Header -->
+<div class="flex items-center justify-between pb-2 pt-2">
+<p class="text-gray-500 dark:text-gray-400 text-sm font-medium">4 Posts</p>
+<div class="flex items-center gap-1 text-primary text-sm font-bold cursor-pointer">
+<span>Sort by: Date</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</div>
+</div>
+<!-- Blog Post List -->
+<div class="flex flex-col gap-3 pb-24">
+<!-- Item 1: Published -->
+<div class="group relative flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-transparent hover:border-gray-200 dark:hover:border-gray-700 transition-all">
+<div class="bg-center bg-no-repeat bg-cover rounded-lg w-full h-40 sm:w-20 sm:h-20 shrink-0" data-alt="Abstract rising blue graph chart symbolizing investment growth" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDgsuuQDe4s2o0O562RwrAnOYH1_DRTfasyS-H7LnQoNQaRCEQEvyYSOMyDSilH31g3WvkkD2H29i_zGYHN2qVxDT4jzLggsh2lOqKjyszLlXvpbKNzJH8N2AVBy3SUf4aHJy3w5AHg838YcNs290FtVPFqHhgFuhkV1Y-_Jl--_tiianRrga8jNH312hnb3iCfy4M6Y4iw_rKurhnaKv1YtCTKv_Fx-QaHbeyEN20YQMc5WIMm3Cy00DtPraGWsuFKm3ivHqBArtT0");'>
+</div>
+<div class="flex flex-col flex-1 justify-center gap-1 w-full">
+<div class="flex items-start justify-between">
+<p class="text-gray-900 dark:text-white text-base font-bold leading-snug line-clamp-2">Top Investment Strategies for 2024</p>
+<!-- Mobile Context Menu Trigger -->
+<button class="shrink-0 sm:hidden text-gray-400 p-1">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<p class="text-gray-500 dark:text-gray-400 text-xs sm:text-sm font-normal line-clamp-2">A quick look at how the market is shifting towards sustainable energy sectors.</p>
+<div class="flex items-center gap-3 mt-1">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-green-500/10 text-green-600 dark:text-green-400 text-xs font-bold border border-green-500/20">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                            Published
+                        </span>
+<span class="text-gray-400 text-xs">• Oct 24, 2023</span>
+</div>
+</div>
+<!-- Desktop Context Menu Trigger -->
+<button class="hidden sm:flex shrink-0 size-8 items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-400 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Item 2: Draft -->
+<div class="group relative flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-transparent hover:border-gray-200 dark:hover:border-gray-700 transition-all">
+<div class="bg-center bg-no-repeat bg-cover rounded-lg w-full h-40 sm:w-20 sm:h-20 shrink-0" data-alt="Close up of financial documents and calculator on a desk" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCmMXc9SOyRhC8gE0XeIpBs1Vvs6JtvtbLIJC1rPZZ9nqk9w84tjiKaWK503NWK4fdp4PCTz-zDQEfFUyFvjKyB76tULn4DmMoWo5DF1owyx-2aglVzm5GtRd_FjDKLMeuwjRWXvrRwYScrjPaK7-PBssCGQjLLhE2sgrutBr7gPEo72xUUYaxgVwJWnWtT5szyt1PrA3XGBNSNazvkneiYQ7lfphB27vZbTYFU5jT7A379kX0aJb-6ZwuvqOXwhLb3X110UCAf8SP5");'>
+</div>
+<div class="flex flex-col flex-1 justify-center gap-1 w-full">
+<div class="flex items-start justify-between">
+<p class="text-gray-900 dark:text-white text-base font-bold leading-snug line-clamp-2">Market Analysis Q3: Trends &amp; Predictions</p>
+<button class="shrink-0 sm:hidden text-gray-400 p-1">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<p class="text-gray-500 dark:text-gray-400 text-xs sm:text-sm font-normal line-clamp-2">Deep dive into the retail sector performance.</p>
+<div class="flex items-center gap-3 mt-1">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 text-xs font-bold border border-yellow-500/20">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>
+                            Draft
+                        </span>
+<span class="text-gray-400 text-xs">• Edited 2 mins ago</span>
+</div>
+</div>
+<button class="hidden sm:flex shrink-0 size-8 items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-400 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Item 3: Published -->
+<div class="group relative flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-transparent hover:border-gray-200 dark:hover:border-gray-700 transition-all">
+<div class="bg-center bg-no-repeat bg-cover rounded-lg w-full h-40 sm:w-20 sm:h-20 shrink-0" data-alt="Modern office meeting with team discussing strategy" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDIJDP6WhAl_xUBn5-skk_zfG8fsrzKmx8RE3wxD5mkrRiCL2Oi0vccTsjaIaYzQV76nRuuk98IRg1UWQhGdi0G99g5fRkolE9ON3oNe2MHJb6HYvNZZEqmLsskXo_BMyDqETbIO9eZKwqZsi0AxeqL5fPqYvM--fWJe7xvst9YgVgjVFvHMmtL_pDpi5-I5y0x43OJ1Y1tuf3fY6sEq7-CXW44vLRnBKseju8blJ3Wj3o3672pYxfR1EDd2AprUTptgGWnbHjuWhXV");'>
+</div>
+<div class="flex flex-col flex-1 justify-center gap-1 w-full">
+<div class="flex items-start justify-between">
+<p class="text-gray-900 dark:text-white text-base font-bold leading-snug line-clamp-2">Client Success Story: TechCorp</p>
+<button class="shrink-0 sm:hidden text-gray-400 p-1">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<p class="text-gray-500 dark:text-gray-400 text-xs sm:text-sm font-normal line-clamp-2">How we helped TechCorp scale their infrastructure by 300% in one year.</p>
+<div class="flex items-center gap-3 mt-1">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-green-500/10 text-green-600 dark:text-green-400 text-xs font-bold border border-green-500/20">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                            Published
+                        </span>
+<span class="text-gray-400 text-xs">• Sep 15, 2023</span>
+</div>
+</div>
+<button class="hidden sm:flex shrink-0 size-8 items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-400 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Item 4: Draft (Swipe Revealed Simulation) -->
+<div class="group relative overflow-hidden rounded-xl">
+<!-- Background actions layer (simulated iOS swipe) -->
+<div class="absolute inset-y-0 right-0 flex w-full justify-end">
+<button class="h-full w-20 bg-primary flex flex-col items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">publish</span>
+<span class="text-[10px] font-bold mt-1">Publish</span>
+</button>
+<button class="h-full w-20 bg-red-600 flex flex-col items-center justify-center text-white rounded-r-xl">
+<span class="material-symbols-outlined text-xl">delete</span>
+<span class="text-[10px] font-bold mt-1">Delete</span>
+</button>
+</div>
+<!-- Foreground Content -->
+<!-- Note: In a real app, a transform would be applied here to show the buttons behind.
+                      Since this is static HTML, I will render it normally but show the intention of swipe actions design. -->
+<div class="relative flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-transparent hover:border-gray-200 dark:hover:border-gray-700 transition-all z-10 translate-x-0">
+<div class="bg-center bg-no-repeat bg-cover rounded-lg w-full h-40 sm:w-20 sm:h-20 shrink-0" data-alt="Blueprint architectural plans rolled out on table" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC6tvffpVJFp_S672FTQx46zirxnEJRBkJTKIRx6d4dSGCDJC0-BNT6wi8qUXwVG5ucuRWjI6og74vpHctREX3s09ZYYebpcgt4fQGB4fXlEacgW4IltadgvMDvfwijr-tdLMRGy2f20SGU-dyKjQzvh2tdLmUiJfoYo6Gs4-l0SiyySoo9jR7N4hyMgQLM67_gipqX0lPviLxTJh6lhTOi6HZ_6lsxX6aUAOI8by6SeEf7G65_aP6hC_hAeLtmmwmIFn45Urfz545l");'>
+</div>
+<div class="flex flex-col flex-1 justify-center gap-1 w-full">
+<div class="flex items-start justify-between">
+<p class="text-gray-900 dark:text-white text-base font-bold leading-snug line-clamp-2">Q4 Roadmap Preview</p>
+<button class="shrink-0 sm:hidden text-gray-400 p-1">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<p class="text-gray-500 dark:text-gray-400 text-xs sm:text-sm font-normal line-clamp-2">Upcoming features and improvements for the platform.</p>
+<div class="flex items-center gap-3 mt-1">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-gray-500/10 text-gray-600 dark:text-gray-400 text-xs font-bold border border-gray-500/20">
+<span class="w-1.5 h-1.5 rounded-full bg-gray-500"></span>
+                                Draft
+                            </span>
+<span class="text-gray-400 text-xs">• Just now</span>
+</div>
+</div>
+<button class="hidden sm:flex shrink-0 size-8 items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-400 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button for Mobile (Bottom Right) -->
+<div class="fixed bottom-6 right-6 sm:hidden z-40">
+<button class="flex items-center justify-center size-14 rounded-full bg-primary text-white shadow-xl shadow-primary/40 hover:bg-primary/90 hover:scale-105 transition-all">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar (Context: Mobile Admin Portal) -->
+<nav class="fixed bottom-0 w-full bg-surface-light dark:bg-surface-dark border-t border-gray-200 dark:border-gray-800 pb-safe pt-2 px-6 z-50">
+<div class="flex justify-between items-end pb-4">
+<button class="flex flex-col items-center gap-1 text-gray-400 hover:text-primary transition-colors" onclick="window.location.href='../dashboard.html'">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined">article</span>
+<span class="text-[10px] font-medium">Posts</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-medium">Analytics</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</button>
+</div>
+</nav>
+<!-- iOS Safe Area Spacer -->
+<div class="h-[80px]"></div>
+</body></html>

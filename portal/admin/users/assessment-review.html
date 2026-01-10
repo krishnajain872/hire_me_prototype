@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Assessment Review Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen">
+<!-- Top Navigation Bar -->
+<div class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center p-4 justify-between max-w-md mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" onclick="window.history.back()">arrow_back_ios</span>
+<h2 class="text-lg font-bold leading-tight tracking-tight">Assessment Review</h2>
+</div>
+<div class="flex items-center">
+<button class="relative p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 flex h-2 w-2 rounded-full bg-red-500"></span>
+</button>
+</div>
+</div>
+</div>
+<main class="max-w-md mx-auto pb-24">
+<!-- Profile Header Section -->
+<div class="p-4">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-16 w-16 border-2 border-primary" data-alt="Professional profile picture of Krishna Jain" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCE5tjmIItl5tiy-E92C0QUlodvT3JmzOeNfhu2z8jlEeQUWNTVTwUcQ4Pi_dsYQTe0_qGOZBes5c6dbz4_2A2t14Ulyof9vpdYAmmVR3MLA3-a-8_0lVy3689bCq8m47qMYInZgQFU1TIajTr0W6Ycm3vLWj2fD_kZ5CI49Sp9nWNrFThU0sOiaeaM7eGLDC-uaYiPwhAL_Tr2ug2bgIZpBqT6DYoPBs5FnvNj5H9KmxuffAF3m51D3dRINdaE-PgUKsAP3XkVgkjP");'>
+</div>
+<div class="flex flex-col">
+<p class="text-xl font-extrabold leading-tight">Welcome, Krishna</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Master Admin • 12 Pending Reviews</p>
+</div>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="px-4 py-2">
+<label class="flex flex-col w-full">
+<div class="flex w-full items-stretch rounded-xl h-12 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus-within:border-primary transition-colors">
+<div class="text-slate-400 flex items-center justify-center pl-4">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full bg-transparent border-none focus:ring-0 text-base font-medium placeholder:text-slate-400 px-3" placeholder="Search candidate or tech stack" value=""/>
+</div>
+</label>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-3 px-4 py-4 overflow-x-auto no-scrollbar">
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary px-5 text-white shadow-lg shadow-primary/20">
+<p class="text-sm font-bold">All</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-slate-800 px-5 text-slate-600 dark:text-slate-300">
+<p class="text-sm font-medium">In Progress</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-slate-800 px-5 text-slate-600 dark:text-slate-300">
+<p class="text-sm font-medium">Submitted</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-slate-800 px-5 text-slate-600 dark:text-slate-300">
+<p class="text-sm font-medium">Ready</p>
+</div>
+</div>
+<!-- Section Header -->
+<div class="px-4 pt-2">
+<h3 class="text-lg font-extrabold tracking-tight">Recent Submissions</h3>
+</div>
+<!-- Candidate Cards -->
+<div class="flex flex-col gap-4 p-4">
+<!-- Card 1: Submitted & Ready for Review -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-3">
+<div class="h-12 w-12 rounded-xl bg-center bg-cover" data-alt="Candidate profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBNi-M0_A9ZvlCzQ-NWqDAP2vKi2RawcgkfVQoF3ue0frADUJqg_d3jpLqUkbYox84OQ8ltkJtN4FHD4Zj_b7ec2koENZLBwpld0WNOxM6OOnZ2gpSCmb44AVVLCI4OYNQAwtNLQ8lYaVSSqZzsmFIBgcc_MGZKBDejs1XSXol08N6Jzi2IUeAAESR4XlPQ-QHgopzVmjsQsUuhdki4wVUGVSZ9hI8KUzfowR1dKkfjzUMHoX0kgnu6TcJ2-c7QsklEmCuZYJJVcyKp");'></div>
+<div>
+<h4 class="font-bold text-base">Alex Rivers</h4>
+<p class="text-xs text-slate-500 font-medium uppercase tracking-wider">Fullstack Developer</p>
+</div>
+</div>
+<span class="bg-green-100 text-green-700 dark:bg-green-500/10 dark:text-green-400 px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider border border-green-200 dark:border-green-500/20">
+                        Ready for Review
+                    </span>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-4 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-100 dark:border-slate-800">
+<div class="flex flex-col gap-1">
+<span class="text-[10px] text-slate-500 font-bold uppercase">Time Taken</span>
+<div class="flex items-center gap-1 text-sm font-bold">
+<span class="material-symbols-outlined text-primary text-lg leading-none">timer</span>
+                            2h 45m
+                        </div>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] text-slate-500 font-bold uppercase">Code Solution</span>
+<a class="flex items-center gap-1 text-sm font-bold text-primary underline decoration-primary/30" href="#">
+<span class="material-symbols-outlined text-lg leading-none">link</span>
+                            View Github
+                        </a>
+</div>
+</div>
+<!-- Scoring Section -->
+<div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+<p class="text-xs font-bold text-slate-500 mb-3 uppercase">Performance Scoring</p>
+<div class="flex justify-between items-center mb-4">
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-yellow-400 fill-current">star</span>
+<span class="material-symbols-outlined text-yellow-400 fill-current">star</span>
+<span class="material-symbols-outlined text-yellow-400 fill-current">star</span>
+<span class="material-symbols-outlined text-yellow-400 fill-current">star</span>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-700">star</span>
+</div>
+<span class="text-xs font-bold bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">Score: 4/5</span>
+</div>
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl">verified_user</span>
+                        Final Onboarding
+                    </button>
+</div>
+</div>
+<!-- Card 2: In Progress -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800 opacity-80">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="h-12 w-12 rounded-xl bg-center bg-cover" data-alt="Candidate profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDjdCRhoiPH7r-z2BknVt-UvwfRV3ntHU3LfO5V2ttRwnPhs-U79UITHbazyT86ZJBy6lHkcbicycMSF0GvZbsjNMEnvzAYweCr4xcrlEhsk_2ohXFh9Uzn6iBeb_ZNAyfQbFJs1krksnnRulabVcycBPYFSdjY8ObBStrBUdBovyIZl1QxlOxTtpW6dRsMWNBjpv9Gc9KNN_5uHguFQVAUBP-hSOI-PqISkcl5GYOCiFp6riOUVXeMz8EGTwjr8XZoN9PNzU5RQknP");'></div>
+<div>
+<h4 class="font-bold text-base">Jordan Smith</h4>
+<p class="text-xs text-slate-500 font-medium uppercase tracking-wider">Frontend Engineer</p>
+</div>
+</div>
+<span class="bg-orange-100 text-orange-700 dark:bg-orange-500/10 dark:text-orange-400 px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider border border-orange-200 dark:border-orange-500/20">
+                        In Progress
+                    </span>
+</div>
+<div class="mt-4 w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+<div class="bg-orange-500 h-full w-[65%]"></div>
+</div>
+<div class="mt-2 flex justify-between">
+<span class="text-[10px] font-bold text-slate-500">Module 3 of 4</span>
+<span class="text-[10px] font-bold text-slate-500">Started 2h ago</span>
+</div>
+</div>
+<!-- Card 3: Submitted -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-3">
+<div class="h-12 w-12 rounded-xl bg-center bg-cover" data-alt="Candidate profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBi2plDudzfRjFV0B6uFZ9m6NS052zqOD02w_oZuZaOgGLq6pQ8tScfzWAcAnxjtANDqu9MyIJek2lmzx9puXumCjbiFvtPyPjUXu685jNfsEvapxcuKUzHT9c6kCw2qJRD8KnJHXh0mTiFfDaUrh3EZk46tTm-PbndKCf--P5eWA_jMSJY8-r79rQOHho__DiA7RtI1RxZtoQANkIK-ICspO5Sam74xJTnzwkv_RQRvzsHXHslfidwYNxywvprn9B0BDLTZYxhXSSM");'></div>
+<div>
+<h4 class="font-bold text-base">Sarah Chen</h4>
+<p class="text-xs text-slate-500 font-medium uppercase tracking-wider">DevOps Specialist</p>
+</div>
+</div>
+<span class="bg-blue-100 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400 px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider border border-blue-200 dark:border-blue-500/20">
+                        Submitted
+                    </span>
+</div>
+<div class="grid grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-100 dark:border-slate-800">
+<div class="flex flex-col gap-1">
+<span class="text-[10px] text-slate-500 font-bold uppercase">Reported Time</span>
+<div class="flex items-center gap-1 text-sm font-bold">
+<span class="material-symbols-outlined text-primary text-lg leading-none">schedule</span>
+                            1h 20m
+                        </div>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] text-slate-500 font-bold uppercase">Solution</span>
+<a class="text-sm font-bold text-primary underline" href="#">View PDF</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (iOS Style) -->
+<div class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-background-dark/90 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 pb-8 pt-2">
+<div class="max-w-md mx-auto flex justify-around items-center">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined font-bold">grid_view</span>
+<span class="text-[10px] font-bold">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-bold">Candidates</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-bold">Analytics</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">Settings</span>
+</button>
+</div>
+</div>
+</body></html>

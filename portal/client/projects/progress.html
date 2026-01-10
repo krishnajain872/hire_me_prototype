@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Live Synced Client Progress</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#007AFF",
+                        "background-light": "#F2F2F7",
+                        "background-dark": "#000000",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#1C1C1E",
+                        "success": "#34C759",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "12px",
+                    },
+                },
+            },
+        };
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .pulse-live {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-slate-900 dark:text-slate-100 pb-24">
+<div class="h-12 w-full flex items-center justify-between px-6 sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md z-50">
+<button class="flex items-center text-primary" onclick="window.history.back()">
+<span class="material-icons-round">chevron_left</span>
+<span class="font-medium">Dashboard</span>
+</button>
+<h1 class="font-semibold text-lg text-center flex-1 pr-6">My Project</h1>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-slate-200 dark:border-zinc-800 shadow-sm">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBD55AGs3G8TserSRiUSZfS65roMFTEa_xt9gGU2tI0e4YtGFmioGkdtxEZZtdhxDllJcP4ZZRIf14CXjqLXIj_5sIVhza_1k_YcFbxOkJAI_ekUr97X_8ITSyQU7rCLFgjlCt3KJJzFwX_DZsx9o7OAyiznuX9IyjCfj4XOjRrKuJIhpEj8uH2u6ZThML70CkdKdUCBPfjjwK3eJzGH-CSBR9opXg_-0hFNS-m6UFQoUoBoWPyQvSLzPqWfV63abBUwPo9t6E2lxmB"/>
+</div>
+</div>
+<main class="px-4 pt-4 space-y-6">
+<section class="bg-card-light dark:bg-card-dark p-6 rounded-3xl shadow-sm border border-slate-200/50 dark:border-white/5 relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h2 class="text-3xl font-bold tracking-tight leading-tight mb-1">E-commerce<br/>Website Redesign</h2>
+<div class="flex items-center gap-2 mt-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary/10 text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mr-1.5 pulse-live"></span>
+                        Development
+                    </span>
+</div>
+</div>
+</div>
+<div class="mb-8 p-4 bg-primary/[0.03] dark:bg-primary/[0.05] rounded-2xl border border-primary/10 flex items-center gap-4">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">calendar_month</span>
+</div>
+<div class="flex-1">
+<p class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-0.5">Estimated Delivery</p>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold text-slate-900 dark:text-white">Nov 24, 2024</span>
+</div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-success text-[14px]">verified</span>
+<p class="text-[11px] text-success font-medium">Synced &amp; On Schedule</p>
+</div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<span class="text-sm font-semibold text-slate-500 dark:text-slate-400">Live Progress</span>
+<span class="text-lg font-bold text-primary">68%</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-zinc-800 h-7 rounded-full overflow-hidden p-1 shadow-inner">
+<div class="bg-primary h-full rounded-full transition-all duration-1000 ease-out flex items-center justify-end px-3 shadow-sm" style="width: 68%;">
+<span class="text-[9px] font-bold text-white tracking-widest">LIVE</span>
+</div>
+</div>
+<p class="text-[11px] text-slate-400 dark:text-slate-500 italic text-center pt-1 flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]">sync</span>
+                Synced with Krishna's Dev Board
+            </p>
+</div>
+</section>
+<section class="space-y-3" onclick="window.location.href='milestones.html'">
+<div class="flex justify-between items-center px-1">
+<h3 class="text-xl font-bold">Milestones</h3>
+<span class="text-xs font-medium text-slate-400 uppercase tracking-widest">4 Total</span>
+</div>
+<div class="bg-card-light dark:bg-card-dark rounded-3xl shadow-sm overflow-hidden border border-slate-200/50 dark:border-white/5 cursor-pointer hover:bg-gray-50 transition-colors">
+<div class="flex items-center p-4 border-b border-slate-100 dark:border-white/5">
+<div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white mr-4">
+<span class="material-icons-round text-sm">check</span>
+</div>
+<div class="flex-1">
+<p class="font-semibold text-sm">Concept &amp; Design</p>
+</div>
+<p class="text-xs text-slate-500">Oct 15</p>
+</div>
+<div class="flex items-center p-4 border-b border-slate-100 dark:border-white/5 bg-primary/5">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white mr-4 shadow-lg shadow-primary/30">
+<span class="material-icons-round text-sm pulse-live">sync</span>
+</div>
+<div class="flex-1">
+<p class="font-semibold text-sm">Front-end Development</p>
+<p class="text-[10px] text-primary font-medium">IN PROGRESS</p>
+</div>
+<span class="material-icons-round text-primary text-xl">trending_up</span>
+</div>
+<div class="flex items-center p-4 border-b border-slate-100 dark:border-white/5">
+<div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-zinc-800 flex items-center justify-center text-slate-400 dark:text-zinc-600 mr-4">
+<span class="material-icons-round text-sm">hourglass_empty</span>
+</div>
+<div class="flex-1">
+<p class="font-semibold text-sm text-slate-400 dark:text-zinc-500">Back-end Integration</p>
+</div>
+<p class="text-xs text-slate-400">Pending</p>
+</div>
+<div class="flex items-center p-4">
+<div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-zinc-800 flex items-center justify-center text-slate-400 dark:text-zinc-600 mr-4">
+<span class="material-icons-round text-sm">hourglass_empty</span>
+</div>
+<div class="flex-1">
+<p class="font-semibold text-sm text-slate-400 dark:text-zinc-500">Testing &amp; QA</p>
+</div>
+<p class="text-xs text-slate-400">Pending</p>
+</div>
+</div>
+</section>
+<section class="space-y-3">
+<div class="flex justify-between items-center px-1">
+<h3 class="text-xl font-bold">Live Activity</h3>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-red-500 pulse-live"></span>
+<span class="text-xs font-bold text-red-500 uppercase tracking-tighter">Live</span>
+</div>
+</div>
+<div class="bg-card-light dark:bg-card-dark rounded-3xl shadow-sm p-4 space-y-4 border border-slate-200/50 dark:border-white/5">
+<div class="flex gap-4">
+<div class="relative">
+<div class="w-10 h-10 rounded-full overflow-hidden shadow-sm">
+<img alt="Krishna Jain" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXU4oFSA62ilmoduw3OLsdiiY-wwH7yPeYIFC4fA9pJY9acEEmETmNu7XwU_Yt5N6X4gaaL5cdYarLDv4Uqx4n2Vmt1ey4DVCyZAp3ABLpEW00bAAjdD1vLWqA8ZYnclo9iIZyTMmNB198_U1Le3_VxgV-lqpruvHrzx3MAsbVHIlYkqcUGVIK7b6Z8EJxMigQ8v6YZuNWpUV0Nd3VyLWvhcqJP5V1z7531Gsx8b77sQHENvJlan96bO3A0Qg2fw5w2_g95B7O8VDZ"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-primary text-white p-0.5 rounded-full border-2 border-white dark:border-card-dark">
+<span class="material-icons-round text-[10px]">swap_horiz</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<p class="text-sm font-bold truncate">Krishna Jain</p>
+<span class="text-[10px] font-medium text-slate-400">JUST NOW</span>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Moved <span class="font-semibold text-slate-900 dark:text-slate-100">Checkout Flow API</span> to <span class="text-primary font-semibold">Testing</span>
+</p>
+</div>
+</div>
+<div class="flex gap-4 opacity-70">
+<div class="relative">
+<div class="w-10 h-10 rounded-full overflow-hidden grayscale">
+<img alt="Krishna Jain" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcHZ2Y7Gn2fQlhXGuaNopvM7gboPTduZ5nwjWBEP1-dbAzPreUUBbzulQdvG9rovVJQ2BJRxt9b3Fb2SzIJzEtBwztiIio4gdiIcNJFydjcz_afSY8qCpHA1j60E2WQJ-zvQaW6ko4l8ApLNBJhvNjDJ8c4bN2Y3fdu1j-Z0p3eqLlcdCifBGEzbVW75kaqKEuXPSwB7Uk2KZu8EVDGDXv-Kz_LoniUSNmzes6aEDU27bqJCK5UydzllgxZU9zsc13_E2CxEUji6P5"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-green-500 text-white p-0.5 rounded-full border-2 border-white dark:border-card-dark">
+<span class="material-icons-round text-[10px]">check</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<p class="text-sm font-bold truncate">Krishna Jain</p>
+<span class="text-[10px] font-medium text-slate-400">12 MIN AGO</span>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Completed <span class="font-semibold text-slate-900 dark:text-slate-100">User Profile Dashboard</span>
+</p>
+</div>
+</div>
+</div>
+</section>
+<section class="space-y-3">
+<h3 class="text-xl font-bold px-1">Notes from Krishna</h3>
+<div class="bg-card-light dark:bg-card-dark rounded-3xl shadow-sm border border-slate-200/50 dark:border-white/5 divide-y divide-slate-100 dark:divide-white/5">
+<div class="p-4 space-y-3">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden">
+<img alt="Krishna Jain" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvL73irOOkVK7Kaz2J4UKinzFE3U-1J7ktQ7LhnMbL9XF-9cqq87x-Qv_qUX9ww9Okk5QcvMjM2_R0g58kVa2vqwJdQ1wxKRtvFxv91NzjYlwP4Tn2eCwvzQuiMVxma271i4yvtR4nJ7iHTa2onR46hBiN7Tx1rfB5yAcg_W0wUSYGu5GqjuqpK1EFLfiHbQAmQ7gqBiY9295kUeAl65mZpu2wOl4tsLFNKx3hL2uQJ2yB0GHvf67hHAkabsPZpTJjR1J00coBBTiB"/>
+</div>
+<div>
+<h4 class="font-bold text-sm">Krishna Jain</h4>
+<p class="text-[10px] text-slate-400 font-medium">Today, 10:30 AM</p>
+</div>
+</div>
+</div>
+<p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    Working on the checkout flow API integration. Expecting to wrap up by EOD. 🚀
+                </p>
+</div>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 bg-white/80 dark:bg-black/80 backdrop-blur-xl border-t border-slate-200 dark:border-white/5 px-8 pt-2 pb-8 flex justify-between z-50">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-icons-round">dashboard</span>
+<span class="text-[10px] font-bold">Progress</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400" onclick="window.location.href='../financial/invoices.html'">
+<span class="material-icons-round">folder</span>
+<span class="text-[10px] font-medium">Assets</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400" onclick="window.location.href='../communication/chat.html'">
+<span class="material-icons-round">chat_bubble</span>
+<span class="text-[10px] font-medium">Chat</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-icons-round">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</button>
+</nav>
+<script>
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.classList.add('dark');
+    }
+</script>
+
+</body></html>

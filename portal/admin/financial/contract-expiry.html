@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contract Expiry Tracking - Quick Renew</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "warning": "#f59e0b",
+                        "danger": "#ef4444",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            min-height: max(884px, 100dvh);
+        }::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen overflow-hidden">
+<div class="max-w-[480px] mx-auto min-h-screen flex flex-col bg-background-light dark:bg-background-dark shadow-xl relative">
+<header class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10 border-b border-gray-200 dark:border-gray-800">
+<div class="text-gray-900 dark:text-white flex size-12 shrink-0 items-center justify-start cursor-pointer" onclick="window.history.back()">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+</div>
+<h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Contract Tracking</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex cursor-pointer items-center justify-center rounded-lg h-12 bg-transparent text-gray-900 dark:text-white relative">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<div class="px-4 pt-4 opacity-50 pointer-events-none">
+<div class="bg-warning/10 border border-warning/20 rounded-xl p-3 flex gap-3">
+<span class="material-symbols-outlined text-warning">event_upcoming</span>
+<div class="flex-1">
+<p class="text-gray-900 dark:text-white text-sm font-bold">Renewal Alert</p>
+<p class="text-gray-500 dark:text-[#9da6b9] text-xs">Employment Contract expires in 15 days.</p>
+</div>
+</div>
+</div>
+<div class="flex p-4 @container opacity-50 pointer-events-none">
+<div class="flex w-full flex-col gap-4">
+<div class="flex gap-4 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-20 w-20 border-2 border-primary/20" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB3l9T3uBRIuHCXaXaCIUokg7ldi2W3JdWrUVmrU84rJWjB9cm3YxpQZhY9rCeKX5Xlko8onko8P2Sp-7lH2s5HAxUjcaKUyZZncshxBmiXI_2LPICtSUuRVq5bCPOwq18ti77JOGi9fI03UNIjSE0ycuDmeUDeX2EQuBPEvb989qcRD7a9wu8f5Cgt6wGtxQMEG5z6o-XIxsFnU9XGsPtzpUXq3clhpxTljXiMIFyYElKJAJ1Xm_o-1jMx1Fx4NJx4Dp0SQImuVWN_");'>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-[20px] font-bold leading-tight tracking-[-0.015em]">Alex Rivera</p>
+<p class="text-gray-500 dark:text-[#9da6b9] text-sm font-normal leading-normal">Senior Frontend Developer</p>
+</div>
+</div>
+</div>
+</div>
+<main class="flex-1 overflow-y-auto pb-24 opacity-50 pointer-events-none">
+<div class="px-4 pb-2 pt-4">
+<h3 class="text-gray-900 dark:text-white text-base font-bold leading-tight tracking-[-0.015em]">Employment &amp; Legal</h3>
+</div>
+<div class="flex items-center gap-4 bg-warning/5 px-4 min-h-[80px] py-3 justify-between border-b border-gray-100 dark:border-gray-800/50">
+<div class="flex items-center gap-4">
+<div class="text-warning flex items-center justify-center rounded-xl bg-warning/10 shrink-0 size-12">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-medium leading-normal">Employment Contract</p>
+<div class="flex items-center gap-1.5 mt-1.5 px-2 py-0.5 bg-warning/20 rounded-full w-fit">
+<span class="material-symbols-outlined text-xs text-warning">error</span>
+<span class="text-[11px] font-bold text-warning">Expires in 15 days</span>
+</div>
+</div>
+</div>
+<div class="shrink-0 flex flex-col gap-2 items-end">
+<button class="flex min-w-[72px] cursor-pointer items-center justify-center rounded-lg h-9 px-4 bg-primary text-white text-sm font-semibold leading-normal">
+                        View
+                    </button>
+<button class="text-[10px] text-warning font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">bolt</span> Quick Renew
+                    </button>
+</div>
+</div>
+</main>
+<div class="absolute inset-0 bg-black/60 z-20 flex flex-col justify-end">
+<div class="w-full bg-white dark:bg-[#1c2433] rounded-t-[2.5rem] shadow-2xl p-6 border-t border-gray-800">
+<div class="w-12 h-1.5 bg-gray-300 dark:bg-gray-700 rounded-full mx-auto mb-6"></div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-gray-900 dark:text-white text-xl font-bold">Quick Renew Contract</h3>
+<p class="text-gray-500 dark:text-gray-400 text-sm">Developer: Alex Rivera</p>
+</div>
+<button class="text-gray-400 dark:text-gray-500">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="space-y-6">
+<div class="bg-primary/5 border border-primary/20 rounded-xl p-4 flex gap-3">
+<span class="material-symbols-outlined text-primary">description</span>
+<div class="flex-1">
+<p class="text-gray-900 dark:text-white text-sm font-bold">Renewal Template Loaded</p>
+<p class="text-gray-500 dark:text-[#9da6b9] text-xs">Pre-filled with standard 12-month extension terms.</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider px-1">New Expiry Date</label>
+<div class="relative">
+<input class="w-full bg-gray-50 dark:bg-[#282e39] border-none rounded-xl h-14 px-4 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary appearance-none" type="date" value="2025-09-30"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">calendar_today</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider px-1">Monthly Compensation (USD)</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold">$</span>
+<input class="w-full bg-gray-50 dark:bg-[#282e39] border-none rounded-xl h-14 pl-8 pr-4 text-gray-900 dark:text-white font-bold focus:ring-2 focus:ring-primary" type="text" value="8,500.00"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 bg-green-500/10 text-green-500 text-[10px] font-bold px-2 py-1 rounded">
+                                    +5% INCREASE
+                                </div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 px-1">
+<span class="material-symbols-outlined text-gray-400 text-sm">picture_as_pdf</span>
+<p class="text-gray-500 dark:text-gray-400 text-[11px] leading-relaxed">
+                            System will auto-generate a new PDF and send it to <b>alex.rivera@company.com</b> for digital signature via DocuSign.
+                        </p>
+</div>
+<button class="w-full bg-primary hover:bg-primary/90 text-white h-16 rounded-2xl font-bold flex items-center justify-center gap-3 shadow-lg shadow-primary/30 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined">send_and_archive</span>
+                        Generate &amp; Send for Signature
+                    </button>
+</div>
+<div class="mt-8 mb-2 flex items-center justify-center">
+<div class="h-1 w-32 bg-gray-200 dark:bg-gray-800 rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-background-light dark:bg-background-dark border-t border-gray-100 dark:border-gray-800 grid grid-cols-4 py-3 px-2 opacity-50 pointer-events-none">
+<button class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined fill-1">folder_shared</span>
+<span class="text-[10px] font-medium">Docs</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-medium">Team</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</button>
+</div>
+</div>
+
+</body></html>

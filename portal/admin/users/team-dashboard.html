@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Team Management Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#135bec",
+                "background-light": "#f6f6f8",
+                "background-dark": "#101622",
+              },
+              fontFamily: {
+                "display": ["Manrope"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white">
+<!-- Top Navigation Bar -->
+<div class="sticky top-0 z-50 bg-background-light dark:bg-background-dark border-b border-[#3b4354]/30">
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="text-white flex size-12 shrink-0 items-center justify-start cursor-pointer" onclick="window.history.back()">
+<span class="material-symbols-outlined text-white">arrow_back_ios</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Team Management</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex size-12 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-transparent text-white">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Onboard Button -->
+<div class="flex px-4 py-4">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 flex-1 bg-primary text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] shadow-lg shadow-primary/20 transition-active active:scale-95" onclick="window.location.href='onboard-dev.html'">
+<span class="material-symbols-outlined">person_add</span>
+<span class="truncate">Onboard New Developer</span>
+</button>
+</div>
+<!-- Quick Stats -->
+<div class="flex flex-nowrap gap-3 p-4 overflow-x-auto no-scrollbar">
+<div class="flex min-w-[140px] flex-1 flex-col gap-1 rounded-xl p-4 border border-[#3b4354] bg-[#1a2130]">
+<p class="text-white/60 text-xs font-medium uppercase tracking-wider">Total Team</p>
+<p class="text-white tracking-light text-2xl font-bold leading-tight">24</p>
+</div>
+<div class="flex min-w-[140px] flex-1 flex-col gap-1 rounded-xl p-4 border border-[#3b4354] bg-[#1a2130]">
+<p class="text-white/60 text-xs font-medium uppercase tracking-wider">Active Now</p>
+<p class="text-white tracking-light text-2xl font-bold leading-tight">18</p>
+</div>
+<div class="flex min-w-[140px] flex-1 flex-col gap-1 rounded-xl p-4 border border-[#3b4354] bg-[#1a2130]">
+<p class="text-white/60 text-xs font-medium uppercase tracking-wider">Available</p>
+<p class="text-white tracking-light text-2xl font-bold leading-tight text-emerald-400">6</p>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="px-4 py-2">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full shadow-sm">
+<div class="text-[#9da6b9] flex border-none bg-[#282e39] items-center justify-center pl-4 rounded-l-xl">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-xl text-white focus:outline-0 focus:ring-0 border-none bg-[#282e39] focus:border-none h-full placeholder:text-[#9da6b9] px-4 pl-2 text-base font-normal leading-normal" placeholder="Search by name, role, or status" value=""/>
+</div>
+</label>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-2 px-4 py-3 overflow-x-auto no-scrollbar">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary px-4">
+<p class="text-white text-sm font-semibold">All Members</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-[#282e39] px-4 border border-[#3b4354]">
+<p class="text-white/80 text-sm font-medium">Developers</p>
+<span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-[#282e39] px-4 border border-[#3b4354]">
+<p class="text-white/80 text-sm font-medium">Designers</p>
+<span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-[#282e39] px-4 border border-[#3b4354]">
+<p class="text-white/80 text-sm font-medium">Available</p>
+</button>
+</div>
+<!-- Members List -->
+<div class="flex flex-col gap-3 p-4 pb-20">
+<!-- Member Card 1 -->
+<div class="flex flex-col gap-4 rounded-xl p-4 bg-[#1a2130] border border-[#3b4354]">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="relative">
+<img class="size-12 rounded-full object-cover border-2 border-primary" data-alt="Portrait of a smiling male developer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkvAkGaOr27TrQq-X4Up-Cs2h0Fn1ou_BZhf4PyifM6ztdSdIc-PhOzNvCiugT3I_ElI9HA9Yiw7dMkkEActDsP4hx1JS7daKXO6H2f3bA_qRP7HcxcyU-gFVkTslrtjYEpZyO_Pw-uwM3cwWlJo2r5NM_wcrnY2kL524-elAgdpZcrAVMiGJQ_CARko6iEVoTiWt7pD-s-l-KHQk3S3UAvCdsQKNb-xsuS5RF1NlKYhdp-aYhXRkEODKQR_-FJU_JKuchcKxlfQzC"/>
+<div class="absolute bottom-0 right-0 size-3 bg-emerald-500 rounded-full border-2 border-[#1a2130]"></div>
+</div>
+<div>
+<h3 class="text-white font-bold text-base leading-tight">Alex Rivera</h3>
+<p class="text-white/60 text-sm font-medium">Senior Frontend Engineer</p>
+</div>
+</div>
+<div class="flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+<span class="text-[10px] font-bold text-emerald-500 uppercase">Available</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#282e39] text-xs font-semibold text-white/90">
+<span class="material-symbols-outlined text-xs">rocket_launch</span>
+                    Fintech Dashboard
+                </div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#282e39] text-xs font-semibold text-white/90">
+<span class="material-symbols-outlined text-xs">rocket_launch</span>
+                    iOS Client
+                </div>
+</div>
+<div class="flex gap-2 pt-2 border-t border-[#3b4354]">
+<button class="flex-1 flex items-center justify-center gap-2 h-10 rounded-lg bg-[#282e39] text-sm font-bold text-white">
+<span class="material-symbols-outlined text-lg">mail</span>
+                    Message
+                </button>
+<button class="flex-1 flex items-center justify-center gap-2 h-10 rounded-lg bg-[#282e39] text-sm font-bold text-white">
+<span class="material-symbols-outlined text-lg">edit</span>
+                    Manage
+                </button>
+</div>
+</div>
+<!-- Member Card 2 -->
+<div class="flex flex-col gap-4 rounded-xl p-4 bg-[#1a2130] border border-[#3b4354]">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="relative">
+<img class="size-12 rounded-full object-cover border-2 border-transparent" data-alt="Portrait of a female UI designer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADoqOGL3TWqI79kcJPL8UM75xg1HZq0dVXQuBuz7Gadf0MaGVXqXccJkJgnlUHIcD3oPRJ0gKPiyZh_6p3dQTChnL27rNcvK44CEmnFkdGI-OIwcJrD25_8NMrpP89V6hmIBKl560U4orrXKA0pej56hjvJg4Gz4BAWJJeYNA87rGcKoQx-6PRdHAc8DyFcWPWmwgCmxFmeEdJgg3YtdEyTU01ckbT4fUmW1yEhMzhjvW4BSQL-N7VbsoRrQngFQ8to1k6JmtTdAAM"/>
+<div class="absolute bottom-0 right-0 size-3 bg-orange-500 rounded-full border-2 border-[#1a2130]"></div>
+</div>
+<div>
+<h3 class="text-white font-bold text-base leading-tight">Sarah Chen</h3>
+<p class="text-white/60 text-sm font-medium">Lead UI/UX Designer</p>
+</div>
+</div>
+<div class="flex items-center gap-1 px-2 py-1 rounded-full bg-orange-500/10 border border-orange-500/20">
+<span class="text-[10px] font-bold text-orange-500 uppercase">In Meeting</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#282e39] text-xs font-semibold text-white/90">
+<span class="material-symbols-outlined text-xs">rocket_launch</span>
+                    Brand Refresh 2024
+                </div>
+</div>
+<div class="flex gap-2 pt-2 border-t border-[#3b4354]">
+<button class="flex-1 flex items-center justify-center gap-2 h-10 rounded-lg bg-[#282e39] text-sm font-bold text-white">
+<span class="material-symbols-outlined text-lg">mail</span>
+                    Message
+                </button>
+<button class="flex-1 flex items-center justify-center gap-2 h-10 rounded-lg bg-[#282e39] text-sm font-bold text-white">
+<span class="material-symbols-outlined text-lg">edit</span>
+                    Manage
+                </button>
+</div>
+</div>
+<!-- Member Card 3 -->
+<div class="flex flex-col gap-4 rounded-xl p-4 bg-[#1a2130] border border-[#3b4354]">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="relative">
+<img class="size-12 rounded-full object-cover border-2 border-transparent" data-alt="Portrait of a focused backend developer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB54-fKcwAzcmjoHb-hxOq4aaACSfwzNmw5e3nmvN7vInvLyNdkfhVo_ml4w-0qgCS1_IihJkkMVIDOralpXtRhlMwNiXCISg-KPYFY_9E62KR7yF5QbZbL-PGDGLE2IJBKmDOf52I8cFzd0yvUDgv3CHTWETjTahk30anETwtnj-1DtKlFB6T29Nyws7bQLkUfNyAtivVK42ItZHje91AKeYIpQLGSLPos93L3kc1E9tXjbfTL1yfA6gLlMah84zwAKtw-U_LcENw2"/>
+<div class="absolute bottom-0 right-0 size-3 bg-red-500 rounded-full border-2 border-[#1a2130]"></div>
+</div>
+<div>
+<h3 class="text-white font-bold text-base leading-tight">Marcus Thorne</h3>
+<p class="text-white/60 text-sm font-medium">DevOps Engineer</p>
+</div>
+</div>
+<div class="flex items-center gap-1 px-2 py-1 rounded-full bg-red-500/10 border border-red-500/20">
+<span class="text-[10px] font-bold text-red-500 uppercase">Busy</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#282e39] text-xs font-semibold text-white/90">
+<span class="material-symbols-outlined text-xs">rocket_launch</span>
+                    Infrastructure Migration
+                </div>
+</div>
+<div class="flex gap-2 pt-2 border-t border-[#3b4354]">
+<button class="flex-1 flex items-center justify-center gap-2 h-10 rounded-lg bg-[#282e39] text-sm font-bold text-white">
+<span class="material-symbols-outlined text-lg">mail</span>
+                    Message
+                </button>
+<button class="flex-1 flex items-center justify-center gap-2 h-10 rounded-lg bg-[#282e39] text-sm font-bold text-white">
+<span class="material-symbols-outlined text-lg">edit</span>
+                    Manage
+                </button>
+</div>
+</div>
+</div>
+<!-- Bottom Tab Bar (iOS Style) -->
+<div class="fixed bottom-0 w-full h-20 bg-[#1a2130] border-t border-[#3b4354] flex items-center justify-around px-4 pb-4">
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-white/50">dashboard</span>
+<span class="text-[10px] text-white/50 font-medium">Home</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-primary">group</span>
+<span class="text-[10px] text-primary font-bold">Team</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-white/50">assignment</span>
+<span class="text-[10px] text-white/50 font-medium">Projects</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-white/50">settings</span>
+<span class="text-[10px] text-white/50 font-medium">Admin</span>
+</div>
+</div>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>

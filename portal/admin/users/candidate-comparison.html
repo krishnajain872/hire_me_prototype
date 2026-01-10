@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Candidate Comparison View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        #confirm-modal:target { display: flex; }
+        #contract-modal:target { display: flex; }
+        #confirm-modal:target ~ #contract-modal { display: none; }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<header class="sticky top-0 z-30 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center p-4 justify-between max-w-md mx-auto">
+<div class="text-slate-900 dark:text-white flex size-10 items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer" onclick="window.history.back()">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center">Compare Candidates</h2>
+<div class="flex size-10 items-center justify-center">
+<button class="text-slate-900 dark:text-white">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-md mx-auto pb-40">
+<div class="px-4 pt-4">
+<div class="flex border-b border-slate-200 dark:border-slate-800 gap-8">
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-500 dark:text-slate-400 pb-3 pt-2" href="#">
+<p class="text-sm font-bold">Shortlisted</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-primary text-primary pb-3 pt-2" href="#">
+<p class="text-sm font-bold">Comparison (3)</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-500 dark:text-slate-400 pb-3 pt-2" href="#">
+<p class="text-sm font-bold">History</p>
+</a>
+</div>
+</div>
+<div class="sticky top-[73px] z-20 bg-background-light dark:bg-background-dark/95 border-b border-slate-200 dark:border-slate-800 overflow-x-auto no-scrollbar">
+<div class="flex min-w-[500px] px-4 py-4 gap-4">
+<div class="w-24 shrink-0 flex flex-col justify-end">
+<p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold mb-1 text-center">Profiles</p>
+</div>
+<div class="flex-1 min-w-[120px] flex flex-col items-center text-center gap-2">
+<div class="relative">
+<div class="size-14 rounded-full border-2 border-primary p-0.5">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover rounded-full" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAaJax7ZgPqr14XF2WkJ37LA9ao4wSf3JDsL_8VAFQtlgkzdwa4VR2ZiIVKiOOs85UF7HtzwGCzgV3vOSqk4jrIQ1kFANjeZ15nOtXOHQvyChFhueGKC3kGgI3cSe8vyoR-iHdKn8pOFjUNC_4e7qdnlb8FXjj4pm0B-JNqM_AzstqE7fNxYf9bNYUHuGn1K23qsUGPDCeSjBXK8ZzDdiivfe_j2q2Dk-iO3gCv7jzC2Dkcj-fSKzrQMBPd3E15D3R4TF-lf7XCI_x3");'></div>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-green-500 size-4 rounded-full border-2 border-background-dark"></div>
+</div>
+<div>
+<p class="text-sm font-bold truncate">Alex Rivera</p>
+<p class="text-[10px] text-slate-400">Senior Dev</p>
+</div>
+<a class="mt-1 w-full py-1.5 bg-primary rounded-lg text-[10px] font-bold text-white flex items-center justify-center gap-1 shadow-md shadow-primary/20 transition-transform active:scale-95" href="#confirm-modal">
+<span class="material-symbols-outlined text-xs">person_add</span>
+                        Hire &amp; Onboard
+                    </a>
+</div>
+<div class="flex-1 min-w-[120px] flex flex-col items-center text-center gap-2">
+<div class="relative">
+<div class="size-14 rounded-full border-2 border-transparent p-0.5">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover rounded-full" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCr-KNMSgv1-DSJto-cYbzv4r3F9qbX-gP8u773zUWtNyBPKw-E_X50kjhXEtHAxEqt2hCOLnp_8ppbXDLsQ6faMQP4U5cQ8VNgmsjADOfaXRb-SokjyRCFsZTC3ApSUNuP_Vm6ykbgw6wrtM2I2ry77186HqSa_OhAjyXwLPK37GtbSMsX3YU4PorjxHyaZDDyhL7JXzL1jCS2on-wijbNF74HEzKBSSpsfp6BzJ2OmrSw3C77am0RB3EtAY65uoCZ0eC8nHi2EpSb");'></div>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-green-500 size-4 rounded-full border-2 border-background-dark"></div>
+</div>
+<div>
+<p class="text-sm font-bold truncate">Sarah Chen</p>
+<p class="text-[10px] text-slate-400">Fullstack</p>
+</div>
+<a class="mt-1 w-full py-1.5 bg-slate-200 dark:bg-slate-800 rounded-lg text-[10px] font-bold text-slate-700 dark:text-white flex items-center justify-center gap-1 border border-slate-300 dark:border-slate-700 transition-transform active:scale-95" href="#confirm-modal">
+<span class="material-symbols-outlined text-xs">person_add</span>
+                        Hire &amp; Onboard
+                    </a>
+</div>
+<div class="flex-1 min-w-[120px] flex flex-col items-center text-center gap-2">
+<div class="relative">
+<div class="size-14 rounded-full border-2 border-transparent p-0.5">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover rounded-full" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCXR61y6hdtUcojQwSARtSdf1DccP9b8rJAT7is4liQYvr79EeX6wPibuj3KMdz0e9MwWeRZGzOUxtFHwRE723wsIaBeCTVaLffOhHKUN_2AOPUt3FZOgIPimQQP1TgKQNIYmnJ5Vjfu8hdcv6LCamvhGFZE74ANUHVnBI6oblIOzxOs_s7QCxpXXjt2I0e4oV3E1yeez8Ys0k8vjQhdLS3SX6UZwiQmXSPc84xvR9yb4K6oR4hZtctLfTHaJq-aS8bLt-KqOp1TLF5");'></div>
+</div>
+</div>
+<div>
+<p class="text-sm font-bold truncate">Marcus V.</p>
+<p class="text-[10px] text-slate-400">Backend</p>
+</div>
+<a class="mt-1 w-full py-1.5 bg-slate-200 dark:bg-slate-800 rounded-lg text-[10px] font-bold text-slate-700 dark:text-white flex items-center justify-center gap-1 border border-slate-300 dark:border-slate-700 transition-transform active:scale-95" href="#confirm-modal">
+<span class="material-symbols-outlined text-xs">person_add</span>
+                        Hire &amp; Onboard
+                    </a>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto no-scrollbar">
+<div class="min-w-[500px]">
+<div class="px-4 py-4 bg-slate-100/50 dark:bg-slate-800/30">
+<h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">bolt</span>
+                    Automated Quality Score
+                </h3>
+</div>
+<div class="flex px-4 py-5 border-b border-slate-100 dark:border-slate-800 items-center">
+<div class="w-24 shrink-0 pr-2">
+<p class="text-xs font-medium text-slate-500 dark:text-slate-400 leading-tight">Overall Performance</p>
+</div>
+<div class="flex-1 min-w-[120px] flex flex-col items-center">
+<span class="text-lg font-extrabold text-primary">94%</span>
+<div class="w-16 h-1 bg-primary/20 rounded-full mt-1 overflow-hidden">
+<div class="bg-primary h-full w-[94%]"></div>
+</div>
+</div>
+<div class="flex-1 min-w-[120px] flex flex-col items-center">
+<span class="text-lg font-extrabold">88%</span>
+<div class="w-16 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mt-1 overflow-hidden">
+<div class="bg-slate-500 dark:bg-slate-400 h-full w-[88%]"></div>
+</div>
+</div>
+<div class="flex-1 min-w-[120px] flex flex-col items-center">
+<span class="text-lg font-extrabold">91%</span>
+<div class="w-16 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mt-1 overflow-hidden">
+<div class="bg-slate-500 dark:bg-slate-400 h-full w-[91%]"></div>
+</div>
+</div>
+</div>
+<div class="flex px-4 py-4 border-b border-slate-100 dark:border-slate-800 items-center">
+<div class="w-24 shrink-0 pr-2">
+<p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Readability</p>
+</div>
+<div class="flex-1 min-w-[120px] text-center text-sm font-semibold">98/100</div>
+<div class="flex-1 min-w-[120px] text-center text-sm font-semibold">92/100</div>
+<div class="flex-1 min-w-[120px] text-center text-sm font-semibold">85/100</div>
+</div>
+<div class="flex px-4 py-4 border-b border-slate-100 dark:border-slate-800 items-center">
+<div class="w-24 shrink-0 pr-2">
+<p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Efficiency</p>
+</div>
+<div class="flex-1 min-w-[120px] text-center text-sm font-semibold text-primary">90/100</div>
+<div class="flex-1 min-w-[120px] text-center text-sm font-semibold">84/100</div>
+<div class="flex-1 min-w-[120px] text-center text-sm font-semibold text-primary">96/100</div>
+</div>
+<div class="flex px-4 py-4 border-b border-slate-100 dark:border-slate-800 items-center">
+<div class="w-24 shrink-0 pr-2">
+<p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Security</p>
+</div>
+<div class="flex-1 min-w-[120px] text-center text-sm font-semibold">92/100</div>
+<div class="flex-1 min-w-[120px] text-center text-sm font-semibold text-primary">99/100</div>
+<div class="flex-1 min-w-[120px] text-center text-sm font-semibold">89/100</div>
+</div>
+<div class="px-4 py-4 bg-slate-100/50 dark:bg-slate-800/30">
+<h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">schedule</span>
+                    Assessment Speed
+                </h3>
+</div>
+<div class="flex px-4 py-5 border-b border-slate-100 dark:border-slate-800 items-center">
+<div class="w-24 shrink-0 pr-2">
+<p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Completion Time</p>
+</div>
+<div class="flex-1 min-w-[120px] text-center text-sm font-bold">1h 24m</div>
+<div class="flex-1 min-w-[120px] text-center text-sm font-bold text-green-500">58m</div>
+<div class="flex-1 min-w-[120px] text-center text-sm font-bold">1h 42m</div>
+</div>
+<div class="px-4 py-4 bg-slate-100/50 dark:bg-slate-800/30">
+<h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">payments</span>
+                    Financials
+                </h3>
+</div>
+<div class="flex px-4 py-6 border-b border-slate-100 dark:border-slate-800 items-center">
+<div class="w-24 shrink-0 pr-2">
+<p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Hourly Rate</p>
+</div>
+<div class="flex-1 min-w-[120px] flex flex-col items-center">
+<span class="text-xl font-extrabold">$75</span>
+<span class="text-[10px] text-slate-500">/hour</span>
+</div>
+<div class="flex-1 min-w-[120px] flex flex-col items-center">
+<span class="text-xl font-extrabold">$68</span>
+<span class="text-[10px] text-slate-500">/hour</span>
+</div>
+<div class="flex-1 min-w-[120px] flex flex-col items-center">
+<span class="text-xl font-extrabold text-primary">$85</span>
+<span class="text-[10px] text-slate-500">/hour</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="fixed bottom-0 left-0 right-0 z-40 p-4 bg-background-light dark:bg-background-dark/90 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800">
+<div class="max-w-md mx-auto flex gap-4">
+<button class="flex-1 py-4 bg-slate-200 dark:bg-slate-800 rounded-xl font-bold text-slate-700 dark:text-white transition-all active:scale-95">
+                Save Draft
+            </button>
+<a class="flex-[1.5] py-4 bg-primary hover:bg-primary/90 rounded-xl font-bold text-white shadow-lg shadow-primary/25 transition-all active:scale-95 text-center flex items-center justify-center gap-2" href="#confirm-modal">
+<span class="material-symbols-outlined text-xl">verified_user</span>
+            Hire Alex Rivera
+        </a>
+</div>
+<div class="h-6"></div>
+</footer>
+<div class="fixed inset-0 z-50 hidden flex-col items-center justify-end p-4 bg-black/60 backdrop-blur-sm transition-opacity" id="confirm-modal">
+<div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-2xl">
+<div class="flex justify-center mb-6">
+<div class="size-16 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-4xl">work_history</span>
+</div>
+</div>
+<div class="text-center mb-8">
+<h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Confirm Hiring Decision</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed px-4">
+                    Alex Rivera will be moved to your <span class="font-bold">Team Dashboard</span>.
+                    A <span class="font-bold">Developer Project Portal</span> account will be auto-created and access details sent via email.
+                </p>
+</div>
+<div class="space-y-3">
+<a class="w-full py-4 bg-primary rounded-2xl text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/30 transition-all active:scale-[0.98]" href="#contract-modal">
+                    Next: Upload Contract
+                    <span class="material-symbols-outlined text-xl">arrow_forward</span>
+</a>
+<a class="w-full py-4 bg-slate-100 dark:bg-slate-800 rounded-2xl text-slate-600 dark:text-slate-300 font-bold flex items-center justify-center transition-all active:scale-[0.98]" href="#">
+                    Cancel
+                </a>
+</div>
+<div class="mt-4 flex items-center justify-center gap-2 text-[10px] text-slate-400 uppercase tracking-widest font-bold">
+<span class="material-symbols-outlined text-xs">info</span>
+                Krishna Jain Admin Console
+            </div>
+</div>
+</div>
+<div class="fixed inset-0 z-50 hidden flex-col items-center justify-end p-4 bg-black/60 backdrop-blur-sm transition-opacity" id="contract-modal">
+<div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-2xl">
+<div class="flex items-center justify-between mb-6">
+<a class="size-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" href="#confirm-modal">
+<span class="material-symbols-outlined">chevron_left</span>
+</a>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Legal Compliance</h3>
+<div class="size-10"></div>
+</div>
+<div class="text-center mb-6">
+<div class="size-16 rounded-full bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center mx-auto mb-4">
+<span class="material-symbols-outlined text-amber-600 dark:text-amber-400 text-4xl">description</span>
+</div>
+<h4 class="font-bold text-slate-900 dark:text-white">Upload Signed Contract</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">A signed PDF agreement is mandatory to finalize the onboarding of Alex Rivera.</p>
+</div>
+<label class="block w-full cursor-pointer mb-8">
+<input accept=".pdf" class="hidden" type="file"/>
+<div class="border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-2xl p-8 flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-3xl text-primary mb-2">upload_file</span>
+<p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Tap to select PDF</p>
+<p class="text-[10px] text-slate-400 mt-1 uppercase tracking-tighter">Maximum size: 10MB</p>
+</div>
+</label>
+<div class="space-y-3">
+<a class="w-full py-4 bg-primary rounded-2xl text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/30 transition-all active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-xl">send</span>
+                    Confirm &amp; Complete Hiring
+                </a>
+<a class="w-full py-4 bg-slate-100 dark:bg-slate-800 rounded-2xl text-slate-600 dark:text-slate-300 font-bold flex items-center justify-center transition-all active:scale-[0.98]" href="#">
+                    Cancel
+                </a>
+</div>
+<div class="mt-6 flex items-start gap-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-xl">
+<span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-sm mt-0.5">verified</span>
+<p class="text-[11px] text-blue-700 dark:text-blue-300 leading-tight">
+                    Document will be stored in <span class="font-bold">Team Management &gt; Alex Rivera &gt; Documents</span> for future audit.
+                </p>
+</div>
+</div>
+</div>
+
+</body></html>

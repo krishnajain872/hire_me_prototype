@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1c1f27",
+                        "border-light": "#e5e7eb",
+                        "border-dark": "#2d3748",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white transition-colors duration-200">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden pb-24">
+<!-- Top App Bar -->
+<div class="sticky top-0 z-50 flex items-center justify-between bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md px-4 py-3 border-b border-border-light dark:border-border-dark">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-primary/20" data-alt="Profile picture of Krishna Jain" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA01uiEoQKZHNCHd3r1B6BCqpn4-2UyU8WU5DT8k99_2zbkM8Bik10s9FOlN6RpDYTM3ck4pBjqFNmRnjolX53tzxyI-llijemXAOipdqVkjs0xlLslP2zm5enoQzQ7KsVk-_MPkwwCyx2S2CrNbrLDptFDKN_aFy1BOLcvQi-VGe4Jv99cg78IpOQ2hBo6-LBBRA-p2PPPZI5GirT5jMli0qngTdphEmeZefnX3a2BCo2pOPvL3LLNGxNSO_BMs_r7enIHfvFL8JGr");'>
+</div>
+<div class="absolute bottom-0 right-0 size-3 bg-green-500 rounded-full border-2 border-background-light dark:border-background-dark"></div>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400">Admin Portal</span>
+<h2 class="text-sm font-bold leading-tight">Dashboard</h2>
+</div>
+</div>
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<!-- Header Section -->
+<div class="px-5 pt-6 pb-2">
+<p class="text-slate-500 dark:text-[#9da6b9] text-sm font-medium uppercase tracking-wider mb-1">Monday, October 24</p>
+<h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Hello, <span class="text-primary">Krishna</span>
+</h1>
+</div>
+<!-- Stats Overview Widget -->
+<div class="px-5 py-4">
+<div class="grid grid-cols-2 gap-4">
+<!-- Primary Stat Card -->
+<div class="flex flex-col justify-between rounded-2xl p-5 bg-primary text-white shadow-lg shadow-primary/20 relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 bg-white/10 rounded-full size-24 blur-xl group-hover:bg-white/20 transition-all"></div>
+<div class="relative z-10 flex justify-between items-start">
+<div class="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
+<span class="material-symbols-outlined text-white">visibility</span>
+</div>
+<span class="bg-white/20 text-xs font-bold px-2 py-1 rounded-full">+12%</span>
+</div>
+<div class="relative z-10 mt-4">
+<p class="text-primary-50 text-sm font-medium">Site Visits (Today)</p>
+<p class="text-3xl font-bold mt-1">124</p>
+</div>
+</div>
+<!-- Secondary Stat Card -->
+<div class="flex flex-col justify-between rounded-2xl p-5 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark shadow-sm">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 rounded-lg">
+<span class="material-symbols-outlined">mark_email_unread</span>
+</div>
+</div>
+<div class="mt-4">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Pending Inquiries</p>
+<p class="text-3xl font-bold text-slate-900 dark:text-white mt-1">3</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions / Content Grid -->
+<div class="px-5 pb-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                Manage Content
+                <span class="h-px flex-1 bg-slate-200 dark:bg-slate-800 ml-2"></span>
+</h3>
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+<!-- Services -->
+<button class="flex items-center gap-4 rounded-xl p-4 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark shadow-sm hover:border-primary/50 hover:shadow-md transition-all group text-left" onclick="window.location.href='content/services.html'">
+<div class="size-12 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">design_services</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-base font-bold text-slate-900 dark:text-white truncate">Services</h4>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5 truncate">Design, Dev, Consulting</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600 group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+<!-- Portfolio -->
+<button class="flex items-center gap-4 rounded-xl p-4 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark shadow-sm hover:border-primary/50 hover:shadow-md transition-all group text-left" onclick="window.location.href='content/portfolio.html'">
+<div class="size-12 rounded-lg bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">folder_open</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-base font-bold text-slate-900 dark:text-white truncate">Portfolio</h4>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5 truncate">12 Live Projects</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600 group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+<!-- About & Experience -->
+<button class="flex items-center gap-4 rounded-xl p-4 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark shadow-sm hover:border-primary/50 hover:shadow-md transition-all group text-left" onclick="window.location.href='content/profile-edit.html'">
+<div class="size-12 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-base font-bold text-slate-900 dark:text-white truncate">About &amp; Experience</h4>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5 truncate">Edit Bio/CV</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600 group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+<!-- Tech Stack -->
+<button class="flex items-center gap-4 rounded-xl p-4 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark shadow-sm hover:border-primary/50 hover:shadow-md transition-all group text-left" onclick="window.location.href='content/tech-stack.html'">
+<div class="size-12 rounded-lg bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-base font-bold text-slate-900 dark:text-white truncate">Tech Stack</h4>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5 truncate">React, Node, Swift</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600 group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+<!-- Blog CMS -->
+<button class="sm:col-span-2 flex items-center gap-4 rounded-xl p-4 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark shadow-sm hover:border-primary/50 hover:shadow-md transition-all group text-left relative overflow-hidden" onclick="window.location.href='content/blog.html'">
+<div class="absolute right-0 top-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[100px] leading-none">article</span>
+</div>
+<div class="size-12 rounded-lg bg-pink-50 dark:bg-pink-900/20 text-pink-600 dark:text-pink-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform z-10">
+<span class="material-symbols-outlined">edit_document</span>
+</div>
+<div class="flex-1 min-w-0 z-10">
+<div class="flex items-center gap-2">
+<h4 class="text-base font-bold text-slate-900 dark:text-white truncate">Blogs</h4>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200">1 Draft</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5 truncate">5 Published Posts</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600 group-hover:text-primary transition-colors z-10">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Tab Bar -->
+<div class="fixed bottom-0 left-0 w-full bg-white/90 dark:bg-[#101622]/90 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 pb-safe pt-2 px-2 z-50">
+<div class="flex justify-around items-end h-14 pb-2">
+<button class="flex flex-col items-center gap-1 w-16 group">
+<div class="size-10 flex items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px] filled">dashboard</span>
+</div>
+<span class="text-[10px] font-semibold text-primary">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 w-16 group" onclick="window.location.href='projects/kanban_v1.html'">
+<div class="size-10 flex items-center justify-center rounded-xl text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200 group-hover:bg-slate-100 dark:group-hover:bg-slate-800 transition-all">
+<span class="material-symbols-outlined text-[24px]">view_kanban</span>
+</div>
+<span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200">Projects</span>
+</button>
+<!-- Floating FAB for Quick Add (Visual only, centered) -->
+<button class="absolute -top-6 left-1/2 -translate-x-1/2 size-14 bg-primary rounded-full shadow-lg shadow-primary/40 flex items-center justify-center text-white hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<button class="flex flex-col items-center gap-1 w-16 group" onclick="window.location.href='financial/tax.html'">
+<div class="size-10 flex items-center justify-center rounded-xl text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200 group-hover:bg-slate-100 dark:group-hover:bg-slate-800 transition-all">
+<span class="material-symbols-outlined text-[24px]">analytics</span>
+</div>
+<span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200">Stats</span>
+</button>
+<button class="flex flex-col items-center gap-1 w-16 group" onclick="window.location.href='users/team-dashboard.html'">
+<div class="size-10 flex items-center justify-center rounded-xl text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200 group-hover:bg-slate-100 dark:group-hover:bg-slate-800 transition-all">
+<span class="material-symbols-outlined text-[24px]">person</span>
+</div>
+<span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200">Team</span>
+</button>
+</div>
+<!-- Safe area spacing for iOS -->
+<div class="h-5 w-full"></div>
+</div>
+<script src="../../assets/js/main.js"></script>
+</body></html>

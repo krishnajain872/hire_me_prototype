@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Secure Invoice Payment</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen">
+<div class="max-w-md mx-auto flex flex-col min-h-screen shadow-2xl relative bg-background-light dark:bg-background-dark">
+<!-- TopAppBar -->
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10 border-b border-gray-200 dark:border-gray-800">
+<div class="text-gray-900 dark:text-white flex size-12 shrink-0 items-center cursor-pointer" onclick="window.history.back()">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+</div>
+<h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Complete Payment</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 bg-transparent text-primary gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined">lock</span>
+</button>
+</div>
+</div>
+<main class="flex-1 overflow-y-auto pb-32">
+<!-- HeadlineText & MetaText -->
+<div class="py-6 px-4">
+<h3 class="text-gray-900 dark:text-white tracking-light text-4xl font-bold leading-tight text-center pb-1">$1,250.00</h3>
+<p class="text-gray-500 dark:text-[#9da6b9] text-sm font-normal leading-normal text-center">Due for Invoice #KJ-2023-08</p>
+</div>
+<!-- SectionHeader: Project Details -->
+<div class="px-4">
+<h3 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] pb-2 pt-4">Project Details</h3>
+</div>
+<!-- Card: Invoice Details -->
+<div class="p-4">
+<div class="flex items-stretch justify-between gap-4 rounded-xl bg-white dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 p-4 shadow-sm">
+<div class="flex flex-col gap-1 flex-[2_2_0px]">
+<p class="text-gray-900 dark:text-white text-base font-bold leading-tight">E-commerce Refactor</p>
+<p class="text-gray-500 dark:text-[#9da6b9] text-sm font-normal leading-normal">Full-stack Development</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full font-semibold">Active Milestone</span>
+</div>
+</div>
+<div class="w-24 bg-center bg-no-repeat aspect-square bg-cover rounded-lg flex-shrink-0" data-alt="abstract tech blueprint pattern in blue" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDHS72eqyRR-8WReWcOuL734LX1lBBjpjDHkNuls-DiwCX9JeI5uti7MwDPj_OgG9FgUoksI4-4P5cbwAyVWPXy2DgbF6SreIo-G7-rtZSNAHFVsjY_EOmhNmqqeQuaDdtw1IRT9KNlwhvEv9n3LyDcrzJFFyKGlfjk_imUrVA9td6Bf5cAvB_yWZVyq808E9-FQOwM-twwi_ThTuFxm-LMgG6AwPxBsk3eo7AUoY5nELqXZNtsxCnJejLwXT2X1Q-jDpWcB83A5dE6");'>
+</div>
+</div>
+</div>
+<!-- SectionHeader: Item Summary -->
+<div class="px-4">
+<h3 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] pb-2 pt-4">Summary</h3>
+</div>
+<div class="px-4 space-y-3">
+<div class="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-800">
+<span class="text-gray-600 dark:text-gray-400">Frontend UI Development</span>
+<span class="text-gray-900 dark:text-white font-medium">$850.00</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-800">
+<span class="text-gray-600 dark:text-gray-400">API Integration</span>
+<span class="text-gray-900 dark:text-white font-medium">$400.00</span>
+</div>
+</div>
+<!-- SectionHeader: Payment Method -->
+<div class="px-4 mt-6">
+<h3 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] pb-2 pt-4">Choose Payment Method</h3>
+</div>
+<!-- Payment Methods List -->
+<div class="px-4 space-y-3 pb-8">
+<!-- UPI Option -->
+<label class="relative flex items-center p-4 rounded-xl border-2 border-primary bg-primary/5 cursor-pointer">
+<input checked="" class="hidden" name="payment" type="radio"/>
+<div class="flex items-center gap-4 w-full">
+<div class="size-10 rounded-full bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div class="flex-1">
+<p class="text-gray-900 dark:text-white font-bold">UPI / GPay</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">Fast &amp; Secure</p>
+</div>
+<div class="size-6 rounded-full border-2 border-primary flex items-center justify-center">
+<div class="size-3 rounded-full bg-primary"></div>
+</div>
+</div>
+</label>
+<!-- Card Option -->
+<label class="relative flex items-center p-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/30 cursor-pointer">
+<input class="hidden" name="payment" type="radio"/>
+<div class="flex items-center gap-4 w-full">
+<div class="size-10 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined">credit_card</span>
+</div>
+<div class="flex-1">
+<p class="text-gray-900 dark:text-white font-bold">Credit / Debit Card</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">Visa, Mastercard, Amex</p>
+</div>
+<div class="size-6 rounded-full border-2 border-gray-300 dark:border-gray-600"></div>
+</div>
+</label>
+<!-- Bank Transfer Option -->
+<label class="relative flex items-center p-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/30 cursor-pointer">
+<input class="hidden" name="payment" type="radio"/>
+<div class="flex items-center gap-4 w-full">
+<div class="size-10 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+<div class="flex-1">
+<p class="text-gray-900 dark:text-white font-bold">Bank Transfer</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">Net Banking</p>
+</div>
+<div class="size-6 rounded-full border-2 border-gray-300 dark:border-gray-600"></div>
+</div>
+</label>
+</div>
+</main>
+<!-- Sticky Bottom Action -->
+<div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto p-4 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-t border-gray-200 dark:border-gray-800">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-center gap-2 text-[#9da6b9] text-xs">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>256-bit SSL Secure Payment</span>
+</div>
+<button class="w-full bg-primary text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/30 flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span>Pay $1,250.00 Now</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

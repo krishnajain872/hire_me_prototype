@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Developer Project Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "surface-dark": "#1c1f27",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .code-block {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Custom scrollbar for a clean dev look */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101622;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b4354;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white">
+<div class="relative flex h-screen w-full flex-col overflow-hidden">
+<!-- TopAppBar -->
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between border-b border-gray-200 dark:border-gray-800">
+<div class="flex size-10 shrink-0 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8 ring-2 ring-primary/50" data-alt="Developer profile avatar with code brackets" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDvnPE8EL4aLB5ApmfK_9HicKKgUxn0vF_tQcLHMOoKtM-gbG9Tq7Lx4IyB3wFa5E49nac8LCM3PAQkl-L2RHQ9pTk4Jazgt-LXyADKM636AbCh7JVK5jV_LMg-H4TKdFEjVNcF_7OCw7vFplOcJ6euttPqGIImTzh2gBwh71ALkQcCUUrIgIWTCMTvK_oDKA5ITMc1PteV0-JegxxGa7xvaRjRN1HIF8pJt4GsLGZpdiFh6RB28lfpdFXjRY-qrBh3FYMFQ1VbDeGy");'></div>
+</div>
+<div class="flex flex-col flex-1 px-3">
+<h2 class="text-gray-900 dark:text-white text-base font-bold leading-tight tracking-tight">Portal: FinTech Core</h2>
+<p class="text-xs text-primary font-medium">Lead: Krishna</p>
+</div>
+<div class="flex gap-2 items-center justify-end">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-transparent text-gray-600 dark:text-gray-400">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-transparent text-gray-600 dark:text-gray-400">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</div>
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto pb-24">
+<!-- Sprint Progress -->
+<div class="flex flex-col gap-3 p-4 bg-white dark:bg-surface-dark/30 m-4 rounded-xl border border-gray-200 dark:border-gray-800">
+<div class="flex gap-6 justify-between items-center">
+<p class="text-gray-900 dark:text-white text-sm font-semibold">Sprint Q4 - Backend Refactor</p>
+<p class="text-primary text-xs font-bold px-2 py-0.5 bg-primary/10 rounded-full">65%</p>
+</div>
+<div class="rounded-full bg-gray-200 dark:bg-[#3b4354] h-1.5 overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 65%;"></div>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-gray-500 dark:text-[#9da6b9] text-xs">12/18 Tasks Completed</p>
+<p class="text-gray-500 dark:text-[#9da6b9] text-xs italic">3 days left</p>
+</div>
+</div>
+<!-- Navigation Segmented Buttons -->
+<div class="flex px-4 py-2 sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="flex h-11 flex-1 items-center justify-center rounded-xl bg-gray-200 dark:bg-[#282e39] p-1 gap-1">
+<label class="flex cursor-pointer h-full grow items-center justify-center rounded-lg px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-background-dark has-[:checked]:text-primary has-[:checked]:shadow-sm text-gray-500 dark:text-[#9da6b9] text-sm font-bold transition-all">
+<span class="truncate">Tasks</span>
+<input checked="" class="hidden" name="nav-tab" type="radio" value="Tasks"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center rounded-lg px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-background-dark has-[:checked]:text-primary has-[:checked]:shadow-sm text-gray-500 dark:text-[#9da6b9] text-sm font-bold transition-all">
+<span class="truncate">Docs</span>
+<input class="hidden" name="nav-tab" type="radio" value="Docs"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center rounded-lg px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-background-dark has-[:checked]:text-primary has-[:checked]:shadow-sm text-gray-500 dark:text-[#9da6b9] text-sm font-bold transition-all">
+<span class="truncate">Chat</span>
+<input class="hidden" name="nav-tab" type="radio" value="Chat"/>
+</label>
+</div>
+</div>
+<!-- Section: In Progress (Kanban View) -->
+<div class="px-4 pt-4">
+<div class="flex justify-between items-center mb-2">
+<h3 class="text-gray-900 dark:text-white text-lg font-extrabold tracking-tight">Active Tasks</h3>
+<span class="text-xs font-mono text-primary bg-primary/10 px-2 py-1 rounded">count: 02</span>
+</div>
+<!-- Task Card 1 -->
+<div class="mb-4 @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 overflow-hidden shadow-sm">
+<div class="w-full h-32 bg-center bg-no-repeat bg-cover" data-alt="Code editor showing OAuth2 implementation" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBXx56vWHw7Psc8BlaSbKQpZifLRujXWdysAq2FIDZVz6qUpJRRB8olijAvDGdgBk_OPrjggBTLov1ZHlqJuO4yYwl__7FQC7tGSjrURvc_2ggR0YvhCv1RCFHOe9SdRKlOaiOJSpGJGHuOgbFCopHVXEUK-enHt-jTFyLZoRwzlvBoy7B6kBpaQYjVG9FSQu7Om3eNxJdtpwXLiaqvymO93_qhca3ZO0CYLYNCFYwUiCDSPr8li5_ImEFFD0ZYTPQEx5F7HI8x2LyR");'>
+<div class="w-full h-full bg-gradient-to-t from-surface-dark/90 to-transparent flex items-end p-3">
+<span class="bg-red-500/20 text-red-400 text-[10px] font-bold px-2 py-0.5 rounded border border-red-500/30">CRITICAL</span>
+</div>
+</div>
+<div class="flex w-full flex-col gap-2 p-4">
+<div class="flex justify-between items-start">
+<p class="text-primary font-mono text-xs font-bold">DEV-102</p>
+<p class="text-gray-400 dark:text-[#9da6b9] text-[10px] uppercase font-bold">Due: Tomorrow</p>
+</div>
+<p class="text-gray-900 dark:text-white text-md font-bold leading-snug">Implement OAuth2 PKCE Flow for Mobile App</p>
+<div class="flex items-center gap-3 justify-between mt-2 pt-3 border-t border-gray-100 dark:border-gray-800">
+<div class="flex -space-x-2">
+<div class="size-6 rounded-full border-2 border-surface-dark bg-gray-600" data-alt="Assignee 1"></div>
+<div class="size-6 rounded-full border-2 border-surface-dark bg-primary flex items-center justify-center text-[8px] font-bold">K</div>
+</div>
+<button class="flex items-center justify-center rounded-lg h-8 px-4 bg-primary text-white text-xs font-bold transition-transform active:scale-95">
+<span class="truncate">Mark Ready</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Card 2 -->
+<div class="mb-4 @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 overflow-hidden shadow-sm">
+<div class="flex w-full flex-col gap-2 p-4">
+<div class="flex justify-between items-start">
+<p class="text-primary font-mono text-xs font-bold">DEV-105</p>
+<span class="bg-amber-500/20 text-amber-400 text-[10px] font-bold px-2 py-0.5 rounded border border-amber-500/30 uppercase">In Progress</span>
+</div>
+<p class="text-gray-900 dark:text-white text-md font-bold leading-snug">Fix Memory Leak in Transaction Worker</p>
+<p class="text-gray-500 dark:text-[#9da6b9] text-xs line-clamp-2">Investigation started on the heap dump. Suspected issue in the database connection pool pooling logic.</p>
+<div class="flex items-center gap-3 justify-between mt-2 pt-3 border-t border-gray-100 dark:border-gray-800">
+<div class="flex items-center gap-1 text-[#9da6b9]">
+<span class="material-symbols-outlined text-sm">attachment</span>
+<span class="text-[10px] font-bold">3 Logs attached</span>
+</div>
+<button class="flex items-center justify-center rounded-lg h-8 px-4 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white text-xs font-bold">
+<span class="truncate">Update Status</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Documentation Snippet -->
+<div class="px-4 py-4 mt-2">
+<h3 class="text-gray-900 dark:text-white text-lg font-extrabold tracking-tight mb-4">Pinned Documentation</h3>
+<div class="bg-gray-50 dark:bg-[#161b26] border border-gray-200 dark:border-gray-800 rounded-xl p-4">
+<div class="flex items-center gap-3 mb-3">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">description</span>
+</div>
+<div>
+<p class="text-gray-900 dark:text-white text-sm font-bold">API Integration Guide</p>
+<p class="text-gray-500 dark:text-[#9da6b9] text-[10px]">Updated 2 hours ago by Krishna</p>
+</div>
+</div>
+<div class="code-block bg-background-dark rounded-lg p-3 text-[11px] text-green-400 border border-gray-800">
+<span class="text-purple-400">const</span> <span class="text-blue-400">headers</span> = {<br/>
+                          <span class="text-orange-300">"Authorization"</span>: <span class="text-orange-300">`Bearer ${process.env.API_KEY}`</span>,<br/>
+                          <span class="text-orange-300">"X-Project-Id"</span>: <span class="text-orange-300">"portal-v1"</span><br/>
+                        };
+                    </div>
+<button class="w-full mt-4 py-2 text-primary text-xs font-bold border border-primary/20 rounded-lg bg-primary/5 hover:bg-primary/10" onclick="window.location.href='../documents/vault.html'">
+                        Open Full Documentation
+                    </button>
+</div>
+</div>
+</div>
+<!-- Floating Action Button for iOS style -->
+<button class="fixed bottom-24 right-6 size-14 rounded-full bg-primary text-white shadow-xl flex items-center justify-center transition-transform active:scale-90 z-20">
+<span class="material-symbols-outlined text-2xl">add</span>
+</button>
+<!-- Bottom Tab Bar (iOS Style) -->
+<div class="fixed bottom-0 w-full h-20 bg-white dark:bg-background-dark border-t border-gray-200 dark:border-gray-800 flex items-start justify-around pt-3 pb-8 px-6 z-30 backdrop-blur-lg dark:bg-background-dark/95">
+<div class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined filled">dashboard</span>
+<span class="text-[10px] font-bold">Home</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined">terminal</span>
+<span class="text-[10px] font-bold">Builds</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined">forum</span>
+<span class="text-[10px] font-bold">Chat</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">Settings</span>
+</div>
+</div>
+</div>
+</body></html>
