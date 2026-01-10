@@ -1,0 +1,241 @@
+<!-- Admin Change Request Log -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lessons Learned Archive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white transition-colors duration-300">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center p-4 justify-between max-w-md mx-auto">
+<div class="flex size-10 shrink-0 items-center justify-center bg-primary/10 rounded-full">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8" data-alt="Avatar of Krishna Jain admin" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB_7HtluSGfWtKRjrH9d2BVrQpsZkTZxlzi3yqV1gySeHUyT_agPhljaT9OF2pET8pUN_e-VckkI4U_Fis-SZ8L1QIuv7Z-SfMULfOOYpEHb3Cqd2O9-L0Dr-DCcdJWnKdytfY-TzHPLTMxMNrrBSSM6H80u8ARjECkF1-M1NKpq2ys7GhGDQpbMKu2zP1L3r4e1UARLj4bW3RArnICFYrN_cDUa5v-xTjQtNU5wDbVbUsLXtsseZchE-E5lXh0CIudWhljRvCIDDl9");'>
+</div>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] uppercase tracking-widest text-primary font-bold">Admin Portal</span>
+<h2 class="text-lg font-bold leading-tight tracking-tight">Archive</h2>
+</div>
+<div class="flex w-10 items-center justify-end">
+<button class="flex items-center justify-center rounded-full h-10 w-10 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-md mx-auto pb-24">
+<!-- Search Bar Section -->
+<div class="px-4 py-4">
+<label class="flex flex-col w-full">
+<div class="flex w-full h-12 items-stretch rounded-xl bg-slate-200/50 dark:bg-[#1e2638] overflow-hidden focus-within:ring-2 ring-primary/50 transition-all">
+<div class="text-slate-500 dark:text-[#92a4c9] flex items-center justify-center pl-4">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full border-none bg-transparent focus:ring-0 text-base font-medium placeholder:text-slate-500 dark:placeholder:text-[#92a4c9] px-3" placeholder="Search projects or stack..."/>
+<button class="px-4 text-primary">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+</label>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-2 px-4 pb-6 overflow-x-auto no-scrollbar">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary text-white px-4 shadow-lg shadow-primary/20">
+<span class="text-sm font-semibold">All</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-200 dark:bg-[#232f48] px-4 text-slate-700 dark:text-white">
+<span class="text-sm font-medium">FinTech</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-200 dark:bg-[#232f48] px-4 text-slate-700 dark:text-white">
+<span class="text-sm font-medium">Full-Stack</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-200 dark:bg-[#232f48] px-4 text-slate-700 dark:text-white">
+<span class="text-sm font-medium">AI/ML</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+<!-- Section Header -->
+<div class="flex items-center justify-between px-4 mb-2">
+<h3 class="text-lg font-extrabold tracking-tight">Completed Projects</h3>
+<span class="text-xs font-bold text-slate-500 uppercase tracking-tighter">12 Projects</span>
+</div>
+<!-- Project List Items -->
+<div class="space-y-1">
+<!-- Project 1 -->
+<div class="group relative flex items-center gap-4 bg-transparent hover:bg-slate-100 dark:hover:bg-primary/5 px-4 min-h-[88px] py-3 cursor-pointer transition-colors border-b border-slate-100 dark:border-slate-800/50">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-xl size-16 shadow-sm ring-1 ring-slate-200 dark:ring-slate-700" data-alt="Modern mobile app interface mockup" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA7W5cZI3eWt8GPMgxI3_K22E63Z_X115lhyvu9S5djxr3QCljg-K9wpP41_9mRm2zYnsxW6vo4JRrnziqk-7pZg2gy1-fadzQnHMoR3EHkG5GGrcS2qhMM7Wb89bqLdp7IfTGdpxPrnlGNbc7gfjptXASNE-6M_W0_Dg2UJCR08p5JBfqVANT8xkB0RAd0atSXQ4uHRq-v615NoLDPGCZoPYnnL-CVx5z4w-8v7xfh_4rF6UXGyF2NnA71BZp1zKOB9aLdl_w5OsMu");'>
+</div>
+<div class="flex flex-col flex-1 justify-center">
+<div class="flex items-center gap-2 mb-0.5">
+<span class="px-1.5 py-0.5 text-[10px] font-bold bg-primary/10 text-primary rounded-sm uppercase tracking-wider">FinTech</span>
+<span class="text-[10px] text-slate-400 font-medium">MAR 2024</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight group-hover:text-primary transition-colors">NeoBank App v2</p>
+<p class="text-slate-500 dark:text-[#92a4c9] text-xs font-medium leading-normal mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">code</span> React Native, Node.js, AWS
+                    </p>
+</div>
+<div class="shrink-0 flex flex-col items-end gap-1">
+<div class="text-slate-400 dark:text-slate-600">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</div>
+<div class="flex -space-x-1.5 overflow-hidden">
+<div class="inline-block h-5 w-5 rounded-full ring-2 ring-background-light dark:ring-background-dark bg-blue-500"></div>
+<div class="inline-block h-5 w-5 rounded-full ring-2 ring-background-light dark:ring-background-dark bg-slate-500"></div>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="group relative flex items-center gap-4 bg-transparent hover:bg-slate-100 dark:hover:bg-primary/5 px-4 min-h-[88px] py-3 cursor-pointer transition-colors border-b border-slate-100 dark:border-slate-800/50">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-xl size-16 shadow-sm ring-1 ring-slate-200 dark:ring-slate-700" data-alt="Cloud dashboard data visualization" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAhZH-j3CD0EhL7YrzHVA3O5WQUeFtIcDh6Uod_DpdOPWVJg4xTT-7BVGaGV5mydhWklnfA4yicGI53ow7O81DWp2UvmjNAaCq4M8qBjuwWvXcUATB0kg0OYK94KIZC28T6-3ZGmAP4F3x9jW_p5L5jh9aRk04RluTU-ihWt66pJBKI1_DD3g9eDMLQ4R5xpeCvYt52vI10jLdbsi0pHS7aUHwi2cJ1aA8iApEsULKqppcPDj_FZTzUedBJ7cUCGZ04yGAQLLEweG8R");'>
+</div>
+<div class="flex flex-col flex-1 justify-center">
+<div class="flex items-center gap-2 mb-0.5">
+<span class="px-1.5 py-0.5 text-[10px] font-bold bg-emerald-500/10 text-emerald-500 rounded-sm uppercase tracking-wider">SaaS</span>
+<span class="text-[10px] text-slate-400 font-medium">JAN 2024</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight group-hover:text-primary transition-colors">DataViz Enterprise</p>
+<p class="text-slate-500 dark:text-[#92a4c9] text-xs font-medium leading-normal mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">code</span> Vue.js, Python, PostgreSQL
+                    </p>
+</div>
+<div class="shrink-0">
+<div class="text-slate-400 dark:text-slate-600">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="group relative flex items-center gap-4 bg-transparent hover:bg-slate-100 dark:hover:bg-primary/5 px-4 min-h-[88px] py-3 cursor-pointer transition-colors border-b border-slate-100 dark:border-slate-800/50">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-xl size-16 shadow-sm ring-1 ring-slate-200 dark:ring-slate-700" data-alt="AI neural network visualization" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBGJhWQHf2uV3Wh5WHvwddnfV4ecQb860EqJ5kVG1unFfPqNxhvaQndMDlR3TOV5PVfogpVdRre-dNKOccRylPwmT_K7wfQe6unOQMVeTdmbHhC9i60m3d9N-bcVlfGELqjihXeFyrTHpoqS9k3w0AwUxgi2c6Km2M5gdgU8eccs05Wlbm2_2XjX7kk1-8GEMEO1ffYUWDXMH_gK_NT_-rRjyjVj4nTmzXbDefpMkbG4mBTKA5VSIzPAhCMjZdcGgSZqbdW2iYtj2gl");'>
+</div>
+<div class="flex flex-col flex-1 justify-center">
+<div class="flex items-center gap-2 mb-0.5">
+<span class="px-1.5 py-0.5 text-[10px] font-bold bg-amber-500/10 text-amber-500 rounded-sm uppercase tracking-wider">AI/ML</span>
+<span class="text-[10px] text-slate-400 font-medium">OCT 2023</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight group-hover:text-primary transition-colors">LLM Content Engine</p>
+<p class="text-slate-500 dark:text-[#92a4c9] text-xs font-medium leading-normal mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">code</span> OpenAI API, Next.js, FastAPI
+                    </p>
+</div>
+<div class="shrink-0">
+<div class="text-slate-400 dark:text-slate-600">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Detail Preview (Static representation for single project) -->
+<div class="mt-8 mx-4 p-5 rounded-2xl bg-white dark:bg-[#1a2130] border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200 dark:shadow-none">
+<div class="flex items-center justify-between mb-4">
+<h4 class="text-sm font-extrabold uppercase tracking-widest text-primary">Knowledge Summary</h4>
+<span class="text-[10px] bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded font-bold">LATEST INSIGHTS</span>
+</div>
+<div class="space-y-6">
+<!-- Risks -->
+<div>
+<div class="flex items-center gap-2 text-rose-500 mb-2">
+<span class="material-symbols-outlined text-lg font-bold">warning</span>
+<span class="text-sm font-bold">Top Risks Encountered</span>
+</div>
+<ul class="space-y-2">
+<li class="text-xs text-slate-600 dark:text-slate-400 flex gap-2">
+<span class="text-rose-400">•</span> High latency in multi-region DB synchronization.
+                        </li>
+<li class="text-xs text-slate-600 dark:text-slate-400 flex gap-2">
+<span class="text-rose-400">•</span> Third-party KYC API downtime during peak hours.
+                        </li>
+</ul>
+</div>
+<!-- Mitigations -->
+<div>
+<div class="flex items-center gap-2 text-emerald-500 mb-2">
+<span class="material-symbols-outlined text-lg font-bold">verified</span>
+<span class="text-sm font-bold">Effective Mitigations</span>
+</div>
+<ul class="space-y-2">
+<li class="text-xs text-slate-600 dark:text-slate-400 flex gap-2">
+<span class="text-emerald-400">•</span> Implemented aggressive Redis caching for read-only user data.
+                        </li>
+<li class="text-xs text-slate-600 dark:text-slate-400 flex gap-2">
+<span class="text-emerald-400">•</span> Integrated secondary KYC provider with automatic failover logic.
+                        </li>
+</ul>
+</div>
+<!-- Key Takeaways -->
+<div class="bg-primary/5 dark:bg-primary/10 p-4 rounded-xl border border-primary/20">
+<div class="flex items-center gap-2 text-primary mb-2">
+<span class="material-symbols-outlined text-lg font-bold">lightbulb</span>
+<span class="text-sm font-bold">Key Takeaway</span>
+</div>
+<p class="text-sm italic leading-relaxed text-slate-700 dark:text-slate-200 font-medium">
+                        "Always prioritize architectural modularity for external services. Decoupling the core logic from third-party APIs saved 20+ hours of debugging during the provider outage."
+                    </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Tab Bar Navigation (iOS Style) -->
+<nav class="fixed bottom-0 inset-x-0 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 pb-safe">
+<div class="max-w-md mx-auto flex justify-around p-2">
+<button class="flex flex-col items-center gap-1 p-2">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500">grid_view</span>
+<span class="text-[10px] font-bold text-slate-400 dark:text-slate-500">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 text-primary">
+<span class="material-symbols-outlined font-bold">folder_open</span>
+<span class="text-[10px] font-bold">Archive</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500">add_circle</span>
+<span class="text-[10px] font-bold text-slate-400 dark:text-slate-500">New Entry</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500">insights</span>
+<span class="text-[10px] font-bold text-slate-400 dark:text-slate-500">Analytics</span>
+</button>
+</div>
+<div class="h-1.5 w-32 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto mb-2 mt-1"></div>
+</nav>
+</body></html>
