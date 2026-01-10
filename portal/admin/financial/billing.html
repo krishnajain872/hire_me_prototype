@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Billing Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white min-h-screen">
+<!-- Top App Bar -->
+<div class="sticky top-0 z-50 flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between border-b border-[#3b4354]/30 backdrop-blur-md">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/20 overflow-hidden">
+<div class="bg-center bg-no-repeat aspect-square bg-cover size-full" data-alt="Portrait of admin Krishna Jain" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCxtidWci8-QKgLsRQX3TIIHZmUyV6DiG5WZ1F0hY-0bYW10c97JkDalV1o0zXcXjoEDnMSsBBBH5-RGP9UxZt-D4PLDAWJSwYMUjO-Yv7i02-rQGVwpexzFBJKRtyTG-zP7FYPZ3RFbkvXFF86gDYO_n0-GSfSxH5ffXxt6pS9iDjpsTjLl7M3sOXd6jZAWbCQmkx2nyAaqUn7snP43uPiIyOp9Wded7OlNPwLgVQ43LomkqiRUl8lpqvBB4a6oIsljhj5vlKpl-4H");'></div>
+</div>
+<h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 ml-3">Expense Management</h2>
+<div class="flex w-10 items-center justify-end">
+<button class="flex cursor-pointer items-center justify-center rounded-lg size-10 bg-transparent text-gray-900 dark:text-white">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</div>
+<main class="max-w-[480px] mx-auto pb-24">
+<!-- Summary Card -->
+<div class="p-4">
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-lg bg-[#1c1f27] border border-[#3b4354]/50 overflow-hidden">
+<div class="w-full h-32 bg-gradient-to-br from-primary to-[#0a2e7a] flex items-center px-6 relative overflow-hidden" data-alt="Abstract blue gradient background pattern">
+<div class="absolute -right-4 -top-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]">account_balance_wallet</span>
+</div>
+<div>
+<p class="text-white/80 text-xs font-medium uppercase tracking-wider">Current Balance</p>
+<p class="text-white text-3xl font-bold leading-tight tracking-[-0.015em]">$12,450.00</p>
+</div>
+</div>
+<div class="flex w-full flex-col gap-3 py-4 px-4">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-[#9da6b9] text-xs font-medium uppercase tracking-wider">Active Client</p>
+<p class="text-white text-base font-semibold">Acme Corporation</p>
+</div>
+<button class="flex items-center justify-center rounded-lg h-9 px-4 bg-primary text-white text-sm font-semibold shadow-sm hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-[18px] mr-1">send</span>
+<span>Send Invoice</span>
+</button>
+</div>
+<div class="h-[1px] bg-[#3b4354]/50 w-full"></div>
+<div class="flex justify-between text-xs text-[#9da6b9]">
+<span>Last billed: Oct 12, 2023</span>
+<span class="flex items-center text-green-400">
+<span class="material-symbols-outlined text-[14px] mr-1">check_circle</span>
+                            Paid
+                        </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section Header -->
+<div class="flex items-center justify-between px-4 pt-4 pb-2">
+<h3 class="text-gray-900 dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">Log New Expense</h3>
+<span class="material-symbols-outlined text-[#9da6b9]">add_circle</span>
+</div>
+<!-- Form Section -->
+<div class="space-y-1">
+<!-- Client Selector -->
+<div class="flex flex-wrap items-end gap-4 px-4 py-2">
+<label class="flex flex-col flex-1">
+<p class="text-gray-700 dark:text-gray-300 text-sm font-semibold pb-2">Client</p>
+<div class="relative">
+<select class="appearance-none flex w-full rounded-lg text-white border border-[#3b4354] bg-[#1c1f27] h-14 placeholder:text-[#9da6b9] px-4 text-base font-normal leading-normal focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+<option value="acme">Acme Corp</option>
+<option value="globex">Globex Inc</option>
+<option value="soy">Soylent Corp</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-[#9da6b9] pointer-events-none">unfold_more</span>
+</div>
+</label>
+</div>
+<!-- Project Selector -->
+<div class="flex flex-wrap items-end gap-4 px-4 py-2">
+<label class="flex flex-col flex-1">
+<p class="text-gray-700 dark:text-gray-300 text-sm font-semibold pb-2">Project</p>
+<div class="relative">
+<select class="appearance-none flex w-full rounded-lg text-white border border-[#3b4354] bg-[#1c1f27] h-14 placeholder:text-[#9da6b9] px-4 text-base font-normal leading-normal focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+<option value="web">Web Redesign Q4</option>
+<option value="app">Mobile App Alpha</option>
+<option value="seo">SEO Strategy</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-[#9da6b9] pointer-events-none">unfold_more</span>
+</div>
+</label>
+</div>
+<!-- Expense Title -->
+<div class="flex flex-wrap items-end gap-4 px-4 py-2">
+<label class="flex flex-col flex-1">
+<p class="text-gray-700 dark:text-gray-300 text-sm font-semibold pb-2">Expense Title</p>
+<input class="flex w-full rounded-lg text-white border border-[#3b4354] bg-[#1c1f27] h-14 placeholder:text-[#9da6b9]/50 px-4 text-base font-normal leading-normal focus:ring-2 focus:ring-primary focus:border-primary outline-none" placeholder="e.g., AWS Hosting Fees" type="text"/>
+</label>
+</div>
+<!-- Amount and Category -->
+<div class="flex gap-4 px-4 py-2">
+<label class="flex flex-col w-1/2">
+<p class="text-gray-700 dark:text-gray-300 text-sm font-semibold pb-2">Amount</p>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#9da6b9]">$</span>
+<input class="flex w-full rounded-lg text-white border border-[#3b4354] bg-[#1c1f27] h-14 placeholder:text-[#9da6b9]/50 pl-8 pr-4 text-base font-normal leading-normal focus:ring-2 focus:ring-primary focus:border-primary outline-none" placeholder="0.00" type="number"/>
+</div>
+</label>
+<label class="flex flex-col w-1/2">
+<p class="text-gray-700 dark:text-gray-300 text-sm font-semibold pb-2">Category</p>
+<div class="relative">
+<select class="appearance-none flex w-full rounded-lg text-white border border-[#3b4354] bg-[#1c1f27] h-14 placeholder:text-[#9da6b9] px-4 text-base font-normal leading-normal focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+<option value="software">Software</option>
+<option value="travel">Travel</option>
+<option value="labor">Labor</option>
+<option value="marketing">Marketing</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-[#9da6b9] pointer-events-none">expand_more</span>
+</div>
+</label>
+</div>
+<!-- Upload Invoice -->
+<div class="px-4 py-4">
+<p class="text-gray-700 dark:text-gray-300 text-sm font-semibold pb-2">Invoice Attachment</p>
+<div class="flex flex-col items-center justify-center border-2 border-dashed border-[#3b4354] rounded-xl p-6 bg-[#1c1f27]/30 group hover:border-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-4xl text-[#9da6b9] group-hover:text-primary mb-2">cloud_upload</span>
+<p class="text-[#9da6b9] text-sm">Tap to upload PDF or Image</p>
+<p class="text-[#9da6b9]/50 text-xs mt-1">Maximum size 5MB</p>
+</div>
+</div>
+</div>
+<!-- Footer Action Button -->
+<div class="fixed bottom-0 left-0 right-0 max-w-[480px] mx-auto p-4 bg-background-light dark:bg-background-dark/80 backdrop-blur-lg">
+<button class="flex w-full items-center justify-center rounded-xl h-14 bg-primary text-white text-lg font-bold shadow-lg shadow-primary/20 hover:scale-[1.01] transition-transform active:scale-95">
+                Save Expense Entry
+            </button>
+</div>
+<!-- Spacer for FAB -->
+<div class="h-20"></div>
+</main>
+<!-- Bottom Navigation Mockup (iOS Style) -->
+<div class="fixed bottom-0 inset-x-0 hidden">
+<!-- Kept hidden as it's not explicitly requested but standard for iOS layouts -->
+</div>
+</body></html>

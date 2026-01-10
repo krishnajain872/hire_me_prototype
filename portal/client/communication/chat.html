@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chat with Accountant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }#schedule-modal:target {
+            display: flex;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-screen max-w-[480px] mx-auto flex-col bg-white dark:bg-background-dark overflow-hidden shadow-2xl">
+<div class="flex items-center bg-white dark:bg-background-dark p-4 border-b border-[#dbdfe6] dark:border-gray-800 justify-between">
+<div class="flex items-center gap-3">
+<button class="text-[#111318] dark:text-white" onclick="window.history.back()">
+    <span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-gray-100" data-alt="Professional portrait of a female financial consultant" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCumY0JtuyAM2Mrxp9BaLr6_nJt7xzlwoaLg5R1bt0TqpGy_H2pReP0ln8Jkfk18o_WCVjElo_5cnyD4F--yLqfFSTeF0tP4g9vWtUVI9fGhBYUCvscLl6uxZXy2eGIOXcK9BqlCFMoTxRhVNK6t5uQjZ71Q99Xi39DZLORs5eVo4knWn3EK1rdUvdsghsQ2S1B2B7hjZL_mV-ERfiqbo5Eg_FftTtll9SwWuhBLH2fHyoJWhz6BTVa3EIezcCQ5poOqsrEtTmr5p6k");'>
+</div>
+<div>
+<h2 class="text-[#111318] dark:text-white text-base font-bold leading-tight">Sarah Miller, CPA</h2>
+<p class="text-xs text-green-500 font-medium flex items-center gap-1">
+<span class="size-1.5 bg-green-500 rounded-full"></span>
+                    Online now
+                </p>
+</div>
+</div>
+<div class="flex gap-1 items-center">
+<a class="flex flex-col items-center p-2 text-primary hover:bg-primary/5 rounded-xl transition-colors" href="#schedule-modal">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-[9px] font-bold uppercase tracking-tighter">Schedule</span>
+</a>
+<button class="p-2 text-[#111318] dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors">
+<span class="material-symbols-outlined">call</span>
+</button>
+<button class="p-2 text-[#111318] dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark">
+<div class="flex border-b border-[#dbdfe6] dark:border-gray-800 px-4 justify-between">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-primary pb-[10px] pt-3 flex-1" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Chat</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#616f89] dark:text-gray-400 pb-[10px] pt-3 flex-1" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Shared Files</p>
+</a>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-4 bg-background-light dark:bg-background-dark/50">
+<div class="flex justify-center">
+<p class="text-[#616f89] dark:text-gray-500 text-[11px] font-normal leading-normal py-1 px-4 bg-white/50 dark:bg-gray-800/50 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">lock</span>
+                End-to-end encrypted financial session
+            </p>
+</div>
+<div class="flex justify-center my-4">
+<span class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Today</span>
+</div>
+<div class="flex items-end gap-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-8 shrink-0 mb-1" data-alt="Consultant profile small" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBcS1MSDFgGvJ_p7fNSHMvK9V28v0aXsBsDTCd3gULzndIcRsWro1vulmIsW0h-bV6z9b4lqgBWoQDrm2omHzNRFV7qE0uc-f7p31EgPhKn5lv_MITPECmwsYxh_PN6rbeLrtMckz4PLjdrHGcvQ0L65OPyiFtGyM8a73VXf4GHtMSTC0eFk5A1OiiRB8I9-izeyPBueU4bHCYyX-PzaWr8gz9lqB0AypklM1WN172chBAYiZ0JWMAo_2YodzfSqqL5o0twNtUzu8AS");'>
+</div>
+<div class="flex flex-1 flex-col gap-1 items-start">
+<div class="flex flex-col gap-1 max-w-[85%]">
+<div class="bg-white dark:bg-gray-800 text-[#111318] dark:text-gray-100 text-sm font-normal leading-relaxed rounded-2xl rounded-bl-none px-4 py-3 shadow-sm">
+                        Hi Krishna, I've reviewed your Q3 expense report. Can you provide the receipt for the hardware purchase on August 14th?
+                    </div>
+<p class="text-[10px] text-gray-400 ml-1">10:45 AM</p>
+</div>
+</div>
+</div>
+<div class="flex items-end gap-2 justify-end">
+<div class="flex flex-1 flex-col gap-1 items-end">
+<div class="flex flex-col gap-1 max-w-[85%] items-end">
+<div class="bg-primary text-white text-sm font-normal leading-relaxed rounded-2xl rounded-br-none px-4 py-3 shadow-md shadow-primary/20">
+                        Sure, I am attaching the PDF right now. Just a second.
+                    </div>
+<div class="flex items-center gap-1 mr-1">
+<p class="text-[10px] text-gray-400">10:47 AM</p>
+<span class="material-symbols-outlined text-primary text-[14px]">done_all</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-end gap-2 justify-end">
+<div class="flex flex-col gap-1 items-end max-w-[85%]">
+<div class="bg-primary/10 dark:bg-primary/20 border border-primary/20 rounded-2xl rounded-br-none p-3 flex items-center gap-3 w-full">
+<div class="bg-primary size-10 rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white">picture_as_pdf</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-bold text-primary truncate">Receipt_HW_Aug14.pdf</p>
+<p class="text-[11px] text-primary/70">1.2 MB • PDF Document</p>
+</div>
+</div>
+<div class="flex items-center gap-1 mr-1">
+<p class="text-[10px] text-gray-400">10:48 AM</p>
+<span class="material-symbols-outlined text-primary text-[14px]">done_all</span>
+</div>
+</div>
+</div>
+<div class="flex items-end gap-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-8 shrink-0 mb-1" data-alt="Consultant profile small" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDb1klOj9prgO5t6YkcqXo3RGrjYeWFNpl87AAB9cCvtfSNL2761HrKPuQdGsrMjELWAv-uhlIA85GWV6VYeCTKgc1mHiAULLSpnPrCrqoWrxevo_5fUdOaWuM2VBeSR57HdtijvV90TOLcx9Xuoxpo4cfTE2tZ9-m_jEpOePRTFtqM4VaNhEYR6wwG-kZ8AXL9O4o9hD2ckKsLGCgm5FJ9CAeoPCbp_H9u7fHvzrhjDGVyyEIv2QtbR1u3M_3-ho9TfAmkw5d2ECoG");'>
+</div>
+<div class="flex flex-1 flex-col gap-1 items-start">
+<div class="flex flex-col gap-1 max-w-[85%]">
+<div class="bg-white dark:bg-gray-800 text-[#111318] dark:text-gray-100 text-sm font-normal leading-relaxed rounded-2xl rounded-bl-none px-4 py-3 shadow-sm">
+                        Got it. This looks perfect for the tax filing. I'll add this to the Q3 folder. Anything else you need for today?
+                    </div>
+<p class="text-[10px] text-gray-400 ml-1">10:50 AM</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark border-t border-[#dbdfe6] dark:border-gray-800 p-4 pb-8">
+<div class="flex items-center gap-2 bg-[#f0f2f4] dark:bg-gray-800 rounded-full px-4 py-2">
+<button class="text-gray-500 dark:text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-sm text-[#111318] dark:text-white placeholder:text-gray-400" placeholder="Type a message..." type="text"/>
+<button class="text-gray-500 dark:text-gray-400 hover:text-primary transition-colors mr-1">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<button class="bg-primary text-white size-8 rounded-full flex items-center justify-center shrink-0 shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</div>
+</div>
+<div class="hidden absolute inset-0 z-50 bg-black/60 flex-col justify-end" id="schedule-modal">
+<div class="bg-white dark:bg-background-dark rounded-t-[32px] w-full max-h-[90%] overflow-hidden flex flex-col shadow-2xl">
+<div class="flex items-center justify-between p-6 border-b border-gray-100 dark:border-gray-800">
+<h3 class="text-xl font-bold text-[#111318] dark:text-white">Schedule Meeting</h3>
+<a class="bg-gray-100 dark:bg-gray-800 p-2 rounded-full text-gray-500" href="#">
+<span class="material-symbols-outlined">close</span>
+</a>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-6 no-scrollbar">
+<div>
+<div class="flex justify-between items-center mb-4">
+<label class="text-sm font-bold text-gray-500 uppercase tracking-wider">Select Date</label>
+<p class="text-sm font-semibold text-primary">October 2023</p>
+</div>
+<div class="grid grid-cols-7 gap-2">
+<div class="text-center text-[10px] text-gray-400 font-bold mb-1">MON</div>
+<div class="text-center text-[10px] text-gray-400 font-bold mb-1">TUE</div>
+<div class="text-center text-[10px] text-gray-400 font-bold mb-1">WED</div>
+<div class="text-center text-[10px] text-gray-400 font-bold mb-1">THU</div>
+<div class="text-center text-[10px] text-gray-400 font-bold mb-1">FRI</div>
+<div class="text-center text-[10px] text-gray-400 font-bold mb-1">SAT</div>
+<div class="text-center text-[10px] text-gray-400 font-bold mb-1">SUN</div>
+<div class="aspect-square flex items-center justify-center text-sm font-medium text-gray-300">25</div>
+<div class="aspect-square flex items-center justify-center text-sm font-medium text-gray-300">26</div>
+<div class="aspect-square flex items-center justify-center text-sm font-medium text-gray-300">27</div>
+<div class="aspect-square flex items-center justify-center text-sm font-medium text-gray-300">28</div>
+<div class="aspect-square flex items-center justify-center text-sm font-medium text-[#111318] dark:text-white bg-gray-50 dark:bg-gray-800 rounded-lg">1</div>
+<div class="aspect-square flex items-center justify-center text-sm font-medium text-[#111318] dark:text-white bg-gray-50 dark:bg-gray-800 rounded-lg">2</div>
+<div class="aspect-square flex items-center justify-center text-sm font-medium text-[#111318] dark:text-white bg-gray-50 dark:bg-gray-800 rounded-lg">3</div>
+<div class="aspect-square flex items-center justify-center text-sm font-medium text-[#111318] dark:text-white bg-gray-50 dark:bg-gray-800 rounded-lg">4</div>
+<div class="aspect-square flex items-center justify-center text-sm font-medium text-white bg-primary rounded-lg shadow-lg shadow-primary/30 ring-2 ring-primary ring-offset-2 dark:ring-offset-background-dark">5</div>
+<div class="aspect-square flex items-center justify-center text-sm font-medium text-[#111318] dark:text-white bg-gray-50 dark:bg-gray-800 rounded-lg">6</div>
+<div class="aspect-square flex items-center justify-center text-sm font-medium text-[#111318] dark:text-white bg-gray-50 dark:bg-gray-800 rounded-lg">7</div>
+<div class="aspect-square flex items-center justify-center text-sm font-medium text-[#111318] dark:text-white bg-gray-50 dark:bg-gray-800 rounded-lg">8</div>
+<div class="aspect-square flex items-center justify-center text-sm font-medium text-[#111318] dark:text-white bg-gray-50 dark:bg-gray-800 rounded-lg">9</div>
+<div class="aspect-square flex items-center justify-center text-sm font-medium text-[#111318] dark:text-white bg-gray-50 dark:bg-gray-800 rounded-lg">10</div>
+</div>
+</div>
+<div>
+<label class="text-sm font-bold text-gray-500 uppercase tracking-wider block mb-4">Available Time Slots</label>
+<div class="grid grid-cols-3 gap-3">
+<button class="py-3 px-2 border border-gray-100 dark:border-gray-800 rounded-xl text-sm font-bold text-[#111318] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">09:00 AM</button>
+<button class="py-3 px-2 border border-primary bg-primary/5 rounded-xl text-sm font-bold text-primary">10:30 AM</button>
+<button class="py-3 px-2 border border-gray-100 dark:border-gray-800 rounded-xl text-sm font-bold text-[#111318] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">11:00 AM</button>
+<button class="py-3 px-2 border border-gray-100 dark:border-gray-800 rounded-xl text-sm font-bold text-[#111318] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">02:30 PM</button>
+<button class="py-3 px-2 border border-gray-100 dark:border-gray-800 rounded-xl text-sm font-bold text-[#111318] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">04:00 PM</button>
+<button class="py-3 px-2 border border-gray-100 dark:border-gray-800 rounded-xl text-sm font-bold text-[#111318] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">05:15 PM</button>
+</div>
+</div>
+<div>
+<label class="text-sm font-bold text-gray-500 uppercase tracking-wider block mb-3">Meeting Agenda</label>
+<textarea class="w-full bg-gray-50 dark:bg-gray-800 border-none rounded-2xl p-4 text-sm text-[#111318] dark:text-white placeholder:text-gray-400 focus:ring-1 focus:ring-primary min-h-[100px]" placeholder="Briefly describe what you'd like to discuss..."></textarea>
+</div>
+</div>
+<div class="p-6 border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-background-dark">
+<button class="w-full bg-primary text-white py-4 rounded-2xl font-bold shadow-lg shadow-primary/30 active:scale-[0.98] transition-all">
+                    Confirm Booking
+                </button>
+</div>
+</div>
+</div>
+<div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-gray-300 dark:bg-gray-700 rounded-full"></div>
+</div>
+
+</body></html>

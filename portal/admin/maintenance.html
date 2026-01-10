@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Maintenance Mode - Krishna Jain</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#135bec",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101622",
+            },
+            fontFamily: {
+              "display": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col text-slate-900 dark:text-white transition-colors duration-300">
+<!-- Top Navigation / Brand Mark -->
+<header class="flex items-center justify-between p-6 pt-12">
+<div class="flex items-center gap-2">
+<div class="bg-primary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary text-2xl">architecture</span>
+</div>
+<h2 class="text-lg font-bold tracking-tight">Krishna Jain</h2>
+</div>
+<div class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-200 dark:bg-slate-800">
+<span class="material-symbols-outlined text-sm">more_horiz</span>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col items-center justify-center px-6 pb-12">
+<!-- Illustration Section -->
+<div class="w-full max-w-[280px] aspect-square mb-8 relative">
+<div class="absolute inset-0 bg-primary/20 rounded-full blur-3xl opacity-30"></div>
+<div class="relative w-full h-full bg-slate-100 dark:bg-slate-800/50 rounded-3xl flex items-center justify-center overflow-hidden border border-slate-200 dark:border-slate-700">
+<div class="flex flex-col items-center gap-4">
+<span class="material-symbols-outlined text-primary text-7xl animate-pulse">settings_suggest</span>
+<div class="flex gap-2">
+<span class="w-2 h-2 rounded-full bg-primary/40"></span>
+<span class="w-2 h-2 rounded-full bg-primary/60"></span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+</div>
+<!-- Background visual elements -->
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl">code</span>
+</div>
+<div class="absolute bottom-0 left-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl">terminal</span>
+</div>
+</div>
+</div>
+<!-- Text Content -->
+<div class="text-center space-y-3 mb-8">
+<h1 class="text-3xl font-extrabold tracking-tight dark:text-white">Under Maintenance</h1>
+<p class="text-slate-500 dark:text-slate-400 max-w-xs mx-auto text-base leading-relaxed">
+                We are currently updating our servers to provide you with a faster experience. We'll be back shortly!
+            </p>
+</div>
+<!-- Info Cards -->
+<div class="w-full flex flex-col gap-3 mb-8">
+<div class="bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 p-5 rounded-2xl flex items-center gap-4">
+<div class="bg-primary/10 p-3 rounded-xl">
+<span class="material-symbols-outlined text-primary">schedule</span>
+</div>
+<div>
+<p class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Estimated Back Online</p>
+<p class="text-lg font-bold">2:00 PM EST</p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 p-5 rounded-2xl flex items-center gap-4">
+<div class="bg-emerald-500/10 p-3 rounded-xl">
+<span class="material-symbols-outlined text-emerald-500">check_circle</span>
+</div>
+<div>
+<p class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">System Status</p>
+<p class="text-lg font-bold">Partial Outage</p>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl">notifications_active</span>
+            Notify Me When Online
+        </button>
+</main>
+<!-- Footer Area -->
+<footer class="p-8 text-center">
+<a class="text-primary font-semibold text-sm hover:underline underline-offset-4 flex items-center justify-center gap-1" href="#">
+            Check Live Status Page
+            <span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+<div class="mt-6 flex justify-center items-center gap-1.5 opacity-40">
+<div class="w-1.5 h-1.5 rounded-full bg-slate-400"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-slate-400"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-slate-400"></div>
+</div>
+</footer>
+<!-- iOS Safe Area Spacer -->
+<div class="h-8 w-full bg-transparent"></div>
+</body></html>

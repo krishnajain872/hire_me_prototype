@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Client Project Hub</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#007AFF", // iOS System Blue
+                        "background-hub": "#F2F2F7", // iOS System Gray 6 (Light)
+                        "card-bg": "#FFFFFF",
+                        "text-main": "#000000",
+                        "text-secondary": "#8E8E93"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "ios": "12px",
+                        "ios-lg": "20px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-background-hub font-display text-text-main antialiased;
+                -webkit-tap-highlight-color: transparent;
+            }
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="pb-24">
+<div class="max-w-md mx-auto min-h-screen flex flex-col">
+<div class="h-12 w-full"></div>
+<header class="px-5 py-4 flex items-center justify-between sticky top-0 bg-background-hub/80 ios-blur z-30">
+<div class="flex items-center gap-3">
+    <button class="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center border border-gray-100" onclick="window.history.back()">
+        <span class="material-symbols-outlined text-gray-700 text-sm">arrow_back</span>
+    </button>
+    <div>
+        <p class="text-xs font-bold text-primary uppercase tracking-wider">Welcome back</p>
+        <h1 class="text-2xl font-extrabold tracking-tight">Project Hub</h1>
+    </div>
+</div>
+<button class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center border border-gray-100">
+<span class="material-symbols-outlined text-gray-700">account_circle</span>
+</button>
+</header>
+<main class="flex-1 px-5 space-y-6">
+<div class="grid grid-cols-2 gap-4 mt-2">
+<div class="bg-card-bg p-4 rounded-ios shadow-sm border border-gray-100">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-xl">payments</span>
+<span class="text-xs font-semibold text-text-secondary uppercase">Total Spent</span>
+</div>
+<p class="text-xl font-bold">$12,450</p>
+<p class="text-[10px] text-green-500 font-medium flex items-center gap-0.5 mt-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> 12% vs last month
+                    </p>
+</div>
+<div class="bg-card-bg p-4 rounded-ios shadow-sm border border-gray-100">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-orange-500 text-xl">rocket_launch</span>
+<span class="text-xs font-semibold text-text-secondary uppercase">Active</span>
+</div>
+<p class="text-xl font-bold">3 Projects</p>
+<p class="text-[10px] text-text-secondary font-medium mt-1">2 Milestones reached</p>
+</div>
+</div>
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold">Active Projects</h2>
+<button class="text-primary text-sm font-semibold">View All</button>
+</div>
+<div class="space-y-4">
+<div class="bg-card-bg rounded-ios-lg p-5 shadow-sm border border-gray-100 cursor-pointer hover:bg-gray-50 transition-colors" onclick="window.location.href='projects/progress.html'">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-bold text-base">E-commerce Mobile App</h3>
+<p class="text-xs text-text-secondary">UI/UX &amp; React Native Dev</p>
+</div>
+<span class="bg-blue-50 text-primary text-[10px] font-bold px-2 py-1 rounded-full uppercase">In Progress</span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-medium">
+<span>Progress</span>
+<span>65%</span>
+</div>
+<div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 65%"></div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-gray-50 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-text-secondary">calendar_today</span>
+<span class="text-xs text-text-secondary">Due Sep 24</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-gray-400 text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="bg-card-bg rounded-ios-lg p-5 shadow-sm border border-gray-100">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-bold text-base">Portfolio CMS</h3>
+<p class="text-xs text-text-secondary">Next.js &amp; Supabase</p>
+</div>
+<span class="bg-orange-50 text-orange-500 text-[10px] font-bold px-2 py-1 rounded-full uppercase">Review</span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-medium">
+<span>Progress</span>
+<span>92%</span>
+</div>
+<div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+<div class="bg-orange-400 h-full rounded-full" style="width: 92%"></div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-gray-50 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-orange-500">warning</span>
+<span class="text-xs text-text-secondary">Feedback needed</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-gray-400 text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<section class="pb-8">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold">Activity from Krishna</h2>
+<span class="material-symbols-outlined text-text-secondary">history</span>
+</div>
+<div class="bg-card-bg rounded-ios-lg divide-y divide-gray-100 shadow-sm border border-gray-100">
+<div class="p-4 flex gap-4">
+<div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">cloud_upload</span>
+</div>
+<div>
+<p class="text-sm font-semibold">New deployment live</p>
+<p class="text-xs text-text-secondary mt-0.5">Staging environment updated for E-commerce App.</p>
+<p class="text-[10px] text-text-secondary mt-2 font-medium">2 hours ago</p>
+</div>
+</div>
+<div class="p-4 flex gap-4">
+<div class="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-green-600">check_circle</span>
+</div>
+<div>
+<p class="text-sm font-semibold">Milestone Completed</p>
+<p class="text-xs text-text-secondary mt-0.5">Payment gateway integration is now fully functional.</p>
+<p class="text-[10px] text-text-secondary mt-2 font-medium">Yesterday</p>
+</div>
+</div>
+<div class="p-4 flex gap-4">
+<div class="w-10 h-10 rounded-full bg-purple-50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-purple-600">message</span>
+</div>
+<div>
+<p class="text-sm font-semibold">New Comment</p>
+<p class="text-xs text-text-secondary mt-0.5">"I've optimized the image loading on the home screen..."</p>
+<p class="text-[10px] text-text-secondary mt-2 font-medium">2 days ago</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 bg-white/80 ios-blur border-t border-gray-200 z-50 pb-safe">
+<div class="max-w-md mx-auto flex justify-around items-center h-[84px] px-2">
+<a class="flex flex-col items-center gap-1 w-full text-primary" href="#">
+<span class="material-symbols-outlined fill-[1]">grid_view</span>
+<span class="text-[10px] font-bold">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 w-full text-text-secondary hover:text-primary transition-colors" href="projects/progress.html">
+<span class="material-symbols-outlined">assignment</span>
+<span class="text-[10px] font-medium">Projects</span>
+</a>
+<a class="flex flex-col items-center gap-1 w-full text-text-secondary hover:text-primary transition-colors" href="financial/invoices.html">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-[10px] font-medium">Billing</span>
+</a>
+<a class="flex flex-col items-center gap-1 w-full text-text-secondary hover:text-primary transition-colors" href="communication/chat.html">
+<span class="material-symbols-outlined">forum</span>
+<span class="text-[10px] font-medium">Messages</span>
+</a>
+</div>
+</nav>
+</div>
+
+<script src="../../assets/js/main.js"></script>
+</body></html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e293b",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for better aesthetics */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen font-display antialiased text-gray-900 dark:text-white pb-10">
+<!-- Sticky Header -->
+<header class="sticky top-0 z-50 flex items-center justify-between px-4 py-3 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 transition-colors">
+<button class="flex items-center justify-center p-2 -ml-2 rounded-full active:bg-gray-200 dark:active:bg-gray-800 transition-colors" onclick="window.history.back()">
+<span class="material-symbols-outlined text-gray-900 dark:text-white" style="font-size: 24px;">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold leading-tight tracking-tight">Profile Management</h1>
+<button class="px-2 py-1 text-base font-bold text-primary hover:text-blue-500 transition-colors">
+            Save
+        </button>
+</header>
+<main class="w-full max-w-lg mx-auto">
+<!-- Profile Summary Section -->
+<section class="p-4">
+<div class="flex flex-col items-center p-6 bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-gray-200 dark:border-gray-700/50">
+<div class="relative group cursor-pointer">
+<div class="w-32 h-32 rounded-full bg-cover bg-center border-4 border-background-light dark:border-background-dark shadow-md" data-alt="Portrait of a smiling professional man" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBDMbCrQjzH0DGtRW75qMrcre-npPBF5QiolsLU-MkQGetTEAX7LfnS9KDnR2RY2M4-TRKJFmmG-943C8mbY8x4OjlkEZf_N-Qqe1QZG_i7rGXIY2hdafkQHzXPSnwV__sSiaIkDqDX_-uKNS6L4_FRVxV1sL2sGSPwbZyFVZD4r7bUI3u8MwfH46qAcuXYuUeLKUpylV4FwPBPz26MC_HOv3NH8HWn8_8cJ-utoan7aONJJ-1ojqFEJb1L7Ls3NZ14CukCLSIcrzYL');">
+</div>
+<div class="absolute bottom-0 right-0 p-2 bg-primary rounded-full text-white shadow-lg border-2 border-surface-light dark:border-surface-dark flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-size: 18px;">photo_camera</span>
+</div>
+</div>
+<h2 class="mt-4 text-xl font-bold text-center">Krishna Jain</h2>
+<p class="text-sm font-medium text-primary">Tap photo to edit</p>
+<div class="w-full mt-6">
+<label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2" for="bio">Professional Summary</label>
+<textarea class="w-full p-3 text-base rounded-lg bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-600 focus:border-primary focus:ring-1 focus:ring-primary outline-none resize-none placeholder-gray-400 dark:placeholder-gray-500 transition-all text-gray-800 dark:text-gray-200" id="bio" placeholder="Write a short professional bio..." rows="4">Senior Product Manager with 8+ years of experience in agile development, user-centric design, and cross-functional team leadership. Passionate about building scalable mobile solutions.</textarea>
+</div>
+</div>
+</section>
+<!-- Experience Section -->
+<section class="px-4 mt-2">
+<div class="flex items-center justify-between mb-3 px-1">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white">Work Experience</h3>
+<button class="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">add</span>
+</button>
+</div>
+<div class="space-y-3">
+<!-- Experience Item 1 -->
+<div class="group relative flex flex-col sm:flex-row gap-4 p-4 bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-gray-200 dark:border-gray-700/50">
+<!-- Drag Handle (Mobile Optimization: visible but subtle) -->
+<div class="absolute right-3 top-3 text-gray-300 dark:text-gray-600 cursor-grab active:cursor-grabbing">
+<span class="material-symbols-outlined" style="font-size: 20px;">drag_indicator</span>
+</div>
+<div class="flex gap-4 pr-6">
+<div class="shrink-0 w-14 h-14 rounded-lg bg-gray-100 dark:bg-gray-800 bg-center bg-cover border border-gray-200 dark:border-gray-700" data-alt="Modern corporate building glass facade abstract" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDE1jMajuzJ3Hd0W52s7Aa95-7HopcuQNEp-VCxLwmLpQAkPJHmj-6hyYhRCOWATy_OzGV42XVN98G8VXpZZ7q7r66LZiJVtWLsEcE-zotLIaHL7u-ZLqU9xsgxgazx9j64BaC0ovUazikx5Y8c8ND2oripjM8G88mmTrZmvKrA0kmDh-2r8OrFFwcPgavL8cp8FPhoeFhKHP8U5MlB4A__xucxLtW_nVJqZ0nXYT1KdkmwsFDILmoMAKC0YRfRPXa9t89YxkRfUA6q');"></div>
+<div class="flex-1 min-w-0">
+<h4 class="text-base font-bold text-gray-900 dark:text-white truncate">Senior Product Manager</h4>
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">TechCorp Inc.</p>
+<p class="text-xs font-normal text-gray-400 dark:text-gray-500 mt-1">Jan 2020 - Present • 3 yrs 5 mos</p>
+</div>
+</div>
+<div class="border-t border-gray-100 dark:border-gray-700 pt-3 mt-1 sm:pt-0 sm:mt-0 sm:border-0 sm:pl-4 sm:border-l sm:w-12 flex sm:flex-col justify-end sm:justify-center items-center gap-3">
+<button class="p-2 text-gray-400 hover:text-primary dark:text-gray-500 dark:hover:text-primary transition-colors rounded-full hover:bg-gray-100 dark:hover:bg-gray-800">
+<span class="material-symbols-outlined" style="font-size: 20px;">edit</span>
+</button>
+<button class="p-2 text-gray-400 hover:text-red-500 dark:text-gray-500 dark:hover:text-red-500 transition-colors rounded-full hover:bg-gray-100 dark:hover:bg-gray-800">
+<span class="material-symbols-outlined" style="font-size: 20px;">delete</span>
+</button>
+</div>
+</div>
+<!-- Experience Item 2 -->
+<div class="group relative flex flex-col sm:flex-row gap-4 p-4 bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-gray-200 dark:border-gray-700/50">
+<div class="absolute right-3 top-3 text-gray-300 dark:text-gray-600 cursor-grab active:cursor-grabbing">
+<span class="material-symbols-outlined" style="font-size: 20px;">drag_indicator</span>
+</div>
+<div class="flex gap-4 pr-6">
+<div class="shrink-0 w-14 h-14 rounded-lg bg-gray-100 dark:bg-gray-800 bg-center bg-cover border border-gray-200 dark:border-gray-700" data-alt="Minimalist abstract architectural pattern" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuATlSKsaBmJw11_xNLWcdH4MKSLUfzb3BiNe0YjPry49Yue4rn0lgjbqP_rTVH9aVDIAY_f7Hj9pxIBxyvmDoygW0b8nfubAa0X02HHi5Xec00eUUOkdb2xkB55XEYY0j-ksPIDXRW6F8xHMKu_5PG2JI3Vxo5MvYzI5TwSqFBMVtNgmlVCcVJKRvBAUTKv15RVRLrJj4mJJ6Q6mtBAaRqHJuThllz8zV8u3YEdURDvRbMDuqIfgGY-Une8HFgLVjqq2-c_TcDA51no');"></div>
+<div class="flex-1 min-w-0">
+<h4 class="text-base font-bold text-gray-900 dark:text-white truncate">Product Owner</h4>
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">Innovate Solutions</p>
+<p class="text-xs font-normal text-gray-400 dark:text-gray-500 mt-1">Jun 2017 - Dec 2019 • 2 yrs 7 mos</p>
+</div>
+</div>
+<div class="border-t border-gray-100 dark:border-gray-700 pt-3 mt-1 sm:pt-0 sm:mt-0 sm:border-0 sm:pl-4 sm:border-l sm:w-12 flex sm:flex-col justify-end sm:justify-center items-center gap-3">
+<button class="p-2 text-gray-400 hover:text-primary dark:text-gray-500 dark:hover:text-primary transition-colors rounded-full hover:bg-gray-100 dark:hover:bg-gray-800">
+<span class="material-symbols-outlined" style="font-size: 20px;">edit</span>
+</button>
+<button class="p-2 text-gray-400 hover:text-red-500 dark:text-gray-500 dark:hover:text-red-500 transition-colors rounded-full hover:bg-gray-100 dark:hover:bg-gray-800">
+<span class="material-symbols-outlined" style="font-size: 20px;">delete</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Education Section -->
+<section class="px-4 mt-8">
+<div class="flex items-center justify-between mb-3 px-1">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white">Education</h3>
+<button class="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">add</span>
+</button>
+</div>
+<div class="space-y-3">
+<!-- Education Item 1 -->
+<div class="flex flex-col sm:flex-row gap-4 p-4 bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-gray-200 dark:border-gray-700/50">
+<div class="flex gap-4 flex-1">
+<div class="shrink-0 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-size: 24px;">school</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-base font-bold text-gray-900 dark:text-white">Stanford University</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400">Master of Business Administration (MBA)</p>
+<p class="text-xs text-gray-400 dark:text-gray-500 mt-1">2015 - 2017</p>
+</div>
+</div>
+<div class="flex sm:flex-col justify-end sm:justify-center items-center gap-1 sm:pl-2">
+<button class="p-2 text-gray-400 hover:text-primary dark:text-gray-500 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">edit</span>
+</button>
+</div>
+</div>
+<!-- Education Item 2 -->
+<div class="flex flex-col sm:flex-row gap-4 p-4 bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-gray-200 dark:border-gray-700/50">
+<div class="flex gap-4 flex-1">
+<div class="shrink-0 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-size: 24px;">school</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-base font-bold text-gray-900 dark:text-white">University of California, Berkeley</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400">B.S. Computer Science</p>
+<p class="text-xs text-gray-400 dark:text-gray-500 mt-1">2011 - 2015</p>
+</div>
+</div>
+<div class="flex sm:flex-col justify-end sm:justify-center items-center gap-1 sm:pl-2">
+<button class="p-2 text-gray-400 hover:text-primary dark:text-gray-500 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">edit</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Safe Area Spacer -->
+<div class="h-8"></div>
+</main>
+</body></html>

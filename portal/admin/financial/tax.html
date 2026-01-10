@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Tax Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen pb-24">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 py-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-cover bg-center border-2 border-primary/30" data-alt="Professional headshot of Krishna Jain" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA-Woq73PvsKhIhiKLpToBl9D2nHz05FQ2RDma7WK71nP51odQ9vhTmSuF5S4EmuOmGZnwsZpqf5_9-s5Jv-oWBrJYiMpIiLDuIZlFjlZ119n_HdIv9OTf-zW1Lw0aAKLqogdcO7xqKHgwJHBZRSBIS6sWH1ZFg9du0FQ_f6L3w3gKEmEhlZrLAvTg5Vi8WHbYcBhT8419OiygbV1i3saTQLs3GSwdQN9oTigs_Ev_xt4ldojxFP7lV4FiunJbb8KZgvY-bVJznxMQR')"></div>
+<div>
+<p class="text-xs font-medium text-slate-500 dark:text-slate-400">Welcome back,</p>
+<h1 class="text-sm font-bold">Krishna Jain</h1>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-md mx-auto">
+<!-- Dashboard Title -->
+<div class="px-4 pt-6 pb-2">
+<h2 class="text-2xl font-extrabold tracking-tight">Tax Dashboard</h2>
+<p class="text-sm text-slate-500 dark:text-slate-400">Financial overview for your business</p>
+</div>
+<!-- Fiscal Year Toggle -->
+<div class="px-4 py-3">
+<div class="flex h-11 items-center justify-center rounded-xl bg-slate-200 dark:bg-slate-800/50 p-1">
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-slate-700 has-[:checked]:shadow-sm has-[:checked]:text-primary text-slate-500 dark:text-slate-400 text-sm font-semibold transition-all">
+<span class="truncate">FY 2024</span>
+<input checked="" class="hidden" name="fiscal_year" type="radio" value="2024"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-slate-700 has-[:checked]:shadow-sm has-[:checked]:text-primary text-slate-500 dark:text-slate-400 text-sm font-semibold transition-all">
+<span class="truncate">FY 2023</span>
+<input class="hidden" name="fiscal_year" type="radio" value="2023"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-slate-700 has-[:checked]:shadow-sm has-[:checked]:text-primary text-slate-500 dark:text-slate-400 text-sm font-semibold transition-all">
+<span class="truncate">FY 2022</span>
+<input class="hidden" name="fiscal_year" type="radio" value="2022"/>
+</label>
+</div>
+</div>
+<!-- Key Metrics Scroll -->
+<div class="flex overflow-x-auto no-scrollbar gap-4 px-4 py-4">
+<!-- Metric 1 -->
+<div class="flex min-w-[260px] flex-col gap-4 rounded-2xl p-6 bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700/50">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<span class="text-emerald-500 text-xs font-bold bg-emerald-500/10 px-2 py-1 rounded-full">+12.4%</span>
+</div>
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total Revenue</p>
+<p class="text-2xl font-extrabold mt-1">$482,500.00</p>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="flex min-w-[260px] flex-col gap-4 rounded-2xl p-6 bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700/50">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-amber-500/10 rounded-lg">
+<span class="material-symbols-outlined text-amber-500">account_balance_wallet</span>
+</div>
+<span class="text-amber-500 text-xs font-bold bg-amber-500/10 px-2 py-1 rounded-full">Due soon</span>
+</div>
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Estimated Tax</p>
+<p class="text-2xl font-extrabold mt-1">$72,375.00</p>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="flex min-w-[260px] flex-col gap-4 rounded-2xl p-6 bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700/50">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-emerald-500/10 rounded-lg">
+<span class="material-symbols-outlined text-emerald-500">verified</span>
+</div>
+<span class="text-emerald-500 text-xs font-bold bg-emerald-500/10 px-2 py-1 rounded-full">95% Paid</span>
+</div>
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Tax Collected</p>
+<p class="text-2xl font-extrabold mt-1">$68,920.00</p>
+</div>
+</div>
+</div>
+<!-- Tax Collection Chart -->
+<div class="px-4 py-6">
+<div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700/50">
+<div class="flex justify-between items-end mb-6">
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Monthly Collection</p>
+<p class="text-3xl font-extrabold mt-1">$68,920</p>
+</div>
+<div class="flex items-center gap-1 text-emerald-500 text-sm font-bold">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                        5.4%
+                    </div>
+</div>
+<div class="grid grid-cols-6 gap-3 items-end h-32 px-1">
+<div class="flex flex-col items-center gap-2">
+<div class="w-full bg-primary/20 rounded-t-sm" style="height: 40%;"></div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Jan</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-full bg-primary/40 rounded-t-sm" style="height: 65%;"></div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Feb</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-full bg-primary rounded-t-sm" style="height: 85%;"></div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Mar</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-full bg-primary/30 rounded-t-sm" style="height: 50%;"></div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Apr</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-full bg-primary/60 rounded-t-sm" style="height: 75%;"></div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">May</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-full bg-primary/80 rounded-t-sm" style="height: 90%;"></div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Jun</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Client Tax Contributions -->
+<div class="px-4 pb-8">
+<div class="flex items-center justify-between mb-4 px-1">
+<h3 class="text-lg font-bold">Client Contributions</h3>
+<button class="text-primary text-sm font-bold">See All</button>
+</div>
+<div class="space-y-3">
+<!-- Client 1 -->
+<div class="flex items-center justify-between p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700/50 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">AS</div>
+<div>
+<p class="text-sm font-bold">Acme Systems Inc.</p>
+<p class="text-xs text-slate-500">Revenue: $84,200</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-extrabold text-emerald-500">$12,630</p>
+<p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Tax Paid</p>
+</div>
+</div>
+<!-- Client 2 -->
+<div class="flex items-center justify-between p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700/50 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-amber-500/10 flex items-center justify-center text-amber-500 font-bold">GL</div>
+<div>
+<p class="text-sm font-bold">Global Logistics</p>
+<p class="text-xs text-slate-500">Revenue: $122,000</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-extrabold text-amber-500">$18,300</p>
+<p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Pending</p>
+</div>
+</div>
+<!-- Client 3 -->
+<div class="flex items-center justify-between p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700/50 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-indigo-500/10 flex items-center justify-center text-indigo-500 font-bold">NP</div>
+<div>
+<p class="text-sm font-bold">Nexus Photography</p>
+<p class="text-xs text-slate-500">Revenue: $42,500</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-extrabold text-emerald-500">$6,375</p>
+<p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Tax Paid</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar (Fixed) -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 safe-area-bottom">
+<div class="max-w-md mx-auto">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-primary/20 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">ios_share</span>
+                Generate Tax Export
+            </button>
+</div>
+</div>
+</body></html>

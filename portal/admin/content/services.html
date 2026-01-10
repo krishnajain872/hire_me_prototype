@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Services Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111318] dark:text-white">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top App Bar -->
+<div class="sticky top-0 z-10 flex items-center justify-between bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md px-4 py-3 border-b border-[#e5e7eb] dark:border-[#282e39]">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center rounded-full size-8 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors" onclick="window.history.back()">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">arrow_back</span>
+</button>
+<div class="flex flex-col">
+<h1 class="text-lg font-bold leading-tight tracking-[-0.015em]">Services</h1>
+<span class="text-xs text-[#6b7280] dark:text-[#9da6b9]">Admin Portal</span>
+</div>
+</div>
+<button class="flex items-center justify-center rounded-full size-10 bg-primary text-white hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[24px]">add</span>
+</button>
+</div>
+<!-- Search Bar -->
+<div class="px-4 py-3 sticky top-[65px] z-10 bg-background-light dark:bg-background-dark">
+<label class="flex flex-col w-full">
+<div class="flex w-full items-stretch rounded-xl h-11 bg-white dark:bg-[#282e39] shadow-sm border border-[#e5e7eb] dark:border-transparent transition-all focus-within:ring-2 focus-within:ring-primary/50">
+<div class="text-[#6b7280] dark:text-[#9da6b9] flex items-center justify-center pl-3 pr-2">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="flex w-full min-w-0 flex-1 bg-transparent text-[#111318] dark:text-white focus:outline-0 border-none placeholder:text-[#9da6b9] px-0 text-sm font-normal leading-normal" placeholder="Search services..." value=""/>
+<div class="text-[#6b7280] dark:text-[#9da6b9] flex items-center justify-center pr-3 pl-2">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</div>
+</div>
+</label>
+</div>
+<!-- Statistics / Quick Stats -->
+<div class="px-4 pb-2">
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+<div class="flex flex-col justify-center min-w-[140px] p-3 rounded-xl bg-white dark:bg-[#1c2333] border border-[#e5e7eb] dark:border-[#282e39]">
+<span class="text-xs font-medium text-[#6b7280] dark:text-[#9da6b9] mb-1">Total Services</span>
+<span class="text-2xl font-bold text-[#111318] dark:text-white">12</span>
+</div>
+<div class="flex flex-col justify-center min-w-[140px] p-3 rounded-xl bg-white dark:bg-[#1c2333] border border-[#e5e7eb] dark:border-[#282e39]">
+<span class="text-xs font-medium text-[#6b7280] dark:text-[#9da6b9] mb-1">Active</span>
+<span class="text-2xl font-bold text-green-500">9</span>
+</div>
+<div class="flex flex-col justify-center min-w-[140px] p-3 rounded-xl bg-white dark:bg-[#1c2333] border border-[#e5e7eb] dark:border-[#282e39]">
+<span class="text-xs font-medium text-[#6b7280] dark:text-[#9da6b9] mb-1">Drafts</span>
+<span class="text-2xl font-bold text-orange-400">3</span>
+</div>
+</div>
+</div>
+<!-- List Header -->
+<div class="flex items-center justify-between px-4 py-2 mt-2">
+<h2 class="text-sm font-bold uppercase tracking-wider text-[#6b7280] dark:text-[#9da6b9]">All Services</h2>
+<button class="text-primary text-sm font-medium">Sort by</button>
+</div>
+<!-- Service List -->
+<div class="flex flex-col gap-3 px-4 pb-20">
+<!-- Item 1 -->
+<div class="group relative flex flex-col bg-white dark:bg-[#1c2333] rounded-xl p-3 shadow-sm border border-[#e5e7eb] dark:border-[#282e39] active:scale-[0.98] transition-transform duration-100">
+<div class="flex gap-3">
+<div class="bg-center bg-no-repeat bg-cover rounded-lg size-[72px] shrink-0" data-alt="Abstract blue financial chart graphic" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCqY0vP12_8XT2y-12GfCd2-hmZ5PUXOWbHbNkHD2hvxyd0LY7m7HRc6xYl2gQEy613WV2IUVtP8lObmCKxNfazK5w7NnmHjLwNtXcarov4zaEys00_wg3ThZvmhWK6K-khaGSEkKxqPij8LE6Fww04f-qKLqWLNxhntHQyjt4bZrqJyMQdq7YUstBJOEPc4P43uurll3oPJbE298GlUqLIsyIwhGvOSWa5hiD_jrTSLFyahDsR0ZMCs-D-UAfItS-2XgRaj-lfHdey");'></div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="text-[#111318] dark:text-white text-base font-bold leading-tight truncate pr-2">Financial Consulting</h3>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                Active
+                            </span>
+</div>
+<p class="text-[#6b7280] dark:text-[#9da6b9] text-xs font-normal leading-relaxed mt-1 line-clamp-2">Comprehensive tax planning and investment strategies for high-net-worth individuals.</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-xs font-bold text-[#111318] dark:text-white">$150<span class="font-normal text-[#6b7280] dark:text-[#9da6b9]">/hr</span></span>
+</div>
+</div>
+</div>
+<div class="absolute top-3 right-3">
+<button class="text-[#9da6b9] hover:text-white p-1 -mr-2 -mt-2">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="group relative flex flex-col bg-white dark:bg-[#1c2333] rounded-xl p-3 shadow-sm border border-[#e5e7eb] dark:border-[#282e39] active:scale-[0.98] transition-transform duration-100">
+<div class="flex gap-3">
+<div class="bg-center bg-no-repeat bg-cover rounded-lg size-[72px] shrink-0" data-alt="Stock market growth graph" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBu6Pa2Gw2pRlNVmr345glPTxs1KFuvaMPtrX5NOLfYvx4b0azZ2127DkFGAruXOGG-aIlNps4Jo3gM1NJ33hEqrfQWjkAjAHygLpDFYtTm6ig5KkL5UlI03AspXKBai7Teceh9qIOZkGKw8_4Etmwwp5HXtWQJrE4BCRykRNq1DgIOENq64iJu57FGSZp9BMl312omM1lKxtfe28LluCpPxF1LjHlg72jwcRjjPxaLILfQMTyThbRCbHPmtIgXSrb24q2-W_ElblJN");'></div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="text-[#111318] dark:text-white text-base font-bold leading-tight truncate pr-2">Investment Advisory</h3>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                Active
+                            </span>
+</div>
+<p class="text-[#6b7280] dark:text-[#9da6b9] text-xs font-normal leading-relaxed mt-1 line-clamp-2">Personalized portfolio management designed for long term growth and stability.</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-xs font-bold text-[#111318] dark:text-white">$200<span class="font-normal text-[#6b7280] dark:text-[#9da6b9]">/hr</span></span>
+</div>
+</div>
+</div>
+<div class="absolute top-3 right-3">
+<button class="text-[#9da6b9] hover:text-white p-1 -mr-2 -mt-2">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="group relative flex flex-col bg-white dark:bg-[#1c2333] rounded-xl p-3 shadow-sm border border-[#e5e7eb] dark:border-[#282e39] active:scale-[0.98] transition-transform duration-100 opacity-80">
+<div class="flex gap-3">
+<div class="bg-center bg-no-repeat bg-cover rounded-lg size-[72px] shrink-0 grayscale" data-alt="Legal document signing" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDt9bMNVdlp8HJuDisgFUrl9FVew4ignSqG-TpxHgTxWBC9MAmiXNO5Mq71bOoOKbHpl1fEfR9H_5ACcYzah4xkNzHEwDFmPnXghoItvbVs63blh5a4nIq_Sv-RmhpyIUidP30yjnbvRpc9xVWyBdS-luXhrB3RB5bsUtlkFxt5Htr2nllZwkE2p7nE7TqJQkXc7Qq5kDrmVxB3M593aglok3QEpwBipKPbb7E41iph3Ac257Pb4TaGj6QWeUO3i8iw-WNy0sl_gZNG");'></div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="text-[#111318] dark:text-white text-base font-bold leading-tight truncate pr-2">Estate Planning</h3>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-gray-100 text-gray-800 dark:bg-gray-700/50 dark:text-gray-300">
+                                Draft
+                            </span>
+</div>
+<p class="text-[#6b7280] dark:text-[#9da6b9] text-xs font-normal leading-relaxed mt-1 line-clamp-2">Secure your legacy with professional will drafting and trust setup services.</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-xs font-bold text-[#111318] dark:text-white">$300<span class="font-normal text-[#6b7280] dark:text-[#9da6b9]">/hr</span></span>
+</div>
+</div>
+</div>
+<div class="absolute top-3 right-3">
+<button class="text-[#9da6b9] hover:text-white p-1 -mr-2 -mt-2">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="group relative flex flex-col bg-white dark:bg-[#1c2333] rounded-xl p-3 shadow-sm border border-[#e5e7eb] dark:border-[#282e39] active:scale-[0.98] transition-transform duration-100">
+<div class="flex gap-3">
+<div class="bg-center bg-no-repeat bg-cover rounded-lg size-[72px] shrink-0" data-alt="Corporate office building glass reflection" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC5ni0kIqmAROCOxNHOmFSCKp0EJlr3pqAEdfjfTAyyQjmfj55t7j7-xihf0u9798LtgK8H39UKiEYhlnc5ck2IGp39dZ91wOxyRFJopEQLnVYdKUEHjA4Y0XnoGP-gYFQNi01XGRHRis9bUi_WCUMpgtZg6UjoPWfcaDNa1LNuWzblxIHRAzVhHd7A75EoIfdDQNLMKmf05RGBzy8FoOV7PYx2a_qHZTEgCtJSTCrY5yP5oN5z2LJlmtC_FSCxSG7chbe9U2Ig0_Qh");'></div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="text-[#111318] dark:text-white text-base font-bold leading-tight truncate pr-2">Corporate Strategy</h3>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                Active
+                            </span>
+</div>
+<p class="text-[#6b7280] dark:text-[#9da6b9] text-xs font-normal leading-relaxed mt-1 line-clamp-2">Optimizing business operations for maximum efficiency and profit.</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-xs font-bold text-[#111318] dark:text-white">$450<span class="font-normal text-[#6b7280] dark:text-[#9da6b9]">/hr</span></span>
+</div>
+</div>
+</div>
+<div class="absolute top-3 right-3">
+<button class="text-[#9da6b9] hover:text-white p-1 -mr-2 -mt-2">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Floating Action Button (Alternative placement for quick access) -->
+<div class="fixed bottom-6 right-6 z-50">
+<button class="flex items-center justify-center size-14 rounded-full bg-primary text-white shadow-lg shadow-primary/40 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+</div>
+</div>
+</body></html>

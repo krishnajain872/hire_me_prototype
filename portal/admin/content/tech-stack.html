@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tech Stack Management</title>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#135bec",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101622",
+              "card-dark": "#1E1E1E",
+              "input-dark": "#282e39",
+            },
+            fontFamily: {
+              "display": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-white">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto border-x border-gray-200 dark:border-gray-800 shadow-2xl">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800/50">
+<button class="flex size-10 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors" onclick="window.history.back()">
+<span class="material-symbols-outlined text-slate-900 dark:text-white" style="font-size: 24px;">arrow_back</span>
+</button>
+<h2 class="text-lg font-bold leading-tight tracking-tight text-center flex-1">Tech Stack</h2>
+<button class="flex size-10 items-center justify-center rounded-full bg-primary text-white hover:bg-primary/90 transition-colors shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined" style="font-size: 24px;">add</span>
+</button>
+</header>
+<!-- Search Bar -->
+<div class="px-4 pt-4 pb-2">
+<div class="group flex w-full items-center rounded-xl bg-white dark:bg-input-dark border border-transparent focus-within:border-primary/50 transition-all shadow-sm">
+<div class="flex h-12 w-12 items-center justify-center text-gray-400">
+<span class="material-symbols-outlined" style="font-size: 24px;">search</span>
+</div>
+<input class="flex h-12 w-full flex-1 bg-transparent px-0 text-base text-slate-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:ring-0" placeholder="Search skills (e.g. Swift, Node.js)..."/>
+</div>
+</div>
+<!-- Filter Chips -->
+<div class="w-full overflow-x-auto no-scrollbar py-2 pl-4">
+<div class="flex gap-2 pr-4 min-w-max">
+<button class="flex h-9 items-center justify-center rounded-full bg-primary px-5 transition-transform active:scale-95">
+<p class="text-sm font-semibold text-white">All</p>
+</button>
+<button class="flex h-9 items-center justify-center rounded-full bg-white dark:bg-input-dark border border-gray-200 dark:border-gray-700 px-5 transition-transform active:scale-95">
+<p class="text-sm font-medium text-slate-600 dark:text-gray-300">Frontend</p>
+</button>
+<button class="flex h-9 items-center justify-center rounded-full bg-white dark:bg-input-dark border border-gray-200 dark:border-gray-700 px-5 transition-transform active:scale-95">
+<p class="text-sm font-medium text-slate-600 dark:text-gray-300">Backend</p>
+</button>
+<button class="flex h-9 items-center justify-center rounded-full bg-white dark:bg-input-dark border border-gray-200 dark:border-gray-700 px-5 transition-transform active:scale-95">
+<p class="text-sm font-medium text-slate-600 dark:text-gray-300">DevOps</p>
+</button>
+<button class="flex h-9 items-center justify-center rounded-full bg-white dark:bg-input-dark border border-gray-200 dark:border-gray-700 px-5 transition-transform active:scale-95">
+<p class="text-sm font-medium text-slate-600 dark:text-gray-300">Design</p>
+</button>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-4 w-full"></div>
+<!-- List Section -->
+<div class="flex flex-1 flex-col gap-3 px-4 pb-24">
+<!-- List Item 1 -->
+<div class="group flex items-center justify-between gap-4 rounded-xl bg-white dark:bg-card-dark p-3 shadow-sm border border-gray-100 dark:border-gray-800 transition-all active:scale-[0.99]">
+<div class="flex items-center gap-4">
+<div class="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-orange-100 dark:bg-orange-500/10">
+<!-- Placeholder logo using gradient/text if real image not available, but user wants proper image tags -->
+<div class="absolute inset-0 rounded-lg bg-gradient-to-br from-orange-400 to-red-500 opacity-20"></div>
+<span class="material-symbols-outlined text-orange-600 dark:text-orange-400" style="font-size: 28px;">code</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-base font-bold text-slate-900 dark:text-white leading-tight">Swift</p>
+<p class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400 mt-1">Mobile</p>
+</div>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[30px] w-[50px] cursor-pointer items-center rounded-full bg-gray-200 dark:bg-input-dark p-1 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors duration-200">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="h-[22px] w-[22px] rounded-full bg-white shadow-sm transition-all peer-checked:mr-0"></div>
+</label>
+</div>
+</div>
+<!-- List Item 2 -->
+<div class="group flex items-center justify-between gap-4 rounded-xl bg-white dark:bg-card-dark p-3 shadow-sm border border-gray-100 dark:border-gray-800 transition-all active:scale-[0.99]">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat bg-cover rounded-lg size-14 shrink-0 bg-blue-900/20" data-alt="React logo abstract representation blue atom" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBhucaqwx0m2VnNBKMzUgB5DBdK1y4qnYFRs69tVmAT25IwbAEznT2U1e8s314aOOM2V1ja7WhBGRaS6xNK55XFpN-NrgJIpsvNPq5ug_soK6s_Uv2vHsbSbdSwgN928N0waYUZFfy4P27wyycNI23vpW6d1IJQEcjH4XUh_kkTCwF8B__Za3vNzWxF84O3ugTGGRPPEXU9YckOoIN94hvfwpOv1-KaT5yTFEhJOdbGF8I7TLBqB_4G_5gFjEusrVUkVJUzSUxPTMcW");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-base font-bold text-slate-900 dark:text-white leading-tight">React Native</p>
+<p class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400 mt-1">Frontend</p>
+</div>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[30px] w-[50px] cursor-pointer items-center rounded-full bg-gray-200 dark:bg-input-dark p-1 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors duration-200">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="h-[22px] w-[22px] rounded-full bg-white shadow-sm transition-all peer-checked:mr-0"></div>
+</label>
+</div>
+</div>
+<!-- List Item 3 -->
+<div class="group flex items-center justify-between gap-4 rounded-xl bg-white dark:bg-card-dark p-3 shadow-sm border border-gray-100 dark:border-gray-800 transition-all active:scale-[0.99]">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat bg-cover rounded-lg size-14 shrink-0 bg-green-900/20" data-alt="Node JS logo abstract hexagon green" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAs5aEwKZmVTfN6_fTFIQBa6nxfNfqWcNMWeGOoEWUxRtxpQO6otrWi7j6oP_q_fg5WRqsURMVkwxQH1tcqEy8LpGi-cv7jDf3h99_c_cn2y-pQC7orwdqE3xpxs1PmWxErUgKkOE4waT8v4TaU1JnD731njmUgctzksTbuUDOj8DxypTGGtD-Dh9FbGUFl8Q6T2JS9jJAEADXELbEZKBXKO0PLMw9I2hRaYhkgQBoABC043B8BRj8nDECGIiJH9AmfHiJEO96EUNOZ");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-base font-bold text-slate-900 dark:text-white leading-tight">Node.js</p>
+<p class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400 mt-1">Backend</p>
+</div>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[30px] w-[50px] cursor-pointer items-center rounded-full bg-gray-200 dark:bg-input-dark p-1 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors duration-200">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="h-[22px] w-[22px] rounded-full bg-white shadow-sm transition-all peer-checked:mr-0"></div>
+</label>
+</div>
+</div>
+<!-- List Item 4 (Unchecked/Hidden) -->
+<div class="group flex items-center justify-between gap-4 rounded-xl bg-white dark:bg-card-dark p-3 shadow-sm border border-gray-100 dark:border-gray-800 opacity-70 hover:opacity-100 transition-all active:scale-[0.99]">
+<div class="flex items-center gap-4">
+<div class="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-yellow-100 dark:bg-yellow-500/10">
+<div class="absolute inset-0 rounded-lg bg-gradient-to-br from-yellow-400 to-orange-500 opacity-20"></div>
+<span class="material-symbols-outlined text-yellow-600 dark:text-yellow-400" style="font-size: 28px;">cloud</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-base font-bold text-slate-900 dark:text-white leading-tight">AWS Lambda</p>
+<p class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400 mt-1">DevOps</p>
+</div>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[30px] w-[50px] cursor-pointer items-center rounded-full bg-gray-200 dark:bg-input-dark p-1 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors duration-200">
+<input class="peer sr-only" type="checkbox"/>
+<div class="h-[22px] w-[22px] rounded-full bg-white shadow-sm transition-all peer-checked:mr-0"></div>
+</label>
+</div>
+</div>
+<!-- List Item 5 -->
+<div class="group flex items-center justify-between gap-4 rounded-xl bg-white dark:bg-card-dark p-3 shadow-sm border border-gray-100 dark:border-gray-800 transition-all active:scale-[0.99]">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat bg-cover rounded-lg size-14 shrink-0 bg-purple-900/20" data-alt="Figma logo abstract colors" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBOX24x9VvA9hJXmXqXoQIAOOw_EYhCa_hE3W7ulOJ4DKdxacLDBtE_TvQ02-dnfpUaeWUgAoYrMdVsTUR_Kzbau9ioldvuWqAxaNMiRQHhhyhPUf5O8B1ntdjvH50CmDutd5ROAqAqgs9jyZGmSy1j8Y-Pd8N0VI5GCkwko9tAlwbHvBGKlAIdPlzR8IwA9Eah9Tv_6K3R0cgAa8sfKpgxW-6mRzH-VhWZvZ1d8YDca0XCieWTSMAImiUdsO400-yr7p1EgO4cLp9b");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-base font-bold text-slate-900 dark:text-white leading-tight">Figma</p>
+<p class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400 mt-1">Design</p>
+</div>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[30px] w-[50px] cursor-pointer items-center rounded-full bg-gray-200 dark:bg-input-dark p-1 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors duration-200">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="h-[22px] w-[22px] rounded-full bg-white shadow-sm transition-all peer-checked:mr-0"></div>
+</label>
+</div>
+</div>
+<!-- List Item 6 -->
+<div class="group flex items-center justify-between gap-4 rounded-xl bg-white dark:bg-card-dark p-3 shadow-sm border border-gray-100 dark:border-gray-800 transition-all active:scale-[0.99]">
+<div class="flex items-center gap-4">
+<div class="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-cyan-100 dark:bg-cyan-500/10">
+<div class="absolute inset-0 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-500 opacity-20"></div>
+<span class="material-symbols-outlined text-cyan-600 dark:text-cyan-400" style="font-size: 28px;">terminal</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-base font-bold text-slate-900 dark:text-white leading-tight">Docker</p>
+<p class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400 mt-1">DevOps</p>
+</div>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[30px] w-[50px] cursor-pointer items-center rounded-full bg-gray-200 dark:bg-input-dark p-1 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors duration-200">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="h-[22px] w-[22px] rounded-full bg-white shadow-sm transition-all peer-checked:mr-0"></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+</body></html>

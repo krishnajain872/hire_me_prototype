@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Milestone History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full max-w-[430px] mx-auto flex-col bg-background-light dark:bg-background-dark overflow-x-hidden shadow-2xl">
+<!-- TopAppBar -->
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-50 border-b border-gray-200 dark:border-gray-800">
+<div class="text-gray-900 dark:text-white flex size-12 shrink-0 items-center cursor-pointer" onclick="window.history.back()">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+</div>
+<h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Milestone History</h2>
+</div>
+<!-- Current Status Stats -->
+<div class="flex flex-wrap gap-4 p-4 mt-2">
+<div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl p-6 bg-white dark:bg-[#1c2433] border border-gray-200 dark:border-gray-800 shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">calendar_today</span>
+<p class="text-gray-600 dark:text-gray-400 text-xs font-semibold uppercase tracking-wider leading-normal">Current Estimated Delivery</p>
+</div>
+<p class="text-gray-900 dark:text-white tracking-tight text-3xl font-extrabold leading-tight">Dec 15, 2024</p>
+<div class="mt-2 flex items-center gap-1 text-xs text-primary font-medium">
+<span class="material-symbols-outlined text-xs">info</span>
+<span>Last updated 3 days ago</span>
+</div>
+</div>
+</div>
+<!-- SectionHeader -->
+<div class="px-4 pb-2 pt-4">
+<h3 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Timeline of Changes</h3>
+<p class="text-gray-500 dark:text-gray-400 text-sm">A full audit trail of project schedule shifts.</p>
+</div>
+<!-- Latest Change Card -->
+<div class="p-4 @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl bg-white dark:bg-[#1c2433] border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
+<div class="w-full h-32 bg-primary/10 flex items-center justify-center relative">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent" data-alt="Abstract blue gradient background pattern"></div>
+<span class="material-symbols-outlined text-primary text-5xl opacity-50">event_repeat</span>
+</div>
+<div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-3 p-4">
+<div class="flex justify-between items-start">
+<p class="text-primary text-xs font-bold uppercase tracking-widest">Latest Update</p>
+<p class="text-gray-500 dark:text-gray-400 text-xs font-medium">Oct 24, 2024</p>
+</div>
+<p class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-tight">Scope Change: Payment Integration</p>
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-4 bg-gray-50 dark:bg-background-dark/50 p-3 rounded-lg border border-gray-100 dark:border-gray-800">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-gray-400 font-bold">From</span>
+<span class="text-gray-500 dark:text-gray-400 line-through text-sm font-medium">Nov 30</span>
+</div>
+<span class="material-symbols-outlined text-gray-300">trending_flat</span>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-primary font-bold">To</span>
+<span class="text-gray-900 dark:text-white text-sm font-bold">Dec 15</span>
+</div>
+</div>
+<p class="text-gray-600 dark:text-[#9da6b9] text-sm leading-relaxed">
+                            The delivery date was adjusted to accommodate the addition of Stripe and PayPal multi-currency support as requested.
+                        </p>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-semibold transition-all active:scale-[0.98]">
+<span class="truncate">View Full Impact Report</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline -->
+<div class="grid grid-cols-[48px_1fr] gap-x-0 px-4 mt-2">
+<!-- Entry 1 -->
+<div class="flex flex-col items-center gap-1 pt-4">
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-[18px]">update</span>
+</div>
+<div class="w-[2px] bg-gray-200 dark:bg-gray-800 h-12 grow"></div>
+</div>
+<div class="flex flex-1 flex-col py-4 pr-2">
+<div class="flex justify-between items-start mb-1">
+<p class="text-gray-900 dark:text-white text-base font-bold leading-tight">Feature Expansion</p>
+<span class="text-[10px] font-bold text-gray-400 uppercase pt-1">Oct 24</span>
+</div>
+<p class="text-gray-500 dark:text-[#9da6b9] text-sm font-normal mb-2">New Date: Dec 15 (Moved +15 days)</p>
+<div class="bg-gray-50 dark:bg-[#1c2433] p-3 rounded-lg text-xs text-gray-600 dark:text-gray-400 border border-gray-100 dark:border-gray-800">
+                    Added "User Dashboard Analytics" to the core milestone set.
+                </div>
+</div>
+<!-- Entry 2 -->
+<div class="flex flex-col items-center gap-1">
+<div class="w-[2px] bg-gray-200 dark:bg-gray-800 h-4"></div>
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-800 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+</div>
+<div class="w-[2px] bg-gray-200 dark:bg-gray-800 h-12 grow"></div>
+</div>
+<div class="flex flex-1 flex-col py-4 pr-2">
+<div class="flex justify-between items-start mb-1">
+<p class="text-gray-900 dark:text-white text-base font-bold leading-tight">Initial Adjustment</p>
+<span class="text-[10px] font-bold text-gray-400 uppercase pt-1">Sep 12</span>
+</div>
+<p class="text-gray-500 dark:text-[#9da6b9] text-sm font-normal mb-2">New Date: Nov 30 (Moved +15 days)</p>
+<div class="bg-gray-50 dark:bg-[#1c2433] p-3 rounded-lg text-xs text-gray-600 dark:text-gray-400 border border-gray-100 dark:border-gray-800">
+                    Extended UI design phase for detailed wireframe approval.
+                </div>
+</div>
+<!-- Entry 3 (Bottom) -->
+<div class="flex flex-col items-center gap-1 pb-8">
+<div class="w-[2px] bg-gray-200 dark:bg-gray-800 h-4"></div>
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-green-500/20 text-green-500">
+<span class="material-symbols-outlined text-[18px]">flag</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col py-4 pr-2">
+<div class="flex justify-between items-start mb-1">
+<p class="text-gray-900 dark:text-white text-base font-bold leading-tight">Project Kickoff</p>
+<span class="text-[10px] font-bold text-gray-400 uppercase pt-1">Aug 01</span>
+</div>
+<p class="text-gray-500 dark:text-[#9da6b9] text-sm font-normal mb-1">Initial Schedule Set</p>
+<p class="text-primary text-sm font-bold">Baseline Date: Nov 15</p>
+</div>
+</div>
+<!-- Footer Spacer -->
+<div class="h-10 bg-background-light dark:bg-background-dark"></div>
+</div>
+</body></html>

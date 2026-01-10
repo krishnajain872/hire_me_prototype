@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "card-dark": "#1c1f27",
+                        "text-secondary": "#9da6b9",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased selection:bg-primary selection:text-white">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark pb-24">
+<!-- Sticky Header -->
+<header class="sticky top-0 z-30 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-all duration-300">
+<div class="flex flex-col gap-1 px-4 py-3">
+<div class="flex items-center justify-between h-12">
+<div class="flex items-center gap-3">
+<div class="relative group cursor-pointer">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-12 border-2 border-primary shadow-sm" data-alt="Portrait of Krishna Jain smiling in professional attire" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAEIkH105_ai1VfMlnzEX2yt6cpY_kwaRjNclSY94XMw6r-nB_CN7B9XqtXJgbJ39g5Q1mLahgGIfJKiyEF6yQcz286SOKbvtr1-oSQt8fIwzVc4J3_u3SUhSJJc2n2ztGZpNoYxYFD2YQd18shPZwVlHlA3V--72XUUAQ7nZC0nf6pkqU1HTkzmEwkSBRZGEGk5Be0IrfZZOeTrn-ZogGqU8lnk2wR5TcsNGLG_WYnenSYJyBNRouAJAW0EbnjJDr2BsNL-9m3c5pz");'>
+</div>
+<div class="absolute bottom-0 right-0 size-3 bg-green-500 rounded-full border-2 border-white dark:border-background-dark"></div>
+</div>
+<div>
+<p class="text-xs font-semibold text-primary uppercase tracking-wider mb-0.5">Welcome back</p>
+<p class="text-lg font-bold dark:text-white leading-none tracking-tight">Krishna Jain</p>
+</div>
+</div>
+<button class="flex items-center justify-center size-10 rounded-full bg-gray-100 dark:bg-card-dark text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+<div>
+<h1 class="text-3xl font-extrabold tracking-tight mt-3 dark:text-white">My Portfolio</h1>
+<p class="text-text-secondary text-sm font-medium">Selected works &amp; technical contributions</p>
+</div>
+</div>
+</header>
+<!-- Filters (Horizontal Scroll) -->
+<div class="sticky top-[118px] z-20 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm pt-2 pb-4">
+<div class="flex gap-3 px-4 overflow-x-auto no-scrollbar scroll-smooth pb-1" style="scrollbar-width: none; -ms-overflow-style: none;">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary px-5 shadow-lg shadow-primary/25 transition-transform active:scale-95">
+<p class="text-white text-sm font-bold leading-normal">All</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-gray-200 dark:bg-card-dark border border-transparent dark:border-gray-800 px-5 hover:bg-gray-300 dark:hover:bg-gray-700 transition-colors active:scale-95">
+<p class="text-gray-700 dark:text-text-secondary text-sm font-medium leading-normal">FinTech</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-gray-200 dark:bg-card-dark border border-transparent dark:border-gray-800 px-5 hover:bg-gray-300 dark:hover:bg-gray-700 transition-colors active:scale-95">
+<p class="text-gray-700 dark:text-text-secondary text-sm font-medium leading-normal">Full-Stack</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-gray-200 dark:bg-card-dark border border-transparent dark:border-gray-800 px-5 hover:bg-gray-300 dark:hover:bg-gray-700 transition-colors active:scale-95">
+<p class="text-gray-700 dark:text-text-secondary text-sm font-medium leading-normal">AI/ML</p>
+</button>
+</div>
+</div>
+<!-- Content Feed -->
+<div class="flex flex-col gap-6 px-4 pb-4">
+<!-- Project Card 1: FinTech -->
+<div class="flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-card-dark shadow-sm dark:shadow-[0_0_0_1px_rgba(255,255,255,0.05)] group">
+<div class="relative w-full aspect-video overflow-hidden">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover transform group-hover:scale-105 transition-transform duration-500" data-alt="Abstract blue data visualization graph representing financial trends" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA2fsM13Jf1IYzCxVJjzROe_2grcNWNVdes1ET2sTUECxsuuxIy5M67z5mBlCOGvGKTeRkYLHIVPicwJsIrEsN_YxQaH6HpMzxL5RvN6QHRwotcrFbWBm8CjYJOyIJqGKjnJFPGRfOzsHjFdmW8LzcSr1s3Tj-nd5x_ARPygb9aStyAPZSoyrXuy2knWwprx2oEfI_X7U3abwpz9I5B4lMaRp9RFapmdhBxoESkTKworELcWEMEty8LXR70T_P8TI0ytNywDsSGQM6Q");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-60"></div>
+<div class="absolute bottom-3 left-3">
+<span class="px-2 py-1 rounded bg-black/50 backdrop-blur-md text-[10px] font-bold text-white uppercase tracking-wider border border-white/10">FinTech</span>
+</div>
+</div>
+<div class="flex flex-col p-4 gap-3">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-xl font-bold text-gray-900 dark:text-white leading-tight">Secure FinTech Solution</h3>
+<span class="material-symbols-outlined text-text-secondary">arrow_outward</span>
+</div>
+<p class="text-gray-600 dark:text-text-secondary text-sm mt-2 line-clamp-2">High-frequency trading platform with real-time data encryption and sub-millisecond latency.</p>
+</div>
+<div class="flex flex-wrap gap-2 mt-1">
+<span class="px-2.5 py-1 rounded-md bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 text-xs font-semibold">Node.js</span>
+<span class="px-2.5 py-1 rounded-md bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300 text-xs font-semibold">Blockchain</span>
+<span class="px-2.5 py-1 rounded-md bg-orange-50 dark:bg-orange-900/20 text-orange-700 dark:text-orange-300 text-xs font-semibold">Socket.io</span>
+</div>
+<button class="mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gray-100 dark:bg-[#2a2e39] py-2.5 text-sm font-bold text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-[#353a47] transition-colors">
+                        View Case Study
+                    </button>
+</div>
+</div>
+<!-- Project Card 2: Website Development -->
+<div class="flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-card-dark shadow-sm dark:shadow-[0_0_0_1px_rgba(255,255,255,0.05)] group">
+<div class="relative w-full aspect-video overflow-hidden">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover transform group-hover:scale-105 transition-transform duration-500" data-alt="Modern food delivery app interface mockup on a dark background" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAH2qA2-YGRsyT-hKVKe1DQrKleMYzo79KKA_uZgJ7PlsTHzBeXy1ilUOhlhe1uxeHskkgezMfbK0yUyn5ZiVpJLW99lCYHWY-sQSloaEM3VxhTKmD2_fCWp7_8T9xMt18-ph0bebTPzSHu7hqNnFd9Fhz64ng6BcLGGnIWa4keMYxcjH4pn_wku0THhjHVfXWXK4A_bQnGNkDl8UQkzPTPb0df3fvzh2EdDzKLulOOsZp8egjIjFcHO5KPg2AkukPVWb0QKXtFLKpG");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-60"></div>
+<div class="absolute bottom-3 left-3">
+<span class="px-2 py-1 rounded bg-black/50 backdrop-blur-md text-[10px] font-bold text-white uppercase tracking-wider border border-white/10">Full-Stack</span>
+</div>
+</div>
+<div class="flex flex-col p-4 gap-3">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-xl font-bold text-gray-900 dark:text-white leading-tight">Zomato Clone</h3>
+<span class="material-symbols-outlined text-text-secondary">arrow_outward</span>
+</div>
+<p class="text-gray-600 dark:text-text-secondary text-sm mt-2 line-clamp-2">Full-featured food delivery app with live geolocation tracking and secure payment gateway integration.</p>
+</div>
+<div class="flex flex-wrap gap-2 mt-1">
+<span class="px-2.5 py-1 rounded-md bg-cyan-50 dark:bg-cyan-900/20 text-cyan-700 dark:text-cyan-300 text-xs font-semibold">React Native</span>
+<span class="px-2.5 py-1 rounded-md bg-yellow-50 dark:bg-yellow-900/20 text-yellow-700 dark:text-yellow-300 text-xs font-semibold">Firebase</span>
+<span class="px-2.5 py-1 rounded-md bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">Stripe</span>
+</div>
+<button class="mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gray-100 dark:bg-[#2a2e39] py-2.5 text-sm font-bold text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-[#353a47] transition-colors">
+                        View Case Study
+                    </button>
+</div>
+</div>
+<!-- Project Card 3: Project Contributions -->
+<div class="flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-card-dark shadow-sm dark:shadow-[0_0_0_1px_rgba(255,255,255,0.05)] group">
+<div class="relative w-full aspect-video overflow-hidden">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover transform group-hover:scale-105 transition-transform duration-500" data-alt="Digital stock market exchange dashboard showing candlesticks and analytics" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDbdPkh5k-qt2UkqTj7eN_igo2-cHM9PI3Kd4bxgc0d6PcG3Z_8CQqleX-73KRBoe8PKYtGSh73i3rPLprCdG7PXtHAYdkYUbVGa7u6JqT3xEtb101rd5iNEi-P2pbxW_VW7F5PO_dAqf58KS1s7k6bgdkRewVkBuO7R7k8PmniWesn3Z40sj_sK25zrHpI6qWD99Gj6eb6xegbEvFyHQQJ19NroniVMdEeQBL3UeFku5_cmth8kTLl-zd8ERKaVoGny9nbsJ4pC5on");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-60"></div>
+<div class="absolute bottom-3 left-3">
+<span class="px-2 py-1 rounded bg-black/50 backdrop-blur-md text-[10px] font-bold text-white uppercase tracking-wider border border-white/10">Simulation</span>
+</div>
+</div>
+<div class="flex flex-col p-4 gap-3">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-xl font-bold text-gray-900 dark:text-white leading-tight">Exchange Simulator</h3>
+<span class="material-symbols-outlined text-text-secondary">arrow_outward</span>
+</div>
+<p class="text-gray-600 dark:text-text-secondary text-sm mt-2 line-clamp-2">Virtual stock market environment designed for educational trading strategies and algorithm testing.</p>
+</div>
+<div class="flex flex-wrap gap-2 mt-1">
+<span class="px-2.5 py-1 rounded-md bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300 text-xs font-semibold">Python</span>
+<span class="px-2.5 py-1 rounded-md bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 text-xs font-semibold">Django</span>
+<span class="px-2.5 py-1 rounded-md bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 text-xs font-semibold">PostgreSQL</span>
+</div>
+<button class="mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gray-100 dark:bg-[#2a2e39] py-2.5 text-sm font-bold text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-[#353a47] transition-colors">
+                        View Case Study
+                    </button>
+</div>
+</div>
+<!-- Project Card 4: AI/ML -->
+<div class="flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-card-dark shadow-sm dark:shadow-[0_0_0_1px_rgba(255,255,255,0.05)] group">
+<div class="relative w-full aspect-video overflow-hidden">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover transform group-hover:scale-105 transition-transform duration-500" data-alt="Abstract visualization of neural networks and artificial intelligence nodes" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA3BmDFezQi6Oip_veosADtmcItbVm6labQLqB7EonasdeOtskohvwWtWRz6WDwVNWku00Zp4SBFz5_cEXkkJauUqLlDkP747KSD7hcap-S4u5gWdQ76r7E51wphUGCrS_Lxg-ay9BOXFBi964ZUODpaozQpAwtaRYv84b3LfaPrfm2YFqSvUTi_YcQISTXGdif5Y02uV89938cPUf3X1UTJlCjfNwKCEm-ReiswcfGEcIs_nMFVc1b_anYqv9MY6B6vRNVX0aG0XVR");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-60"></div>
+<div class="absolute bottom-3 left-3">
+<span class="px-2 py-1 rounded bg-black/50 backdrop-blur-md text-[10px] font-bold text-white uppercase tracking-wider border border-white/10">AI / ML</span>
+</div>
+</div>
+<div class="flex flex-col p-4 gap-3">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-xl font-bold text-gray-900 dark:text-white leading-tight">Custom Enterprise LLM</h3>
+<span class="material-symbols-outlined text-text-secondary">arrow_outward</span>
+</div>
+<p class="text-gray-600 dark:text-text-secondary text-sm mt-2 line-clamp-2">Fine-tuned large language model specifically designed to automate complex customer support workflows.</p>
+</div>
+<div class="flex flex-wrap gap-2 mt-1">
+<span class="px-2.5 py-1 rounded-md bg-orange-50 dark:bg-orange-900/20 text-orange-700 dark:text-orange-300 text-xs font-semibold">PyTorch</span>
+<span class="px-2.5 py-1 rounded-md bg-sky-50 dark:bg-sky-900/20 text-sky-700 dark:text-sky-300 text-xs font-semibold">OpenAI API</span>
+<span class="px-2.5 py-1 rounded-md bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 text-xs font-semibold">Docker</span>
+</div>
+<button class="mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gray-100 dark:bg-[#2a2e39] py-2.5 text-sm font-bold text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-[#353a47] transition-colors">
+                        View Case Study
+                    </button>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom CTA -->
+<div class="fixed bottom-0 w-full max-w-md bg-gradient-to-t from-background-light dark:from-background-dark via-background-light/95 dark:via-background-dark/95 to-transparent pt-8 pb-6 px-4 z-40">
+<button class="w-full flex items-center justify-center gap-3 bg-primary hover:bg-blue-600 text-white font-bold text-lg h-14 rounded-2xl shadow-lg shadow-blue-900/20 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">mail</span>
+<span>Contact Krishna</span>
+</button>
+</div>
+</div>
+<script src="../assets/js/main.js"></script>
+</body></html>

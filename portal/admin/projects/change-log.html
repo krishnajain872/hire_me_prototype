@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Change Request Log</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#135bec",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101622",
+              "priority-high": "#ef4444",
+              "priority-medium": "#f59e0b",
+              "priority-low": "#10b981",
+              "cat-bug": "#ec4899",
+              "cat-feature": "#8b5cf6",
+              "cat-improvement": "#3b82f6"
+            },
+            fontFamily: {
+              "display": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen">
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer" onclick="window.history.back()">
+<span class="material-symbols-outlined text-slate-900 dark:text-white">arrow_back_ios_new</span>
+</div>
+<div class="flex-1 text-center">
+<h1 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">Admin Change Log</h1>
+<p class="text-xs text-slate-500 dark:text-[#9da6b9] font-medium uppercase tracking-wider">Krishna Jain Admin</p>
+</div>
+<div class="flex size-10 items-center justify-end">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-transparent text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<div class="px-4 py-2">
+<label class="flex flex-col min-w-40 h-11 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full shadow-sm">
+<div class="text-slate-400 dark:text-[#9da6b9] flex border-none bg-white dark:bg-[#1c1f27] items-center justify-center pl-4 rounded-l-xl">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-xl text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-white dark:bg-[#1c1f27] h-full placeholder:text-slate-400 dark:placeholder:text-[#9da6b9] px-4 pl-2 text-base font-normal leading-normal" placeholder="Search requests..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-col gap-2 p-4 pt-1">
+<div class="flex items-center justify-between mb-1">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Filter Reason for Change</span>
+<span class="text-[10px] font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">filter_alt</span>
+                All Types
+            </span>
+</div>
+<div class="flex gap-2 overflow-x-auto hide-scrollbar pb-2">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary px-5 text-white shadow-lg shadow-primary/20">
+<span class="text-sm font-semibold leading-normal">All</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-[#1c1f27] px-4 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200">
+<span class="material-symbols-outlined text-cat-bug text-[18px]">pest_control</span>
+<span class="text-sm font-semibold leading-normal text-[11px]">Bugs</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-[#1c1f27] px-4 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200">
+<span class="material-symbols-outlined text-cat-feature text-[18px]">rocket_launch</span>
+<span class="text-sm font-semibold leading-normal text-[11px]">New Features</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-[#1c1f27] px-4 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200">
+<span class="material-symbols-outlined text-cat-improvement text-[18px]">auto_fix_high</span>
+<span class="text-sm font-semibold leading-normal text-[11px]">UX Improvements</span>
+</button>
+</div>
+</div>
+</header>
+<main class="p-4 pb-24 space-y-4">
+<div class="flex items-center justify-between gap-4 rounded-xl border border-slate-200 dark:border-[#3b4354] bg-white dark:bg-[#1c1f27] p-4 shadow-sm">
+<div class="flex flex-col">
+<p class="text-slate-900 dark:text-white text-sm font-bold">12 Total Logged Requests</p>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-xs text-primary">sort</span>
+<p class="text-slate-500 dark:text-[#9da6b9] text-[10px] font-medium uppercase tracking-tighter">Sorted by Priority: High to Low</p>
+</div>
+</div>
+<button class="flex items-center justify-center size-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[20px]">swap_vert</span>
+</button>
+</div>
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-md bg-white dark:bg-[#1c1f27] overflow-hidden border-2 border-priority-high/20">
+<div class="w-full bg-center bg-no-repeat aspect-[21/9] bg-cover relative" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBvDftO7Ri1l0wQzqpmqd7gbmZAserem8uL9cazUdRNpES-RGFGNYYlRISwd9MxK-DRxjH96dxRtr5mqodncFdiNXJ64hWR_7rICQqzF7nXfLqG_A_6BpuedSLX5HnywRefiGgs22AFxXxo-0HjiTkI229aqa3z1p9fWGmF6L8-gjYjzRDxD1zaPcgIH63-TQxaSqddtDirnQ1L3KPGIh0ynAd3n2SN4Kr11ppXnt4_bFiCsuIWW-9GmtqUH0fGZCEIfIdT9etfUBvj");'>
+<div class="absolute top-3 left-3">
+<span class="bg-cat-bug text-white px-3 py-1 rounded-md text-[9px] font-black uppercase tracking-widest shadow-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] fill-1">pest_control</span>
+                    Reason: Bug Fix
+                </span>
+</div>
+<div class="absolute top-3 right-3 flex flex-col items-end gap-2">
+<span class="bg-priority-high text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.1em] shadow-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] fill-1">priority_high</span>
+                    Critical Priority
+                </span>
+<span class="bg-slate-900/80 backdrop-blur px-2 py-1 rounded-md text-[9px] font-bold text-white uppercase tracking-wider">New</span>
+</div>
+</div>
+<div class="flex w-full flex-col gap-3 p-4">
+<div>
+<p class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">Homepage Redesign - V2</p>
+<p class="text-slate-400 dark:text-[#9da6b9] text-xs font-medium mt-1 uppercase tracking-wide">Acme Corp • 2h ago</p>
+</div>
+<div class="bg-red-50 dark:bg-priority-high/5 p-3 rounded-lg border-l-4 border-priority-high">
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium italic leading-relaxed">
+                    "The layout feels a bit cluttered on mobile devices. Can we simplify the header and make the call-to-action more prominent above the fold?"
+                </p>
+</div>
+<div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+<button class="flex-1 flex cursor-pointer items-center justify-center gap-2 rounded-lg h-10 px-4 bg-primary text-white text-sm font-semibold">
+<span class="material-symbols-outlined text-[18px]">reply</span>
+<span>Reply</span>
+</button>
+<button class="flex-1 flex cursor-pointer items-center justify-center gap-2 rounded-lg h-10 px-4 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-white text-sm font-semibold">
+<span class="material-symbols-outlined text-[18px]">view_kanban</span>
+<span>Link Task</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-md bg-white dark:bg-[#1c1f27] overflow-hidden border border-slate-100 dark:border-slate-800/50">
+<div class="w-full bg-center bg-no-repeat aspect-[21/9] bg-cover relative" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDGOi4S34yIAd8Xb4e837lqf5nnhlj8xtcYAlmNutRN7Ehk41Txydxyrh77SsVJiHNJRHFUb3LGthP1Y3w6lnYuF7p5VH2BLL_LX891YXhYcdlXkAPM9rgN5ZGmjGT0iuIbyr_Hc5Xrfuw5NN5VpJzdpEy4wnSyMHLWM4myAjWKN13vlWhUWSbfMbptMrJFf6DFvAO8Hei0YsJ2uE705oCzfwC54Xjhy4TiSDdSyhjBNF8E-l2hNjSAR0cTbIFolum3vhyo9Oh8TVoY");'>
+<div class="absolute top-3 left-3">
+<span class="bg-cat-feature text-white px-3 py-1 rounded-md text-[9px] font-black uppercase tracking-widest shadow-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] fill-1">rocket_launch</span>
+                    Reason: New Feature
+                </span>
+</div>
+<div class="absolute top-3 right-3 flex flex-col items-end gap-2">
+<span class="bg-priority-medium text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.1em] shadow-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] fill-1">notification_important</span>
+                    Medium Priority
+                </span>
+<span class="bg-slate-900/80 backdrop-blur px-2 py-1 rounded-md text-[9px] font-bold text-white uppercase tracking-wider">In Progress</span>
+</div>
+</div>
+<div class="flex w-full flex-col gap-3 p-4">
+<div>
+<p class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">Analytics Dashboard</p>
+<p class="text-slate-400 dark:text-[#9da6b9] text-xs font-medium mt-1 uppercase tracking-wide">Stellar Digital • Yesterday</p>
+</div>
+<div class="bg-amber-50 dark:bg-priority-medium/5 p-3 rounded-lg border-l-4 border-priority-medium">
+<p class="text-slate-800 dark:text-slate-200 text-sm font-normal italic leading-relaxed">
+                    "The data visualization colors are confusing. Let's use the brand primary blue for the main growth chart instead of this green."
+                </p>
+</div>
+<div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+<button class="flex-1 flex cursor-pointer items-center justify-center gap-2 rounded-lg h-10 px-4 bg-primary text-white text-sm font-semibold">
+<span class="material-symbols-outlined text-[18px]">reply</span>
+<span>Reply</span>
+</button>
+<button class="flex-1 flex cursor-pointer items-center justify-center gap-2 rounded-lg h-10 px-4 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-white text-sm font-semibold">
+<span class="material-symbols-outlined text-[18px]">view_kanban</span>
+<span>Linked</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-md bg-white dark:bg-[#1c1f27] overflow-hidden border border-slate-100 dark:border-slate-800/50 opacity-90">
+<div class="flex w-full flex-col gap-3 p-4">
+<div class="flex justify-between items-start">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-green-500 text-[20px]">check_circle</span>
+<p class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">Login Flow Fix</p>
+</div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+<span class="text-cat-improvement text-[9px] font-black uppercase tracking-widest flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">auto_fix_high</span>
+                            Reason: UX Improvement
+                        </span>
+<span class="text-priority-low text-[9px] font-black uppercase tracking-widest flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">low_priority</span>
+                            Low Priority
+                        </span>
+<span class="text-slate-400 dark:text-[#9da6b9] text-[10px]">• 2 days ago</span>
+</div>
+</div>
+<div class="bg-green-100 dark:bg-green-900/30 px-2 py-1 rounded-md">
+<span class="text-green-700 dark:text-green-400 text-[10px] font-bold uppercase">Resolved</span>
+</div>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-relaxed border-l-4 border-priority-low pl-3 italic">
+                Client requested a 'Forgot Password' link on the mobile entry screen. Fixed in build v1.0.4.
+            </p>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 w-full bg-white/80 dark:bg-[#1c1f27]/80 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 px-6 py-2 pb-8 flex justify-between items-center z-50">
+<div class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined">assignment_late</span>
+<span class="text-[10px] font-bold">Requests</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-medium">Kanban</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-medium">Clients</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</div>
+</nav>
+<button class="fixed bottom-24 right-6 size-14 rounded-full bg-primary text-white shadow-xl flex items-center justify-center transition-transform active:scale-90 z-40">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+
+</body></html>

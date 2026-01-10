@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Delay Logger - Krishna Jain</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        body {
+            min-height: 100dvh;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col">
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center p-4 justify-between max-w-md mx-auto w-full">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center rounded-full size-8 bg-slate-100 dark:bg-slate-800" onclick="window.history.back()">
+<span class="material-symbols-outlined text-lg">arrow_back_ios_new</span>
+</button>
+<div>
+<h1 class="text-xs font-medium text-slate-500 dark:text-slate-400">Krishna Jain</h1>
+<h2 class="text-base font-bold leading-tight">Internal Delay Logger</h2>
+</div>
+</div>
+<button class="text-primary font-bold text-sm">Save</button>
+</div>
+</header>
+<main class="flex-1 max-w-md mx-auto w-full pb-32">
+<div class="p-4 space-y-6">
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+<div class="size-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">inventory_2</span>
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-white">Alpha App Redesign</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400">Client: Sterling Media Group</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3 py-3 border-t border-slate-100 dark:border-slate-800/50">
+<div>
+<p class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Original Deadline</p>
+<p class="text-sm font-medium">Oct 24, 2023</p>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-wider font-bold text-slate-400">New Estimate</p>
+<p class="text-sm font-medium text-red-500">Nov 02, 2023</p>
+</div>
+</div>
+</div>
+<div class="space-y-5">
+<div class="space-y-2">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300 ml-1">Primary Delay Reason</label>
+<div class="grid grid-cols-2 gap-2">
+<button class="flex items-center gap-2 p-3 rounded-xl border-2 border-primary bg-primary/5 text-left">
+<span class="material-symbols-outlined text-primary text-xl">warning</span>
+<span class="text-xs font-bold text-primary">Scope Creep</span>
+</button>
+<button class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-left">
+<span class="material-symbols-outlined text-slate-400 text-xl">code</span>
+<span class="text-xs font-bold">Tech Debt</span>
+</button>
+<button class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-left">
+<span class="material-symbols-outlined text-slate-400 text-xl">group</span>
+<span class="text-xs font-bold">Resourcing</span>
+</button>
+<button class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-left">
+<span class="material-symbols-outlined text-slate-400 text-xl">chat_bubble</span>
+<span class="text-xs font-bold">Client Wait</span>
+</button>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300 ml-1">Delay Details</label>
+<textarea class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none placeholder:text-slate-400" placeholder="Describe what caused the shift in timeline..." rows="3"></textarea>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between ml-1">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300">Risk Mitigation Strategy</label>
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full uppercase tracking-tight">System Feed</span>
+</div>
+<div class="relative">
+<div class="absolute top-4 left-4">
+<span class="material-symbols-outlined text-primary text-xl">security</span>
+</div>
+<textarea class="w-full bg-white dark:bg-slate-900 border-2 border-primary/20 rounded-xl p-4 pl-12 text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none placeholder:text-slate-400" placeholder="Steps taken to address this delay and prevent it from recurring..." rows="4"></textarea>
+</div>
+<p class="text-[11px] text-slate-500 dark:text-slate-400 ml-1 leading-relaxed">
+                    This data will be used to generate the <strong>Improvement Strategy</strong> in the Bottleneck Analysis screen.
+                </p>
+</div>
+</div>
+<div class="bg-slate-100 dark:bg-slate-800/50 rounded-xl p-4 border border-dashed border-slate-300 dark:border-slate-700">
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-slate-400 text-sm">auto_awesome</span>
+<div>
+<h4 class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Preview Analysis Impact</h4>
+<p class="text-xs italic text-slate-600 dark:text-slate-400">"Implementing a formal Change Request Process to mitigate Scope Creep..."</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed bottom-0 left-0 right-0 bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 p-4 pb-8 max-w-md mx-auto">
+<button class="w-full bg-primary text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/30 active:scale-[0.98] transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">check_circle</span>
+        Submit Log Entry
+    </button>
+</div>
+
+</body></html>
