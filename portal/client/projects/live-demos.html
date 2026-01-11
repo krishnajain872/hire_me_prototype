@@ -1,0 +1,180 @@
+<!-- User Management -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Live Demos - Krishna Jain</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white transition-colors duration-300">
+<div class="relative flex h-screen w-full flex-col overflow-hidden max-w-[430px] mx-auto border-x border-slate-200 dark:border-slate-800 shadow-2xl">
+<!-- Header -->
+<header class="sticky top-0 z-10 bg-background-light dark:bg-background-dark/80 backdrop-blur-md">
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center">Live Demos</h2>
+<div class="flex w-10 items-center justify-end">
+<button class="flex size-10 items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+<!-- Tabs -->
+<div class="px-4">
+<div class="flex border-b border-slate-200 dark:border-slate-800 gap-6">
+<a class="flex flex-col items-center justify-center border-b-2 border-primary text-primary pb-3 pt-2" href="#">
+<p class="text-sm font-bold tracking-wide">All Demos</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-500 dark:text-slate-400 pb-3 pt-2" href="#">
+<p class="text-sm font-bold tracking-wide">Active</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-500 dark:text-slate-400 pb-3 pt-2" href="#">
+<p class="text-sm font-bold tracking-wide">Archived</p>
+</a>
+</div>
+</div>
+</header>
+<!-- Scrollable Content -->
+<main class="flex-1 overflow-y-auto p-4 space-y-4 pb-32">
+<!-- Online Project Card -->
+<div class="@container">
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-sm bg-white dark:bg-[#1c2433] border border-slate-200 dark:border-slate-800 overflow-hidden">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="UI design preview of an e-commerce checkout page" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAbN8HGlfK9k7UZ-fgFzxZTc9UP4iskPb5XPiytGLH3W88NQODDn61xSb1i0bTOUyqnK3mj4TcZtqCCdXp2hA-ERPwVVfaxbs9ctaTcT0TuivPbYvo9nFfGbO6SiVz6biqldSwl6Q0VPLQ-24zKTpFCY_4chYy4Vfc1YmmFA-xdKUu3P9Kdf4VJN-mYJKgdoIEBmZfApc7YdZjMhXlq-HItxgnTJRauTQ-HRjZtNcshq8mj7xCnifD_6G_epGsuH4NmDWm6mVHhEW9C");'>
+<div class="bg-black/20 w-full h-full flex items-start p-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-500/90 text-white text-[10px] font-bold uppercase tracking-wider">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+</span>
+                                Online
+                            </span>
+</div>
+</div>
+<div class="flex w-full flex-col gap-2 p-4">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-white text-lg font-bold leading-tight">E-Commerce Re-platforming</h3>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-1 uppercase font-semibold">Updated 2h ago</p>
+</div>
+</div>
+<div class="space-y-2 mt-2">
+<p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+<span class="font-bold text-primary">Current Focus:</span> Checkout flow, Stripe integration, and mobile responsiveness.
+                            </p>
+</div>
+<div class="pt-2">
+<button class="w-full flex cursor-pointer items-center justify-center rounded-lg h-11 bg-primary text-white gap-2 text-sm font-bold">
+<span>View Live Demo</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Deploying Project Card -->
+<div class="@container">
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-sm bg-white dark:bg-[#1c2433] border border-slate-200 dark:border-slate-800 overflow-hidden">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="Modern website landing page with abstract colorful elements" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD0-PzkWXVltc4X1zyXvYMrCbjU3ifOjL-dJufxJLX-1Y1Cn3GMuu0iPzKh2LGodiJOtjjloQPq7EpR9ANmiuG2rHYT9Vj4wc4upUnPQvjMvi1PFXukqkPsJjOc3yMAox22lDKLKMNxRfSeSJjRuITe1AWR0DaDb-RvFaaRrX5Y6Ew6xbxnnaZD9sfH7pV2Qq_IzhIvVxWL9YBD3ZEQnDXFoLw4ARq4itkTsblN376PQeoCVYzRB_3iX8MFf5uDRdblaZPng7jumWHk");'>
+<div class="bg-black/20 w-full h-full flex items-start p-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/90 text-white text-[10px] font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[12px]">sync</span>
+                                Deploying
+                            </span>
+</div>
+</div>
+<div class="flex w-full flex-col gap-2 p-4">
+<div>
+<h3 class="text-white text-lg font-bold leading-tight">Marketing Website</h3>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-1 uppercase font-semibold">Update in progress</p>
+</div>
+<p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+<span class="font-bold text-primary">Next:</span> New landing page sections and updated brand assets are being synced.
+                        </p>
+<div class="pt-2">
+<button class="w-full flex cursor-pointer items-center justify-center rounded-lg h-11 bg-primary text-white gap-2 text-sm font-bold opacity-80">
+<span>Preview Ready Soon</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Maintenance Project Card -->
+<div class="@container">
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-sm bg-white dark:bg-[#1c2433] border border-slate-200 dark:border-slate-800 overflow-hidden">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="Smartphone screen showing a mobile app interface" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCKGhY-JkYi2hPv6194auGaqbELMcNIr98sdS2FV3zdba47x_r9r37ObMLelvuehbLWav49ScCs_oaRYg0M2vV_vZS7OOhgIYilp60DR7kEmRePZrcFPKFWXVYBQwCmlOvkVQIL4PzKzbWRX2vcUe9-HHIeK53oTW-SLJViBlyw_R3NytICp_ILDYJ7WtVo69NOPdm6hxzLlqh3e-bkDRlcgYujXCWv3qm1ZoIkvI38n4f6eOD1hE386hTuOxgoXzAUZRJsSlN3-BEr");'>
+<div class="bg-black/40 w-full h-full flex items-start p-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-500/90 text-white text-[10px] font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[12px]">build</span>
+                                Maintenance
+                            </span>
+</div>
+</div>
+<div class="flex w-full flex-col gap-2 p-4">
+<div>
+<h3 class="text-white text-lg font-bold leading-tight">Mobile App Beta</h3>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-1 uppercase font-semibold">Offline for 2h</p>
+</div>
+<p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            API maintenance. Push notifications and deep linking are currently disabled during migration.
+                        </p>
+<div class="pt-2">
+<button class="w-full flex cursor-pointer items-center justify-center rounded-lg h-11 bg-slate-700 text-white gap-2 text-sm font-bold" disabled="">
+<span>Temporarily Offline</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Fixed Footer Action -->
+<div class="fixed bottom-0 w-full max-w-[430px] p-4 bg-background-light dark:bg-background-dark/95 border-t border-slate-200 dark:border-slate-800 backdrop-blur-md">
+<button class="w-full flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white h-14 rounded-xl font-bold transition-all active:scale-95 shadow-lg border border-slate-300 dark:border-slate-700">
+<span class="material-symbols-outlined">send</span>
+                Request Demo Update
+            </button>
+<!-- iOS Home Indicator Space -->
+<div class="h-5"></div>
+</div>
+</div>
+</body></html>
